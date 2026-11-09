@@ -75,3 +75,29 @@ def human_review_fallback(reason: str) -> FinalDecision:
         human_review_required=True,
         decision_reason=reason,
     )
+
+
+class ClassificationResult(BaseModel):
+    """Multi-agent step 1. Extracted references are unverified claims."""
+
+    intent: str
+    references: dict[str, Any] = Field(default_factory=dict)
+    provisional_department: Department
+    urgency_signals: list[str] = Field(default_factory=list)
+    explanation: str = ""
+
+
+class VerifiedFact(BaseModel):
+    fact: str
+    source: str
+
+
+class ContextResult(BaseModel):
+    """Multi-agent step 2: what the read-only tools verified."""
+
+    authorization_status: str
+    verified_facts: list[VerifiedFact] = Field(default_factory=list)
+    customer_claims: list[str] = Field(default_factory=list)
+    missing_information: list[str] = Field(default_factory=list)
+    conflicting_sources: list[SourceConflict] = Field(default_factory=list)
+    existing_case_references: list[str] = Field(default_factory=list)

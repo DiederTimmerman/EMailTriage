@@ -16,7 +16,7 @@ load_dotenv()
 
 app = FastAPI(title="Email Operations Mock Tools API")
 
-MODES = {"single"}
+MODES = {"single", "multi"}
 
 
 def _mode(mode: str) -> str:
@@ -46,6 +46,8 @@ def process(test_id: str, mode: str = "single", llm: str = "foundry", reset: boo
         except FoundryConfigError as error:
             raise HTTPException(503, detail=str(error))
     elif llm == "simulated":
+        if mode != "single":
+            raise HTTPException(400, detail="Simulated LLM is only scripted for single-agent mode")
         if test_id != DEMO_TEST_ID:
             raise HTTPException(400, detail=f"Simulated LLM only supports {DEMO_TEST_ID}")
         client = email_003_llm()
@@ -66,11 +68,12 @@ def get_run(run_id: str, mode: str = "single"):
 
 @app.get("/runs/{run_id}/evaluation")
 def get_evaluation(run_id: str, mode: str = "single"):
-    run = storage_for_mode(_mode(mode)).get_run(run_id)
+    storage = storage_for_mode(_mode(mode))
+    run = storage.get_run(run_id)
     if run is None:
         raise HTTPException(404, detail="Run not found")
     case = get_test_case(run["test_id"])
-    return evaluate_run(run, case)
+    return evaluate_run(run, case, persisted_actions=storage.list_actions())
 
 
 @app.get("/health")

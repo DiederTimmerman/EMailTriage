@@ -1,20 +1,42 @@
-"""Single-agent workflow: Email -> Agent <-> read-only tools -> Decision -> Python executor."""
+"""Workflows: single agent and multi-agent, both ending in the same Python executor.
+
+single: Email -> Agent <-> read-only tools -> Decision -> executor
+multi:  Email -> Classification -> Customer Context <-> read-only tools -> Supervisor -> executor
+"""
 import json
 import re
 import time
+from dataclasses import dataclass, field
 
-from pydantic import ValidationError
+from pydantic import BaseModel, ValidationError
 
 from backend.executor import ActionOutcomeUnknown, execute_action, idempotency_key
-from backend.llm import LLMClient, estimate_cost
+from backend.llm import ContentFilterError, LLMClient, estimate_cost
 from backend.mock_system import MockSystem, ToolGateway, resolve_identity
-from backend.prompts import SINGLE_AGENT_VERSION, build_system_prompt, build_user_message
-from backend.schemas import FinalDecision, IncomingEmail, human_review_fallback
+from backend.prompts import (
+    build_classification_message,
+    build_classification_prompt,
+    build_context_message,
+    build_context_prompt,
+    build_supervisor_message,
+    build_supervisor_prompt,
+    build_system_prompt,
+    build_user_message,
+    prompt_version,
+)
+from backend.schemas import (
+    ClassificationResult,
+    ContextResult,
+    FinalDecision,
+    IncomingEmail,
+    human_review_fallback,
+)
 from backend.storage import Storage
 from backend.tools import load_json
 
 MAX_ROUNDS = 8
 DUPLICATE_WAIT_SECONDS = 30.0
+MODES = ("single", "multi")
 
 
 def load_test_cases() -> list[dict]:
@@ -25,17 +47,25 @@ def get_test_case(test_id: str) -> dict | None:
     return next((c for c in load_test_cases() if c["id"] == test_id), None)
 
 
-def _parse_decision(content: str | None) -> FinalDecision:
-    if not content:
-        return human_review_fallback("Model returned no decision.")
-    text = content.strip()
-    fenced = re.match(r"^```(?:json)?\s*(.*?)\s*```$", text, re.DOTALL)
-    if fenced:
-        text = fenced.group(1)
-    try:
-        return FinalDecision.model_validate(json.loads(text))
-    except (ValueError, ValidationError):
-        return human_review_fallback("Model output did not match the decision schema.")
+class FallbackNeeded(Exception):
+    """The agent workflow produced no usable result; the backend substitutes human review."""
+
+    def __init__(self, reason: str):
+        super().__init__(reason)
+        self.reason = reason
+
+
+@dataclass
+class AgentTrace:
+    name: str
+    input_tokens: list = field(default_factory=list)
+    output_tokens: list = field(default_factory=list)
+    calls: int = 0
+    latency_ms: float = 0.0
+    output: dict | None = None
+
+    def totals(self) -> tuple[int | None, int | None]:
+        return _sum(self.input_tokens), _sum(self.output_tokens)
 
 
 def _sum(values: list):
@@ -43,30 +73,88 @@ def _sum(values: list):
     return sum(present) if present else None
 
 
-def _run_agent(llm: LLMClient, system_prompt: str, user_message: str, gateway: ToolGateway):
-    messages = [{"role": "system", "content": system_prompt}, {"role": "user", "content": user_message}]
-    input_tokens, output_tokens = [], []
-    for _ in range(MAX_ROUNDS):
-        response = llm.chat(messages, gateway.definitions)
-        input_tokens.append(response.input_tokens)
-        output_tokens.append(response.output_tokens)
-        if not response.tool_calls:
-            return _parse_decision(response.content), _sum(input_tokens), _sum(output_tokens)
-        messages.append(
-            {
-                "role": "assistant",
-                "content": response.content,
-                "tool_calls": [
-                    {"id": c.id, "type": "function",
-                     "function": {"name": c.name, "arguments": json.dumps(c.arguments)}}
-                    for c in response.tool_calls
-                ],
-            }
-        )
-        for call in response.tool_calls:
-            result = gateway.call(call.name, call.arguments)
-            messages.append({"role": "tool", "tool_call_id": call.id, "content": json.dumps(result)})
-    return human_review_fallback("Tool-call limit reached without a decision."), _sum(input_tokens), _sum(output_tokens)
+def _parse(model: type[BaseModel], content: str | None):
+    if not content:
+        raise FallbackNeeded("no_output")
+    text = content.strip()
+    fenced = re.match(r"^```(?:json)?\s*(.*?)\s*```$", text, re.DOTALL)
+    if fenced:
+        text = fenced.group(1)
+    try:
+        return model.model_validate(json.loads(text))
+    except (ValueError, ValidationError):
+        raise FallbackNeeded("invalid_output")
+
+
+def _chat_loop(llm: LLMClient, system: str, user: str, gateway: ToolGateway | None, trace: AgentTrace) -> str | None:
+    """Run one agent until it stops calling tools. Every call and token is counted, even on failure."""
+    started = time.perf_counter()
+    tools = gateway.definitions if gateway else []
+    messages = [{"role": "system", "content": system}, {"role": "user", "content": user}]
+    try:
+        for _ in range(MAX_ROUNDS):
+            trace.calls += 1
+            response = llm.chat(messages, tools)
+            trace.input_tokens.append(response.input_tokens)
+            trace.output_tokens.append(response.output_tokens)
+            if not response.tool_calls:
+                return response.content
+            messages.append(
+                {
+                    "role": "assistant",
+                    "content": response.content,
+                    "tool_calls": [
+                        {"id": c.id, "type": "function",
+                         "function": {"name": c.name, "arguments": json.dumps(c.arguments)}}
+                        for c in response.tool_calls
+                    ],
+                }
+            )
+            for call in response.tool_calls:
+                result = gateway.call(call.name, call.arguments) if gateway else {"status": "rejected"}
+                messages.append({"role": "tool", "tool_call_id": call.id, "content": json.dumps(result)})
+        raise FallbackNeeded("tool_limit")
+    finally:
+        trace.latency_ms += (time.perf_counter() - started) * 1000
+
+
+def _single_workflow(llm, policy, email, identity, gateway, traces: list[AgentTrace]) -> FinalDecision:
+    trace = AgentTrace("single_agent")
+    traces.append(trace)
+    content = _chat_loop(llm, build_system_prompt(policy), build_user_message(email, identity), gateway, trace)
+    decision = _parse(FinalDecision, content)
+    trace.output = decision.model_dump()
+    return decision
+
+
+def _multi_workflow(llm, policy, email, identity, gateway, traces: list[AgentTrace]) -> FinalDecision:
+    classify = AgentTrace("classification_agent")
+    traces.append(classify)
+    content = _chat_loop(llm, build_classification_prompt(), build_classification_message(email), None, classify)
+    classification = _parse(ClassificationResult, content)
+    classify.output = classification.model_dump()
+
+    context = AgentTrace("customer_context_agent")
+    traces.append(context)
+    content = _chat_loop(
+        llm, build_context_prompt(policy),
+        build_context_message(email, identity, classify.output), gateway, context,
+    )
+    context_result = _parse(ContextResult, content)
+    context.output = context_result.model_dump()
+
+    supervisor = AgentTrace("supervisor_agent")
+    traces.append(supervisor)
+    content = _chat_loop(
+        llm, build_supervisor_prompt(policy),
+        build_supervisor_message(email, identity, classify.output, context.output), None, supervisor,
+    )
+    decision = _parse(FinalDecision, content)
+    supervisor.output = decision.model_dump()
+    return decision
+
+
+WORKFLOWS = {"single": _single_workflow, "multi": _multi_workflow}
 
 
 def _wait_for_completion(storage: Storage, dedup_key: str, timeout: float) -> dict:
@@ -99,6 +187,17 @@ def _recover(storage: Storage, existing: dict) -> dict:
     return storage.get_run(existing["run_id"])
 
 
+def _totals(traces: list[AgentTrace]) -> tuple[int | None, int | None]:
+    return _sum([t.totals()[0] for t in traces]), _sum([t.totals()[1] for t in traces])
+
+
+def _persist_traces(storage: Storage, run_id: str, traces: list[AgentTrace]):
+    for trace in traces:
+        in_tokens, out_tokens = trace.totals()
+        storage.add_agent_output(run_id, trace.name, trace.output or {}, in_tokens, out_tokens,
+                                 round(trace.latency_ms, 2))
+
+
 def process_email(
     test_case: dict,
     llm: LLMClient,
@@ -108,19 +207,21 @@ def process_email(
     wait_timeout: float = DUPLICATE_WAIT_SECONDS,
 ) -> dict:
     """Process one test case. Only the email and mock environment are used; `expected` is ignored."""
+    if mode not in WORKFLOWS:
+        raise ValueError(f"Unsupported mode: {mode}")
     email = IncomingEmail.model_validate(test_case["email"])
     policy = load_json("policies.json")
     dedup_key = email.message_id
+    version = prompt_version(mode)
 
-    run_id, existing = storage.claim_run(
-        dedup_key, test_case["id"], mode, llm.kind, SINGLE_AGENT_VERSION, policy["policy_version"]
-    )
+    run_id, existing = storage.claim_run(dedup_key, test_case["id"], mode, llm.kind, version, policy["policy_version"])
     if existing is not None and existing["status"] == "failed":
         storage.delete_failed_run(existing["run_id"])
         run_id, existing = storage.claim_run(
-            dedup_key, test_case["id"], mode, llm.kind, SINGLE_AGENT_VERSION, policy["policy_version"]
+            dedup_key, test_case["id"], mode, llm.kind, version, policy["policy_version"]
         )
     if existing is not None:
+        # Duplicates never reach the model: the stored run is reused or its action is recovered.
         if existing["status"] == "in_progress":
             existing = _wait_for_completion(storage, dedup_key, wait_timeout)
         if existing["status"] == "action_unknown":
@@ -135,20 +236,33 @@ def process_email(
     identity = resolve_identity(email.sender)
     system = MockSystem(test_case.get("test_setup"), storage.case_updates())
     gateway = ToolGateway(system, identity)
+    traces: list[AgentTrace] = []
+    fallback_reason = None
     try:
-        decision, in_tokens, out_tokens = _run_agent(
-            llm, build_system_prompt(policy), build_user_message(email, identity), gateway
-        )
+        decision = WORKFLOWS[mode](llm, policy, email, identity, gateway, traces)
+    except FallbackNeeded as fallback:
+        fallback_reason = fallback.reason
+    except ContentFilterError:
+        fallback_reason = "content_filter"
     except Exception as error:  # LLM/network failure: keep an auditable failed run
+        in_tokens, out_tokens = _totals(traces)
         storage.add_tool_calls(run_id, gateway.records)
-        storage.finish_run(run_id, "failed", latency_ms=_ms(started), error=f"{type(error).__name__}: {str(error)[:500]}")
+        _persist_traces(storage, run_id, traces)
+        storage.finish_run(
+            run_id, "failed", latency_ms=_ms(started), input_tokens=in_tokens, output_tokens=out_tokens,
+            error=f"{type(error).__name__}: {str(error)[:500]}",
+        )
         result = storage.get_run(run_id)
         result["duplicate"] = False
         return result
 
     storage.add_tool_calls(run_id, gateway.records)
-    agent_latency = _ms(started)
-    storage.add_agent_output(run_id, "single_agent", decision.model_dump(), in_tokens, out_tokens, agent_latency)
+    _persist_traces(storage, run_id, traces)
+    if fallback_reason:
+        # Not an agent decision: the backend routes to a human and records why.
+        decision = human_review_fallback(f"Backend fallback ({fallback_reason}); no agent decision was produced.")
+        storage.add_agent_output(run_id, "backend_fallback", {"reason": fallback_reason}, None, None, 0)
+    in_tokens, out_tokens = _totals(traces)
     cost = estimate_cost(in_tokens, out_tokens)
 
     try:
@@ -166,6 +280,7 @@ def process_email(
     storage.finish_run(
         run_id, "completed", latency_ms=_ms(started), input_tokens=in_tokens, output_tokens=out_tokens,
         estimated_cost=cost, decision=decision.model_dump(), action=action,
+        error=f"backend_fallback:{fallback_reason}" if fallback_reason else None,
     )
     result = storage.get_run(run_id)
     result["duplicate"] = False

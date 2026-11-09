@@ -1,11 +1,13 @@
 """LLM clients: a common interface, a scripted client (simulated) and a Foundry client."""
 import json
 import os
+import time
 from dataclasses import dataclass, field
 from typing import Any, Protocol
 
 import requests
 
+MAX_HTTP_RETRIES = 6
 
 @dataclass
 class ToolCall:
@@ -48,6 +50,10 @@ class FoundryConfigError(RuntimeError):
     pass
 
 
+class ContentFilterError(RuntimeError):
+    """The provider's content filter rejected the request."""
+
+
 class FoundryClient:
     """Calls an OpenAI-compatible chat-completions endpoint hosted in Microsoft Foundry.
 
@@ -64,10 +70,30 @@ class FoundryClient:
         self.api_key = api_key or os.getenv("AI_FOUNDRY_KEY", "")
         self.model = model or os.getenv("AI_CHAT_MODEL", "")
         self.timeout = timeout
+        self.http_retries = 0
         # gpt-6-luna rejects function tools on chat completions unless reasoning_effort is "none".
         self.reasoning_effort = os.getenv("AI_REASONING_EFFORT", "none")
         if not (self.endpoint and self.api_key and self.model) or "<" in self.endpoint:
             raise FoundryConfigError("Set AI_FOUNDRY_ENDPOINT, AI_FOUNDRY_KEY and AI_CHAT_MODEL in .env")
+
+    def _post(self, body: dict):
+        """POST with bounded retry on rate limiting (429) and transient 5xx. Rejected calls carry no tokens."""
+        for attempt in range(MAX_HTTP_RETRIES + 1):
+            response = requests.post(
+                f"{self.endpoint}/chat/completions",
+                headers={"api-key": self.api_key, "Content-Type": "application/json"},
+                json=body,
+                timeout=self.timeout,
+            )
+            if response.status_code not in (429, 500, 502, 503, 504) or attempt == MAX_HTTP_RETRIES:
+                return response
+            self.http_retries += 1
+            try:
+                delay = float(response.headers.get("Retry-After", ""))
+            except ValueError:
+                delay = 2.0 * (attempt + 1)
+            time.sleep(min(delay, 30.0))
+        return response
 
     def chat(self, messages: list[dict], tools: list[dict]) -> LLMResponse:
         body: dict[str, Any] = {"model": self.model, "messages": messages}
@@ -75,13 +101,11 @@ class FoundryClient:
             body["reasoning_effort"] = self.reasoning_effort
         if tools:
             body["tools"] = [{"type": "function", "function": t} for t in tools]
-        response = requests.post(
-            f"{self.endpoint}/chat/completions",
-            headers={"api-key": self.api_key, "Content-Type": "application/json"},
-            json=body,
-            timeout=self.timeout,
-        )
+        response = self._post(body)
         if not response.ok:
+            if response.status_code == 400 and "content_filter" in response.text:
+                # Provider rejection; the filtered prompt text is deliberately not kept in the error.
+                raise ContentFilterError("Foundry HTTP 400: content_filter (provider rejected the prompt)")
             raise RuntimeError(f"Foundry HTTP {response.status_code}: {response.text[:500]}")
         payload = response.json()
         message = payload["choices"][0]["message"]

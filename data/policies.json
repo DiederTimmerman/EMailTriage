@@ -88,16 +88,16 @@
         "priority": "High"
       },
       {
-        "id": "PRIORITY-003",
-        "condition": "An unresolved complaint has at least two previous follow-up contacts.",
-        "priority": "High"
-      },
-      {
-        "id": "PRIORITY-004",
-        "condition": "A delivery change or cancellation must be assessed before imminent dispatch.",
-        "priority": "High"
-      },
-      {
+    "id": "PRIORITY-003",
+    "condition": "The same unresolved complaint has at least two previous customer contacts, including the initial request.",
+    "priority": "High"
+    },
+    {
+      "id": "PRIORITY-004",
+      "condition": "An address change or cancellation must be assessed before imminent dispatch. Imminent dispatch requires an explicit same-day dispatch indication or a Pending Dispatch order with expected delivery within one calendar day of processing.",
+      "priority": "High"
+    },
+     {
         "id": "PRIORITY-005",
         "condition": "The message is a compliment without an unresolved request.",
         "priority": "Low"
@@ -106,7 +106,19 @@
         "id": "PRIORITY-006",
         "condition": "The message is spam or an unrelated promotional offer.",
         "priority": "Low"
-      }
+      },
+       {
+        "id": "PRIORITY-007",
+        "condition": "An overdue order has conflicting delivery statuses and receipt cannot be reliably confirmed.",
+        "priority": "High",
+        "human_review_required": true
+    },
+     {
+      "id": "PRIORITY-008",
+      "condition": "A requested delivery redirection is time-sensitive and conflicting sources prevent determining whether dispatch has occurred.",
+      "priority": "High",
+      "human_review_required": true
+   }
     ],
     "interpretation": [
       "The word urgent alone does not justify High or Critical priority.",

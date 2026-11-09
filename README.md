@@ -1,8 +1,8 @@
 # AI Email Operations Center
 
 Prototype that triages customer emails with an LLM, using read-only mock tools and a deterministic action executor.
-This repo currently implements the **single-agent baseline**. The multi-agent workflow and the comparison are planned
-next (see `docs/Implementation_Plan.md`).
+This repo implements a **single-agent baseline** and a **multi-agent workflow** (classification, customer context,
+supervisor), selectable in the API (`mode=single|multi`) and dashboard. See `docs/Comparison_Single_vs_Multi.md`.
 
 ## Implementation status
 
@@ -13,11 +13,11 @@ next (see `docs/Implementation_Plan.md`).
 | Deterministic executor, SQLite storage, idempotency keys, duplicate/concurrency/timeout recovery | Implemented |
 | FastAPI (`/emails`, `/process/{id}`, `/runs/{id}`, `/runs/{id}/evaluation`), Streamlit dashboard | Implemented |
 | Evaluator against `expected` (never passed to agents) | Implemented |
-| Foundry client | Implemented, **not yet verified live**: confirm the request shape against our Foundry project's connection example |
+| Foundry client | Implemented, verified live (`AI_CHAT_MODEL`, `AI_REASONING_EFFORT`, retry on 429/5xx) |
 | Automated tests with a scripted LLM (labelled `simulated`) | Implemented |
-| Live Foundry end-to-end run (opt-in) | Pending (needs credentials) |
+| Live Foundry end-to-end runs (`python -m backend.run_all`) | Done: single and multi, 30 emails each |
 | OpenTelemetry tracing, CI workflow | Planned |
-| Multi-agent mode and comparison | Planned |
+| Multi-agent mode (backend, API, dashboard) and live comparison (N=1; repeat before concluding) | Implemented |
 
 Foundry approach: explicitly named prompt-based agent calls (`single_agent_v1`), not Foundry Agent Service.
 Actions are executed only against the local mock store and labelled `simulated`; proposals that execute nothing are
@@ -41,6 +41,8 @@ Copy-Item .env.example .env   # then fill in Foundry settings; .env is git-ignor
 ```powershell
 .\start_backend.ps1     # FastAPI on :8000
 .\start_frontend.ps1    # Streamlit on :8501 (other terminal)
+# Multi-agent dashboard (mockup layout, docs/dasboard.png):
+#   .\.venv\Scripts\python -m streamlit run frontend\app_multi.py
 ```
 
 Without credentials, choose the **simulated** model in the dashboard (email-003 only):

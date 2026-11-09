@@ -7,13 +7,24 @@ PRIMARY OBJECTIVE
 Demonstrate the practical value of specialized agents sharing context.
 Do not merely split one prompt into several cosmetic steps.
 
+First prototype capability
+
+Process a customer support email and determine:
+
+- what information is already present,
+- what critical information is still missing or needs validation,
+- which internal sources should be consulted,
+- and what the next operational action should be.
+
+Missing info is any operational context required to take the next support action that is not fully available in the email itself and must be retrieved or validated from internal systems.
+
 PRIMARY DEMO
 Use email-003 from data/emails.json (data/testmail.json was removed so
 there is one authoritative demo input):
 An existing customer (Laura Jansen, CUST-88210) reports damaged items from
 order 67102, references case CS-4471, and reports repeated previous contact.
 
-IMPLEMENT THREE SPECIALIZED AI AGENTS
+# IMPLEMENT THREE SPECIALIZED AI AGENTS
 
 1. Classification Agent (see prompt docs/version_one/classification_v1.md)
 - Read only the incoming email.
@@ -219,7 +230,7 @@ ai-email-ops/
 └── README.md
 ```
 
-## CLARIFIED DECISIONS (approved answers)
+## CLARIFIED DECISIONS
 
 1. **Foundry:** Microsoft Foundry for all live model calls. Explicitly named prompt-based agents first. Foundry Agent Service only if the assignment explicitly requires it. Document the actual implementation.
 2. **Deployment/auth:** same Foundry deployment, model settings and authentication for both modes. Follow the connection example of our actual Foundry project. Credentials only in Codespaces secrets or an ignored `.env`; `.env.example` uses dotenv syntax `NAME=value`. Never commit credentials.

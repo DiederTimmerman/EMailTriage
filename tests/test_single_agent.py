@@ -25,7 +25,7 @@ def test_email_003_end_to_end_updates_existing_case(storage):
 
     assert run["status"] == "completed"
     assert run["llm_kind"] == "simulated"
-    assert run["prompt_version"] == "single_agent_v1"
+    assert run["prompt_version"].startswith("single_agent_v1")
     assert run["decision"]["action"] == "update_existing_case"
     assert run["decision"]["case_id"] == "CS-4471"
     assert run["action"]["status"] == "executed"
