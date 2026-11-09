@@ -161,3 +161,9 @@ The rerun result
 ## Foundry connection (must work first time)
 
 Before any live call, confirm in `.env`: `AI_FOUNDRY_ENDPOINT` (ending `/openai/v1`), `AI_FOUNDRY_KEY`, `AI_CHAT_MODEL` = an existing deployment that supports function calling (list deployments to check), and `AI_REASONING_EFFORT=none` for gpt-6-luna. Full details: `docs/Squad_Implementation.md` section "VERIFIED FOUNDRY CONNECTION". Restart the backend after changing `.env`.
+
+
+## Monitoring
+
+
+

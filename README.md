@@ -16,7 +16,8 @@ supervisor), selectable in the API (`mode=single|multi`) and dashboard. See `doc
 | Foundry client | Implemented, verified live (`AI_CHAT_MODEL`, `AI_REASONING_EFFORT`, retry on 429/5xx) |
 | Automated tests with a scripted LLM (labelled `simulated`) | Implemented |
 | Live Foundry end-to-end runs (`python -m backend.run_all`) | Done: single and multi, 30 emails each |
-| OpenTelemetry tracing, CI workflow | Planned |
+| OpenTelemetry tracing (`backend/telemetry.py`): spans per email, LLM call and MAF executor; Application Insights when `APPLICATIONINSIGHTS_CONNECTION_STRING` is set in `.env`, else console; no email content in spans | Implemented |
+| CI workflow | Planned |
 | Multi-agent mode (backend, API, dashboard) and live comparison (N=1; repeat before concluding) | Implemented |
 | Decision gate (`AI_DECISION_MODEL`, Foundry Decisions API) in front of the full flow; `--gate`, `gate=true`, UI checkbox | Implemented on Microsoft-Decision-1 (`/providers/microsoft/v1/systemone`); measured in [docs/performance_flow.md](docs/performance_flow.md) |
 

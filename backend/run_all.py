@@ -229,6 +229,8 @@ def summarize(results: list[dict]) -> dict:
 
 def main() -> None:
     load_dotenv()
+    from backend.telemetry import setup_tracing
+    setup_tracing()
     parser = argparse.ArgumentParser()
     parser.add_argument("--mode", default="single", choices=["single", "multi", "maf"])
     parser.add_argument("--llm", default="foundry", choices=["foundry", "simulated"])

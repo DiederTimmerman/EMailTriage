@@ -7,6 +7,7 @@ from backend.evaluator import evaluate_run
 from backend.llm import FoundryClient, FoundryConfigError
 from backend.orchestrator import get_test_case, load_test_cases, process_email
 from backend.storage import RUNTIME_DIR, storage_for_mode
+from backend.telemetry import setup_tracing
 from backend.tools import (
     find_customer_by_email,
     find_order,
@@ -14,6 +15,7 @@ from backend.tools import (
 )
 
 load_dotenv()
+setup_tracing()
 
 app = FastAPI(title="Email Operations Mock Tools API")
 

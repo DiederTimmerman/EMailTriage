@@ -8,3 +8,4 @@ pytest
 httpx
 agent-framework-core==1.25.0
 opentelemetry-sdk
+azure-monitor-opentelemetry

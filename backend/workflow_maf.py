@@ -9,7 +9,6 @@ Failures inside an executor are recorded on the shared state and routed to Finis
 applies the same fallback / failed-run handling as for the other modes.
 """
 import asyncio
-import os
 import time
 from dataclasses import dataclass, field
 
@@ -28,28 +27,6 @@ from backend.prompts import (
 from backend.schemas import ClassificationResult, ContextResult, FinalDecision
 
 tracer = otel.get_tracer("emailtriage.maf")
-_tracing_ready = False
-
-
-def setup_tracing() -> None:
-    """Console span export by default; Application Insights only when a connection string is configured."""
-    global _tracing_ready
-    if _tracing_ready:
-        return
-    _tracing_ready = True
-    connection = os.getenv("APPLICATIONINSIGHTS_CONNECTION_STRING")
-    try:
-        if connection:
-            from azure.monitor.opentelemetry import configure_azure_monitor
-            configure_azure_monitor(connection_string=connection)
-            return
-        from opentelemetry.sdk.trace import TracerProvider
-        from opentelemetry.sdk.trace.export import BatchSpanProcessor, ConsoleSpanExporter
-    except ImportError:
-        return
-    provider = TracerProvider()
-    provider.add_span_processor(BatchSpanProcessor(ConsoleSpanExporter()))
-    otel.set_tracer_provider(provider)
 
 
 @dataclass

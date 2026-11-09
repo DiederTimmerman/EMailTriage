@@ -35,6 +35,7 @@ from backend.schemas import (
     human_review_fallback,
 )
 from backend.storage import Storage
+from backend.telemetry import span
 from backend.tools import load_json
 
 MAX_ROUNDS = 8
@@ -97,7 +98,11 @@ def _chat_loop(llm: LLMClient, system: str, user: str, gateway: ToolGateway | No
     try:
         for _ in range(MAX_ROUNDS):
             trace.calls += 1
-            response = llm.chat(messages, tools)
+            with span("llm.chat", **{"agent.name": trace.name, "llm.tools_offered": len(tools)}) as current:
+                response = llm.chat(messages, tools)
+                current.set_attribute("llm.input_tokens", response.input_tokens or 0)
+                current.set_attribute("llm.output_tokens", response.output_tokens or 0)
+                current.set_attribute("llm.tool_calls", len(response.tool_calls or []))
             trace.input_tokens.append(response.input_tokens)
             trace.output_tokens.append(response.output_tokens)
             if not response.tool_calls:
@@ -221,7 +226,20 @@ def _run_gate(gate, email: IncomingEmail, traces: list[AgentTrace]) -> FinalDeci
     return None if call.result.route_to_full_agent_flow else fast_path_decision(email, call.result)
 
 
-def process_email(
+def process_email(test_case: dict, llm: LLMClient, storage: Storage, mode: str = "single", **kwargs) -> dict:
+    """Process one test case inside a trace span (ids, mode, status, counts and timing only)."""
+    with span("triage.process_email", **{"email.test_id": test_case.get("id"), "triage.mode": mode,
+                                          "llm.kind": llm.kind}) as current:
+        result = _process_email(test_case, llm, storage, mode, **kwargs)
+        for key, attr in (("run_id", "run.id"), ("status", "run.status"), ("decision_source", "run.decision_source"),
+                          ("input_tokens", "llm.input_tokens"), ("output_tokens", "llm.output_tokens")):
+            if result.get(key) is not None:
+                current.set_attribute(attr, result[key])
+        current.set_attribute("run.duplicate", bool(result.get("duplicate")))
+        return result
+
+
+def _process_email(
     test_case: dict,
     llm: LLMClient,
     storage: Storage,
