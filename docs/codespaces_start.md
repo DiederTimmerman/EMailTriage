@@ -46,3 +46,10 @@ foreach($q in 'prompt evaluation','pytest','opentelemetry tracing'){ "=== $q"; n
 npx skills add daymade/claude-code-skills@promptfoo-evaluation -g -y
 npx skills add github/awesome-copilot@pytest-coverage -g -y
 npx skills add github/awesome-copilot@appinsights-instrumentation -g -y
+
+# Make squad team
+
+ squad_start to make squad team, goal, architecture etc....
+ set /autopilot
+
+ Lead, review the current backend/frontend structure and propose the first milestone.

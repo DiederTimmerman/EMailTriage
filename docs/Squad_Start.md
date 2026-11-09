@@ -106,7 +106,7 @@ Start with processing one synthetic customer email and one AI agent (General Cha
 - retrieve customer and order context using local mocktools
 - then check for completeness
 - obtain a structured supervisor decision
-- and persist a mockticket in tickets.json.
+- and persist a mock ticket/action in SQLite (runtime/prototype.db).
 
 Start with checking if AI enpoints work
 Provide a Streamlit dashboard

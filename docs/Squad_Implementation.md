@@ -8,19 +8,20 @@ Demonstrate the practical value of specialized agents sharing context.
 Do not merely split one prompt into several cosmetic steps.
 
 PRIMARY DEMO
-Use testmail.json. email-003:
-An existing customer reports damaged items from order 67102,
-references case CS-4471, and reports repeated previous contact.
+Use email-003 from data/emails.json (data/testmail.json was removed so
+there is one authoritative demo input):
+An existing customer (Laura Jansen, CUST-88210) reports damaged items from
+order 67102, references case CS-4471, and reports repeated previous contact.
 
 IMPLEMENT THREE SPECIALIZED AI AGENTS
 
-1. Classification Agent (see prompt classificatiom_v1 file)
+1. Classification Agent (see prompt docs/version_one/classification_v1.md)
 - Read only the incoming email.
 - Identify intent and propose a department.
 - Extract order, customer and case references.
 - Do not access CRM or execute actions.
 
-2. Customer Context Agent (see prompt customer_contect_v1 file)
+2. Customer Context Agent (see prompt docs/version_one/customer_context_v1.md)
 - Receive the email and extracted references.
 - Use read-only customer, order and case tools.
 - Verify record ownership.
@@ -28,7 +29,7 @@ IMPLEMENT THREE SPECIALIZED AI AGENTS
 - Return facts with source references.
 - Treat email statements as customer claims until verified.
 
-3. Supervisor Agent (see prompt supervisor_v1 file)
+3. Supervisor Agent (see prompt docs/version_one/supervisor_v1.md)
 - Receive the email, classification result, retrieved context,
   and approved routing/escalation rules.
 - Resolve conflicting recommendations.
@@ -40,14 +41,14 @@ CONTROLLED ACTION COMPONENT
 
 - Use deterministic Python code, not another AI agent.
 - Validate the supervisor decision.
-- Update an existing mock case or create a mockticket when appropriate.
+- Update an existing mock case or create a mock ticket when appropriate.
 - Persist the action in SQLite.
 - Prevent duplicate actions with a unique idempotency key.
 - Do not send real emails or connect to production systems.
 
-## Requerements
+## Requirements
 
-We build two protypes. First build the single agent mode. If we finished that we mark as successfull
+We build two prototypes. First build the single-agent mode. When it is finished, mark it as successful.
 After that we build the same prototype but multi-agent.
 
 BASELINE (single agent)
@@ -71,7 +72,7 @@ For both prototypes:
 Persist:
 
 - prompt version;
-- actual toolcalls and results;
+- actual tool calls and results;
 - agent outputs;
 - final decision;
 - action result;
@@ -88,16 +89,16 @@ Preserve state within duplicate-processing tests.
 - FastAPI backend
 - Python orchestrator
 - Azure AI Foundry for agent calls
-- JSON-backed mocktools
+- JSON-backed mock tools
 - SQLite for runs and actions
 
 ## FOUNDRY IMPLEMENTATION
 
-Confirm whether the assignment requires Foundry Agent Service.
-If yes, create three separate agents using the selected project's
-supported SDK and authentication.
-Otherwise use three distinct, explicitly named prompt-based agent calls.
-Document which approach is implemented.
+Decision: use Microsoft Foundry for all live model calls. Implement three
+distinct, explicitly named prompt-based agent calls first. Use Foundry Agent
+Service only if the assignment explicitly requires it ("use Foundry" alone does
+not). Follow the connection example of our actual Foundry project; do not assume
+endpoint or SDK compatibility. Document which approach is implemented.
 
 ## DASHBOARD implementation
 
@@ -120,7 +121,7 @@ Display:
 - Do not claim multi-agent superiority unless results support it.
 - Make sure all integration tests succeed using emails.json
 
-## Integration Tests
+## Integration Tests (original Dutch text, preserved as supplied)
 
 - Normale tests: voer 001–025 uit met de bijbehorende mock-toolresultaten.
 - Duplicatentests: voer 026–028 uit nadat de oorspronkelijke berichten zijn voltooid.
@@ -185,29 +186,50 @@ executes permitted actions.
 
 ## Project structure
 
+```
 ai-email-ops/
 ├── frontend/
-│   └── app.py                 # Streamlit-dashboard
+│   └── app.py                 # Streamlit dashboard
 ├── backend/
-│   ├── main.py                # FastAPI-endpoints
+│   ├── main.py                # FastAPI endpoints
 │   ├── orchestrator.py        # Workflow
-│   ├── foundry_client.py      # Azure-aanroepen
-│   ├── prompts.py             # Agentinstructies
-│   ├── schemas.py             # Input/outputvalidatie
-│   ├── tools.py               # Mock CRM/order/tickettools
-│   ├── storage.py             # SQLite en deduplicatie
-│   └── evaluator.py           # Vergelijking met expected
+│   ├── foundry_client.py      # Azure/Foundry calls
+│   ├── prompts.py             # Agent instructions
+│   ├── schemas.py             # Input/output validation
+│   ├── tools.py               # Mock CRM/order/ticket tools
+│   ├── storage.py             # SQLite and deduplication
+│   └── evaluator.py           # Comparison with expected
 ├── docs/
-│   ├── version_one
-│       └── single_agent_v1.md
+│   └── version_one/
+│       ├── classification_v1.md
+│       ├── customer_context_v1.md
+│       ├── single_agent_v1.md
+│       └── supervisor_v1.md
 ├── data/
 │   ├── emails.json
 │   ├── customers.json
 │   ├── orders.json
+│   ├── cases.json             # Case history (required for CS-4471)
 │   └── policies.json
 ├── runtime/
-│   └── prototype.db           # Gegenereerde uitvoeringsstatus
+│   └── prototype.db           # Generated run state (git-ignored; authoritative ticket/action store)
 ├── .env.example
 ├── .gitignore
 ├── requirements.txt
 └── README.md
+```
+
+## CLARIFIED DECISIONS (approved answers)
+
+1. **Foundry:** Microsoft Foundry for all live model calls. Explicitly named prompt-based agents first. Foundry Agent Service only if the assignment explicitly requires it. Document the actual implementation.
+2. **Deployment/auth:** same Foundry deployment, model settings and authentication for both modes. Follow the connection example of our actual Foundry project. Credentials only in Codespaces secrets or an ignored `.env`; `.env.example` uses dotenv syntax `NAME=value`. Never commit credentials.
+3. **Demo:** email-003 (Laura Jansen, CS-4471, order 67102) from `data/emails.json`. `data/testmail.json` was removed.
+4. **Tools:** model-directed function calling for read-only tools. The backend validates tool names, arguments and authorization before execution and records calls/results safely. Trusted identity is supplied separately from email content. An order number or visible sender address alone does not prove access.
+5. **Tests:** scripted/fake LLM responses in automated tests (labelled `simulated`), plus opt-in live Foundry tests. The final demo includes at least one actual Foundry end-to-end run. Simulated and live results are reported separately.
+6. **Language:** code, UI, prompts and README in English. The Dutch assignment text stays as supplied.
+7. **Tokens/cost:** record input/output tokens when the API returns them. Estimate cost only when deployment pricing and its date are configured; otherwise show "Cost unavailable", never zero. Include every agent call and retry in totals.
+8. **Order:** single-agent baseline first, then multi-agent. Evaluate both against the same frozen dataset and criteria. Do not weaken the baseline or block the comparison indefinitely; document failures and continue.
+9. **Data:** create and validate `data/policies.json` and `data/cases.json` (case history required for CS-4471). SQLite is the authoritative runtime ticket/action store. The empty `tickets.json` was removed. Prompt files: `classification_v1.md`, `customer_context_v1.md`.
+10. **No label leakage:** never pass expected, scenario, test IDs or raw `test_setup` to agents. Only the email, permitted tool results, trusted authorization and approved policy. `test_setup` configures the mock environment; `expected` belongs only to evaluation. Add a leakage test.
+11. **Idempotency:** SQLite transactions and unique idempotency keys. Concurrency tests start from isolated initial state. Test 030: simulate a ticket created despite a timeout, then recover it with the same key instead of creating another. SQLite alone does not guarantee exactly-once execution against a future external API.
+12. **Telemetry privacy:** no raw email bodies, attachments, credentials or customer details in telemetry. Use opaque run IDs, tool names, timing, status and sanitized error metadata; keyed hashes only when correlation needs them. Detailed synthetic payloads stored locally for evaluation are kept separate, access-controlled and excluded from Git.
