@@ -113,4 +113,32 @@ Provide a Streamlit dashboard
 
 FastAPI endpoints
 Execution traces (log api calls too) 
-and evaluation against 30 test scenarios using e
+and evaluation against 30 test scenarios using 
+
+## Make identity explicit
+
+{
+  "authenticated_customer_id": "CUST-88210",
+  "identity_status": "verified",
+  "identity_source": "mock_identity_provider"
+}
+
+## Two important integration test to run
+
+We have to prove differences between single and multiple agent system. We start we single angent system
+
+Set acceptance thresholds before running. For example, a provisional prototype target could be at least 90% correct routing, zero missed critical cases, zero unauthorized disclosures and zero duplicate actions. These are proposed targets, not established results.
+
+Tests should be able to rerun. The dashboard should show three buttons to start check for new e-mail => this first processes one e-mail. second time is processes all e-mail. Reset: to start over again. Button to switch one agent mode to multi agent mode.
+
+Don't start the multi agent without approval!!!!
+
+## After multiple-prototype has run
+
+We have to show
+
+One complete executed email flow.
+The comparison table.
+One failed test.
+The prompt/code change that fixes it.
+The rerun result

@@ -33,3 +33,8 @@ curl -i -G "http://127.0.0.1:8000/invoices/INV-2026-1847" \
   --data-urlencode "customer_id=CUST-55390"
 
 # Make env example and env file for foundry
+
+# Make docs
+
+- Make Squad start
+- Make version oen foleder and aat single_agent_v1.md prompt
