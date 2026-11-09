@@ -120,3 +120,6 @@ python -m backend.run_all --mode multi --llm foundry --gate --workers 1 --tag pe
 
 API: `POST /process/{test_id}?mode=multi&gate=true`. UI: sidebar checkbox "Decision gate first".
 Offline tests: `python -m pytest -q tests/test_gate.py`.
+
+## 7. Worker count (increment 5)
+See the worker-count table in [Comparison_Single_vs_Multi.md](Comparison_Single_vs_Multi.md): 2 workers were not faster than 1 for multi or MAF because of 429 back-off; keep `--workers 2` as default but report the count with every timing.

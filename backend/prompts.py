@@ -50,7 +50,7 @@ def load_prompt(name: str) -> str:
 
 
 def prompt_version(mode: str) -> str:
-    base = MULTI_AGENT_VERSION if mode == "multi" else SINGLE_AGENT_VERSION
+    base = MULTI_AGENT_VERSION if mode in ("multi", "maf") else SINGLE_AGENT_VERSION
     return f"{base}+{PROMPT_REVISION}"
 
 

@@ -230,7 +230,7 @@ def summarize(results: list[dict]) -> dict:
 def main() -> None:
     load_dotenv()
     parser = argparse.ArgumentParser()
-    parser.add_argument("--mode", default="single", choices=["single", "multi"])
+    parser.add_argument("--mode", default="single", choices=["single", "multi", "maf"])
     parser.add_argument("--llm", default="foundry", choices=["foundry", "simulated"])
     parser.add_argument("--only", default="")
     parser.add_argument("--workers", type=int, default=2)

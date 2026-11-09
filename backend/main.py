@@ -17,7 +17,7 @@ load_dotenv()
 
 app = FastAPI(title="Email Operations Mock Tools API")
 
-MODES = {"single", "multi"}
+MODES = {"single", "multi", "maf"}
 
 
 def _mode(mode: str) -> str:

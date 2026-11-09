@@ -2,6 +2,7 @@
 
 single: Email -> Agent <-> read-only tools -> Decision -> executor
 multi:  Email -> Classification -> Customer Context <-> read-only tools -> Supervisor -> executor
+maf:    the multi flow as a Microsoft Agent Framework graph (backend/workflow_maf.py)
 """
 import json
 import re
@@ -38,7 +39,7 @@ from backend.tools import load_json
 
 MAX_ROUNDS = 8
 DUPLICATE_WAIT_SECONDS = 30.0
-MODES = ("single", "multi")
+MODES = ("single", "multi", "maf")
 
 
 def load_test_cases() -> list[dict]:
@@ -230,7 +231,7 @@ def process_email(
     gate=None,
 ) -> dict:
     """Process one test case. Only the email and mock environment are used; `expected` is ignored."""
-    if mode not in WORKFLOWS:
+    if mode not in MODES:
         raise ValueError(f"Unsupported mode: {mode}")
     email = IncomingEmail.model_validate(test_case["email"])
     policy = load_json("policies.json")
@@ -262,10 +263,14 @@ def process_email(
     traces: list[AgentTrace] = []
     fallback_reason = None
     fast_decision = None
-    if gate is not None:
+    if gate is not None and mode != "maf":
         fast_decision = _run_gate(gate, email, traces)
     try:
-        decision = fast_decision or WORKFLOWS[mode](llm, policy, email, identity, gateway, traces)
+        if mode == "maf":
+            from backend.workflow_maf import run_maf_workflow  # the gate is a node inside the graph
+            decision = run_maf_workflow(llm, policy, email, identity, gateway, traces, gate=gate, run_id=run_id)
+        else:
+            decision = fast_decision or WORKFLOWS[mode](llm, policy, email, identity, gateway, traces)
     except FallbackNeeded as fallback:
         fallback_reason = fallback.reason
     except ContentFilterError:
