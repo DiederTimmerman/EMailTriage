@@ -14,3 +14,6 @@ Agent Rai initialized and ready for work.
 ## Learnings
 
 Initial setup complete.
+
+- **Project goal/architecture (2026-11-09):** EMailTriage - LLM-assisted email triage. FastAPI backend, Streamlit frontend, LLM via Azure Foundry, OpenTelemetry, pytest, promptfoo, SQLite, JSON fixtures. Owner: Dieder Timmmermane. See .squad/decisions.md.
+

@@ -12,6 +12,15 @@
 
 | Name | Role | Charter | Status |
 |------|------|---------|--------|
+| Lead | Lead / Architect | .squad/agents/lead/charter.md | 🏗️ Active |
+| Backend | Backend Dev | .squad/agents/backend/charter.md | 🔧 Active |
+| Frontend | Frontend Dev | .squad/agents/frontend/charter.md | ⚛️ Active |
+| Tester | Tester / Eval Engineer | .squad/agents/tester/charter.md | 🧪 Active |
+| Infra | Infra / Observability Engineer | .squad/agents/infra/charter.md | ⚙️ Active |
+| Scribe | Durable Decision Merger | .squad/agents/scribe/charter.md | 📋 Scribe |
+| Ralph | Work Monitor | .squad/agents/ralph/charter.md | 🔄 Monitor |
+| Rai | RAI Reviewer | .squad/agents/Rai/charter.md | 🛡️ RAI |
+| Fact Checker | Fact Checker | .squad/agents/fact-checker/charter.md | 🔍 Verifier |
 
 
 ## Coding Agent
@@ -50,4 +59,7 @@
 ## Project Context
 
 - **Project:** EMailTriage
+- **Owner:** Dieder Timmmermane
+- **Stack:** Python — FastAPI backend, Streamlit frontend, LLM via Azure Foundry, OpenTelemetry, pytest, promptfoo, SQLite, JSON fixtures
+- **Goal:** LLM-assisted email triage (classify/prioritize emails, review in a UI)
 - **Created:** 2026-11-09

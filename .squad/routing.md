@@ -6,9 +6,14 @@ How to decide who handles what.
 
 | Work Type | Route To | Examples |
 |-----------|----------|----------|
-
-Preset installation adds concrete routes for the configured team. Add or edit rows
-here only when their agent names also exist in the casting registry.
+| Architecture, API contracts, triage, code review | Lead | Schema design, scope disputes, PR review |
+| FastAPI endpoints, LLM client/prompts, SQLite | Backend | `/triage` endpoint, Azure Foundry calls, models |
+| Streamlit UI, API client | Frontend | Inbox view, result display |
+| pytest, fixtures, promptfoo evals | Tester | Mocked-LLM tests, prompt regression suites |
+| Env, CI, OpenTelemetry, Azure config | Infra | start script, requirements, exporters, workflows |
+| Responsible-AI / content safety | Rai | Prompt and PII review |
+| Claim/URL verification, devil's advocate | Fact Checker | Pre-ship verification |
+| Decision merging | Scribe | decisions inbox → decisions.md |
 
 ## Issue Routing
 
