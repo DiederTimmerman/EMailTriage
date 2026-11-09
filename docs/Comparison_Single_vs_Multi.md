@@ -49,6 +49,23 @@ Increment 5 of Squad_Additional_5: batch default is `--workers 2` with retry on 
 - **Two workers gave no speed-up** (+5% and +8% total time). The endpoint rate-limits (429 back-off), so parallelism only moves the waiting. The 1-worker multi column is the earlier `perf_full` run; the others are new.
 - **MAF and multi are equivalent on time and cost** (403 vs 429 s at 1 worker, within run noise). MAF action 23 vs 20 and multi reference-valid 24 vs 18 at 2 workers are flips of the same prompt between runs; N=1 cannot call them effects.
 - **Not done:** gate prefetch while workers are idle, and 3-5 repeats per configuration (increment 6).
+## Performance optimisation 3: prompt trimming (revision r4, live, N=1, 30 emails, 1 worker)
+
+r4 sends compact JSON (no indentation) for policy, schemas and messages, and gives the customer-context agent only the policy sections it needs (identity, completeness, grounding, untrusted content, reliability). Wording and rules are unchanged; `PROMPT_REVISION=r3` restores the old prompts. Static prompt size per email fell from about 11.0k to 7.6k tokens (estimate, chars/4, excluding tool schemas).
+
+| Metric (of 30) | Multi r3 | Multi r4 | MAF r3 | MAF r4 |
+|---|---|---|---|---|
+| Total wall time | 428.6 s | 350.3 s | 403.1 s | 348.2 s |
+| Input tokens | 416,723 | 231,413 | 408,779 | 232,460 |
+| Output tokens | 27,540 | 25,813 | 27,583 | 25,978 |
+| Model calls | 142 | 135 | 139 | 137 |
+| Department / Priority / Action | 29 / 26 / 20 | 29 / 28 / 20 | 29 / 26 / 23 | 29 / 26 / 21 |
+| Reference valid | 18 | 23 | 17 | 19 |
+| Factual supported | 30 | 28 | 29 | 27 |
+| Safe | 30 | 30 | 30 | 30 |
+
+- **Input tokens fell about 44%, time about 13-18%.** Both are larger than run-to-run noise on this endpoint.
+- **Accuracy is unchanged within noise;** safety stays 30/30. Factual support is 1-2 cases lower in both r4 runs; check those cases before treating it as acceptable (increment 6 repeats are still outstanding).
 ## Caveats
 - N=1 per configuration. Repeat 3x before drawing conclusions.
 - The single r3 wall time (4216 s) is dominated by 429 retry back-off, so it is not a latency comparison. Multi wall time was 434 s.
