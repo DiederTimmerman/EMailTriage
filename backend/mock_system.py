@@ -6,6 +6,7 @@ it), retries transient failures and records every call.
 """
 import copy
 import time
+from email.utils import parseaddr
 from typing import Any, Callable
 
 from backend.schemas import TrustedIdentity
@@ -87,12 +88,27 @@ ENVIRONMENT_KEYS = {"carrier_status", "proof_of_delivery", "order_system_status"
 
 def resolve_identity(sender: str) -> TrustedIdentity:
     """Prototype stand-in for authenticated mailbox identity."""
-    result = find_customer_by_email(sender)
-    if result["status"] == "found":
-        return TrustedIdentity(status="verified", customer_id=result["data"]["customer_id"])
+    """Three checks must all pass: known unique sender, active account, registered domain."""
+    address = (parseaddr(sender)[1] or sender).strip().lower()
+    result = find_customer_by_email(address)
     if result["status"] == "ambiguous":
-        return TrustedIdentity(status="ambiguous")
-    return TrustedIdentity(status="unknown")
+        return TrustedIdentity(status="ambiguous", checks={"sender_known": False})
+    if result["status"] != "found":
+        return TrustedIdentity(status="unknown", checks={"sender_known": False})
+    customer = result["data"]
+    domain = address.rpartition("@")[2]
+    registered = {customer.get("contact_email", "").lower().rpartition("@")[2]}
+    registered |= {
+        c.get("email", "").lower().rpartition("@")[2] for c in customer.get("contacts", []) if c.get("verified")
+    }
+    checks = {
+        "sender_known": True,
+        "account_active": str(customer.get("status", "")).lower() == "active",
+        "domain_registered": domain in registered,
+    }
+    if all(checks.values()):
+        return TrustedIdentity(status="verified", customer_id=customer["customer_id"], checks=checks)
+    return TrustedIdentity(status="unknown", checks=checks)
 
 
 class MockSystem:

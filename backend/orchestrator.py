@@ -8,8 +8,10 @@ import re
 import time
 from dataclasses import dataclass, field
 
+import requests
 from pydantic import BaseModel, ValidationError
 
+from backend.decision_gate import GateError, fast_path_decision
 from backend.executor import ActionOutcomeUnknown, execute_action, idempotency_key
 from backend.llm import ContentFilterError, LLMClient, estimate_cost
 from backend.mock_system import MockSystem, ToolGateway, resolve_identity
@@ -198,6 +200,26 @@ def _persist_traces(storage: Storage, run_id: str, traces: list[AgentTrace]):
                                  round(trace.latency_ms, 2))
 
 
+def _run_gate(gate, email: IncomingEmail, traces: list[AgentTrace]) -> FinalDecision | None:
+    """Run the decision model first. A gate failure never blocks processing: the full flow is used instead."""
+    trace = AgentTrace("decision_gate")
+    traces.append(trace)
+    trace.calls = 1
+    started = time.perf_counter()
+    try:
+        call = gate.decide(email)
+    except (GateError, requests.RequestException) as error:
+        trace.latency_ms = (time.perf_counter() - started) * 1000
+        trace.output = {"route_to_full_agent_flow": True, "route_reason": "gate_error",
+                        "error": f"{type(error).__name__}: {str(error)[:200]}"}
+        return None
+    trace.latency_ms = call.latency_ms
+    trace.input_tokens.append(call.input_tokens)
+    trace.output_tokens.append(call.output_tokens)
+    trace.output = call.result.model_dump()
+    return None if call.result.route_to_full_agent_flow else fast_path_decision(email, call.result)
+
+
 def process_email(
     test_case: dict,
     llm: LLMClient,
@@ -205,6 +227,7 @@ def process_email(
     mode: str = "single",
     fault: str | None = None,
     wait_timeout: float = DUPLICATE_WAIT_SECONDS,
+    gate=None,
 ) -> dict:
     """Process one test case. Only the email and mock environment are used; `expected` is ignored."""
     if mode not in WORKFLOWS:
@@ -238,8 +261,11 @@ def process_email(
     gateway = ToolGateway(system, identity)
     traces: list[AgentTrace] = []
     fallback_reason = None
+    fast_decision = None
+    if gate is not None:
+        fast_decision = _run_gate(gate, email, traces)
     try:
-        decision = WORKFLOWS[mode](llm, policy, email, identity, gateway, traces)
+        decision = fast_decision or WORKFLOWS[mode](llm, policy, email, identity, gateway, traces)
     except FallbackNeeded as fallback:
         fallback_reason = fallback.reason
     except ContentFilterError:

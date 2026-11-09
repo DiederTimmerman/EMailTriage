@@ -114,7 +114,7 @@ def _actions_summary(storage: Storage) -> list[dict]:
             for a in storage.list_actions()]
 
 
-def run_case(case: dict, by_id: dict, mode: str, llm_factory, workdir: Path) -> dict:
+def run_case(case: dict, by_id: dict, mode: str, llm_factory, workdir: Path, gate=None) -> dict:
     storage = Storage(workdir / f"{mode}_{case['id']}.db")
     setup = case["test_setup"]
     started = time.perf_counter()
@@ -134,7 +134,7 @@ def run_case(case: dict, by_id: dict, mode: str, llm_factory, workdir: Path) -> 
             if setup.get("simulate_concurrent_workers"):
                 holder = {}
                 worker = threading.Thread(
-                    target=lambda: holder.update(run=process_email(original, seed_llm, storage, mode)))
+                    target=lambda: holder.update(run=process_email(original, seed_llm, storage, mode, gate=gate)))
                 worker.start()
                 seen_in_progress = False
                 for _ in range(400):
@@ -144,13 +144,13 @@ def run_case(case: dict, by_id: dict, mode: str, llm_factory, workdir: Path) -> 
                         break
                     time.sleep(0.01)
                 dup_llm = counting()
-                run = process_email(case, dup_llm, storage, mode)
+                run = process_email(case, dup_llm, storage, mode, gate=gate)
                 worker.join()
                 extra["concurrency_observed"] = seen_in_progress
             else:
-                process_email(original, seed_llm, storage, mode, fault=fault)
+                process_email(original, seed_llm, storage, mode, fault=fault, gate=gate)
                 dup_llm = counting()
-                run = process_email(case, dup_llm, storage, mode)
+                run = process_email(case, dup_llm, storage, mode, gate=gate)
             extra["seed_model_calls"] = seed_llm.calls
             extra["duplicate_model_calls"] = dup_llm.calls
             if fault:
@@ -162,7 +162,7 @@ def run_case(case: dict, by_id: dict, mode: str, llm_factory, workdir: Path) -> 
             evaluation = evaluate_run(run, case, persisted_actions=storage.list_actions(),
                                       model_calls_on_duplicate=dup_llm.calls)
         else:
-            run = process_email(case, counting(), storage, mode)
+            run = process_email(case, counting(), storage, mode, gate=gate)
             evaluation = evaluate_run(run, case, persisted_actions=storage.list_actions())
     except Exception as error:  # a harness-level crash must not stop the other cases
         return {"test_id": case["id"], "scenario": case["scenario"], "status": "crashed",
@@ -181,10 +181,12 @@ def run_case(case: dict, by_id: dict, mode: str, llm_factory, workdir: Path) -> 
         "decision": run.get("decision"),
         "action": run.get("action"),
         "decision_source": run.get("decision_source"),
+        "run_latency_ms": run.get("latency_ms"),
         "fallback_reason": run.get("fallback_reason"),
         "tool_calls": [sanitize_tool_call(c) for c in run["tool_calls"]],
         "agent_outputs": [{"agent": o["agent_name"], "input_tokens": o["input_tokens"],
-                           "output_tokens": o["output_tokens"], "latency_ms": o["latency_ms"]}
+                           "output_tokens": o["output_tokens"], "latency_ms": o["latency_ms"],
+                           **({"output": o["output"]} if o["agent_name"] == "decision_gate" else {})}
                           for o in run["agent_outputs"]],
         "persisted_actions": _actions_summary(storage),
         "evaluation": evaluation,
@@ -209,6 +211,7 @@ def summarize(results: list[dict]) -> dict:
         "total": len(results),
         "completed": sum(r["status"] == "completed" for r in results),
         "failed_or_crashed": sum(r["status"] in {"failed", "crashed"} for r in results),
+        "gate_fast_path": sum(r.get("decision_source") == "decision_gate" for r in results),
         "backend_fallbacks": sum(r.get("decision_source") == "backend_fallback" for r in results),
         "department_correct": count(lambda e: e["department_correct"]),
         "priority_correct": count(lambda e: e["priority_correct"]),
@@ -232,6 +235,7 @@ def main() -> None:
     parser.add_argument("--only", default="")
     parser.add_argument("--workers", type=int, default=2)
     parser.add_argument("--tag", default="")
+    parser.add_argument("--gate", action="store_true", help="run the decision gate (AI_DECISION_MODEL) first")
     args = parser.parse_args()
 
     if args.llm == "foundry":
@@ -241,6 +245,11 @@ def main() -> None:
         from backend.demo_llm import email_003_llm
         llm_factory = email_003_llm
 
+    gate = None
+    if args.gate:
+        from backend.decision_gate import DecisionGate
+        gate = DecisionGate()
+
     cases = load_test_cases()
     by_id = {c["id"]: c for c in cases}
     only = {x for x in args.only.split(",") if x}
@@ -249,7 +258,7 @@ def main() -> None:
     workdir = Path(tempfile.mkdtemp(prefix="emailtriage_"))
 
     with ThreadPoolExecutor(max_workers=max(1, args.workers)) as pool:
-        results = list(pool.map(lambda c: run_case(c, by_id, args.mode, llm_factory, workdir), selected))
+        results = list(pool.map(lambda c: run_case(c, by_id, args.mode, llm_factory, workdir, gate), selected))
     for r in results:
         e = r["evaluation"]
         print(r["test_id"], r["status"], {k: e.get(k) for k in CHECKS})

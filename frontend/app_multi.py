@@ -1,13 +1,14 @@
 """Multi-agent dashboard: inbox, email, 4-step agent workflow, decision and trace (layout follows docs/dasboard.png)."""
+import html
 import os
-from datetime import date
+from datetime import date, datetime
 
 import requests
 import streamlit as st
 
 API = os.getenv("BACKEND_URL", "http://127.0.0.1:8000")
 MODE = "multi"
-PAGE_SIZE = 6
+INBOX_HEIGHT = 520
 AGENTS = [
     ("classification_agent", "Classification", "no tools"),
     ("customer_context_agent", "Customer context", "read-only tools"),
@@ -33,6 +34,14 @@ section[data-testid="stSidebar"] * {color:#e6ecff !important;}
 .p-fail{color:#b91c1c;border-color:#b91c1c}.p-idle{color:#6b7280;border-color:#9ca3af}
 .kv{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #f1f5f9}
 .high{color:#dc2626;font-weight:700}
+.trace{width:100%;border-collapse:collapse;font-size:.85rem}
+.trace th{text-align:left;color:#374151;border-bottom:1px solid #e5e7eb;padding:6px 8px}
+.trace td{padding:6px 8px;border-bottom:1px solid #f1f5f9}
+.bul{display:inline-flex;width:22px;height:22px;border-radius:50%;background:#16a34a;color:#fff;align-items:center;justify-content:center;font-size:.75rem;font-weight:700}
+.sdot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+.sdot.ok{background:#16a34a}.sdot.bad{background:#dc2626}
+[data-testid="stMain"] div[data-testid="stButton"] button{justify-content:flex-start !important;text-align:left !important}
+[data-testid="stMain"] div[data-testid="stButton"] button *{text-align:left !important;justify-content:flex-start !important;width:100%}
 </style>
 """,
     unsafe_allow_html=True,
@@ -51,14 +60,54 @@ except requests.RequestException as error:
 by_id = {e["id"]: e for e in emails}
 ss.selected = ss.selected if ss.selected in by_id else "email-003"
 
+PRIORITY_ICON = {"Critical": "🚨", "High": "🔴", "Normal": "🟡", "Low": "🟢"}
+CATEGORY_ICON = {"Logistics": "🚚", "Finance": "💶", "Customer Service": "🎧", "None": "➖"}
+ACTION_ICON = {
+    "create_ticket": "🎫", "update_existing_case": "📝", "prepare_response": "💬",
+    "request_clarification": "❓", "request_identity_verification": "🪪", "request_human_review": "🧑‍💼",
+    "forward_compliment": "🌟", "quarantine_spam": "🛡️", "defer_or_escalate": "⏫",
+}
+OUTBOUND = {"prepare_response", "request_clarification", "request_identity_verification", "forward_compliment"}
+
+
+def action_of(run):
+    return ((run or {}).get("decision") or {}).get("action")
+
+
+def folder_of(email_id):
+    run = ss.results.get(email_id)
+    return "Spam" if action_of(run) == "quarantine_spam" else "Inbox"
+
+
+def label_of(text):
+    return str(text).replace("_", " ").capitalize()
+
+
+def fmt_dt(value):
+    try:
+        return datetime.fromisoformat(str(value).replace("Z", "+00:00")).strftime("%b %d, %H:%M")
+    except ValueError:
+        return "no date"
+
+
+if "folder" not in ss:
+    ss.folder = "Inbox"
+counts = {
+    "Inbox": sum(1 for e in emails if folder_of(e["id"]) == "Inbox"),
+    "Spam": sum(1 for e in emails if folder_of(e["id"]) == "Spam"),
+    "Outbox": sum(1 for r in ss.results.values() if action_of(r) in OUTBOUND),
+}
+ICONS = {"Inbox": "📥", "Spam": "🚫", "Outbox": "📤"}
+
 with st.sidebar:
     st.markdown("### ✉️ Email Ops")
-    st.markdown("**Mode:** Multi-agent")
-    llm = st.radio("Model", ["foundry", "simulated"], help="Simulated runs are scripted for single-agent mode only.")
+    ss.folder = st.radio("Mailbox", list(counts), index=list(counts).index(ss.folder),
+                         format_func=lambda f: f"{ICONS[f]}  {f} ({counts[f]})", label_visibility="collapsed")
     reset = st.checkbox("Reset run state first", value=False)
-    st.markdown("---\n**LEGEND**\n\n🟢 Implemented\n\n🔵 Simulated\n\n🟣 Proposed")
+    use_gate = st.checkbox("Decision gate first", value=False,
+                           help="Cheap decision model (AI_DECISION_MODEL) routes clear spam/compliments past the full agent flow")
+    st.markdown("---\n**LEGEND**\n\n🟢 Implemented\n\n🟣 Proposed")
     st.markdown("---\n**DATA**\n\nSynthetic test data")
-    st.markdown("---\n**INTEGRATIONS (MOCK)**\n\n☁️ Simulated CRM\n\n🎫 Local mock ticket")
 
 h1, h2 = st.columns([5, 1])
 h1.markdown(
@@ -79,7 +128,7 @@ for col, (icon, color, num, label, sub) in zip(
     [("✉", "#0d9488", len(emails), "Emails", "Total in inbox"),
      ("✔", "#2563eb", len(processed), "Processed", "This session"),
      ("!", "#f59e0b", len(review), "Needs review", "Requires attention"),
-     ("🎫", "#6d28d9", len(tickets), "Mock tickets", "Created this session")],
+     ("🎫", "#6d28d9", len(tickets), "Tickets", "Created this session")],
 ):
     col.markdown(
         f'<div class="card"><div class="icon" style="background:{color}">{icon}</div><div>'
@@ -91,24 +140,53 @@ inbox, detail, decision_col = st.columns([1.1, 1.8, 1.1])
 
 with inbox:
     with st.container(border=True):
-        st.markdown(f"**Inbox ({len(emails)})**")
-        pages = (len(emails) - 1) // PAGE_SIZE + 1
-        start = ss.page * PAGE_SIZE
-        for e in emails[start:start + PAGE_SIZE]:
-            mark = "✅ " if e["id"] in ss.results else ""
-            label = f"{mark}{e['subject']}\n{e['from']}"
-            if st.button(label, key=f"pick-{e['id']}", width="stretch",
-                         type="primary" if e["id"] == ss.selected else "secondary"):
-                ss.selected = e["id"]
-                st.rerun()
-        p1, p2, p3 = st.columns([1, 2, 1])
-        if p1.button("◀", disabled=ss.page == 0):
-            ss.page -= 1
+        if ss.folder == "Outbox":
+            shown = [by_id[i] for i, r in ss.results.items() if action_of(r) in OUTBOUND]
+        else:
+            shown = [e for e in emails if folder_of(e["id"]) == ss.folder]
+        st.markdown(f"**{ICONS[ss.folder]} {ss.folder} ({len(shown)})**")
+        pending = [e for e in shown if e["id"] not in ss.results]
+        if ss.folder == "Inbox" and st.button(f"▶ Process all ({len(pending)})", disabled=not pending,
+                                              key="process-all", width="stretch"):
+            bar = st.progress(0.0, text="Starting …")
+            failures = []
+            for n, e in enumerate(pending, 1):
+                bar.progress((n - 1) / len(pending), text=f"Processing {n}/{len(pending)}: {e['subject'][:40]}")
+                try:
+                    resp = requests.post(f"{API}/process/{e['id']}",
+                                         params={"llm": "foundry", "reset": False, "mode": MODE, "gate": use_gate}, timeout=600)
+                except requests.RequestException as error:
+                    failures.append(f"{e['id']}: {error}")
+                    continue
+                if resp.status_code == 200:
+                    ss.results[e["id"]] = resp.json()
+                else:
+                    failures.append(f"{e['id']}: {resp.status_code}")
+            ss.process_all_failures = failures
             st.rerun()
-        p2.caption(f"{start + 1}–{min(start + PAGE_SIZE, len(emails))} of {len(emails)}")
-        if p3.button("▶", disabled=ss.page >= pages - 1):
-            ss.page += 1
-            st.rerun()
+        if ss.get("process_all_failures"):
+            st.warning("Not processed: " + "; ".join(ss.process_all_failures))
+        if not shown:
+            st.caption("No messages.")
+        with st.container(height=INBOX_HEIGHT, border=False):
+            for e in shown:
+                sender = e["from"].split("<")[0].strip().strip('"') or e["from"]
+                unread = e["id"] not in ss.results
+                if ss.folder == "Spam":
+                    icon = "🚫"
+                elif ss.folder == "Outbox":
+                    icon = ACTION_ICON.get(action_of(ss.results[e["id"]]), "📤")
+                else:
+                    icon = "✉️" if unread else "📧"
+                first = f"**{sender}**" if unread else sender
+                second = f"**{e['subject']}**" if unread else e["subject"]
+                if ss.folder == "Outbox":
+                    second += f" · {label_of(action_of(ss.results[e['id']]))}"
+                if st.button(f"{icon} {first} · {fmt_dt(e.get('received_at'))}\n\n{second}",
+                             key=f"pick-{e['id']}", width="stretch",
+                             type="primary" if e["id"] == ss.selected else "secondary"):
+                    ss.selected = e["id"]
+                    st.rerun()
 
 email = by_id[ss.selected]
 run = ss.results.get(ss.selected)
@@ -118,13 +196,13 @@ with detail:
         t1, t2 = st.columns([3, 1])
         t1.markdown(f"### {email['subject']}")
         go = t2.button("▶ Process email", type="primary", width="stretch")
-        st.markdown(f"👤 **{email['from']}**  \n🆔 `{email['id']}`")
+        st.markdown(f"👤 **{email['from']}**  \n🕒 {fmt_dt(email.get('received_at'))}  ·  🆔 `{email['id']}`")
         st.markdown("---")
         st.write(email["body"])
         if go:
             with st.spinner("Running classification → customer context → supervisor …"):
                 response = requests.post(f"{API}/process/{ss.selected}",
-                                         params={"llm": llm, "reset": reset, "mode": MODE}, timeout=600)
+                                         params={"llm": "foundry", "reset": reset, "mode": MODE, "gate": use_gate}, timeout=600)
             if response.status_code != 200:
                 st.error(f"{response.status_code}: {response.json().get('detail')}")
             else:
@@ -146,8 +224,9 @@ with detail:
                 steps.append((name, "s-fail" if failed else "s-idle", "p-fail" if failed else "p-idle",
                               "Failed" if failed else "Pending", None))
         if action:
-            cls = ("s-sim", "p-sim") if action.get("label") == "simulated" else ("s-prop", "p-prop")
-            steps.append(("Executor", cls[0], cls[1], f"{action['label'].capitalize()}: {action['action']}", action))
+            cls = ("s-ok", "p-ok") if action.get("status") == "executed" else ("s-prop", "p-prop")
+            steps.append(("Executor", cls[0], cls[1],
+                          f"{ACTION_ICON.get(action['action'], '')} {label_of(action['action'])} · {action['status']}", action))
         else:
             steps.append(("Executor", "s-idle", "p-idle", "Pending", None))
         for col, (idx, (name, dot, pill, text, _)) in zip(st.columns(len(steps)), enumerate(steps, 1)):
@@ -175,14 +254,17 @@ with decision_col:
         else:
             if run.get("decision_source") == "backend_fallback":
                 st.warning(f"Backend fallback ({run.get('fallback_reason')}): routed by the backend, not an agent decision.")
-            if run.get("llm_kind") == "simulated":
-                st.warning("SIMULATED run: not a Foundry response.")
+            if run.get("decision_source") == "decision_gate":
+                st.info("Decision gate fast path: the full agent flow was skipped.")
             prio = decision["priority"]
+            dept = decision["department"]
+            act = decision["action"]
             rows = [
-                ("Department", decision["department"]),
-                ("Priority", f'<span class="{"high" if str(prio).lower() == "high" else ""}">{prio}</span>'),
-                ("Action", decision["action"]),
-                ("Human review", "Required" if decision.get("human_review_required") else "No"),
+                (f"{CATEGORY_ICON.get(dept, '')} Category", dept),
+                (f"{PRIORITY_ICON.get(prio, '')} Priority",
+                 f'<span class="{"high" if prio in ("High", "Critical") else ""}">{prio}</span>'),
+                (f"{ACTION_ICON.get(act, '')} Action", label_of(act)),
+                ("🧑‍💼 Human review", "Required" if decision.get("human_review_required") else "No"),
             ]
             st.markdown("".join(f'<div class="kv"><span>{k}</span><b>{v}</b></div>' for k, v in rows),
                         unsafe_allow_html=True)
@@ -190,10 +272,10 @@ with decision_col:
             st.markdown("**Sources**")
             st.markdown(" ".join(f"`{s}`" for s in decision.get("sources", [])) or "_none_")
             if action:
-                st.markdown(f'**Mock action:** `{action["action"]}` · {action["status"]} · {action["label"]}')
+                st.markdown(f'**Action result:** {ACTION_ICON.get(act, "")} `{action["action"]}` · {action["status"]}')
             else:
-                st.markdown("**Mock action:** none executed")
-            st.markdown(f'**Customer email:** No customer email sent')
+                st.markdown("**Action result:** none executed")
+            st.markdown("**Customer email:** No customer email sent")
             st.markdown("**Run metrics**")
             cost = run.get("estimated_cost")
             st.caption(f"Tokens in/out: {run['input_tokens']}/{run['output_tokens']} · "
@@ -209,23 +291,28 @@ with st.container(border=True):
     rows = []
     if run:
         for o in run.get("agent_outputs", []):
-            rows.append({"Step": len(rows) + 1, "Tool / Action": o["agent_name"], "Type": "Agent call",
-                         "Status": "Succeeded", "Duration (ms)": round(o["latency_ms"] or 0),
-                         "Details": f"tokens {o['input_tokens']}/{o['output_tokens']}"})
+            rows.append((o["agent_name"], "Agent call", "Succeeded", round(o["latency_ms"] or 0),
+                         f"tokens {o['input_tokens']}/{o['output_tokens']}"))
         for c in run.get("tool_calls", []):
-            result = c["result"] or {}
-            rows.append({"Step": len(rows) + 1, "Tool / Action": c["tool_name"], "Type": "Tool call",
-                         "Status": str(result.get("status", "")).capitalize() or "Succeeded",
-                         "Duration (ms)": round(c["duration_ms"] or 0),
-                         "Details": f"{c['arguments']} · attempts {c['attempts']}"})
+            status = str((c["result"] or {}).get("status", "")).capitalize() or "Succeeded"
+            rows.append((c["tool_name"], "Tool call", status, round(c["duration_ms"] or 0),
+                         f"{c['arguments']} · attempts {c['attempts']}"))
         if action:
-            rows.append({"Step": len(rows) + 1, "Tool / Action": action["action"], "Type": action["label"].capitalize(),
-                         "Status": action["status"].capitalize(), "Duration (ms)": 0,
-                         "Details": f"key {action.get('idempotency_key', '')}"})
+            rows.append((action["action"], "Action", action["status"].capitalize(), 0,
+                         f"key {action.get('idempotency_key', '')}"))
     if rows:
-        st.dataframe(rows, hide_index=True, width="stretch")
+        body = "".join(
+            f'<tr><td><span class="bul">{i}</span></td><td>{html.escape(name)}</td><td>{kind}</td>'
+            f'<td><span class="sdot {"ok" if status in ("Succeeded", "Found", "Executed", "Proposed") else "bad"}"></span>'
+            f'{status}</td><td>{ms}</td><td>{html.escape(str(details))}</td></tr>'
+            for i, (name, kind, status, ms, details) in enumerate(rows, 1)
+        )
+        st.markdown(
+            '<table class="trace"><tr><th>Step</th><th>Tool / Action</th><th>Type</th><th>Status</th>'
+            f'<th>Duration (ms)</th><th>Details</th></tr>{body}</table>',
+            unsafe_allow_html=True,
+        )
     else:
         st.caption("No trace yet.")
 
-st.caption("Legend: 🟢 Implemented · 🔵 Simulated · 🟣 Proposed — Data: synthetic test data — "
-           "Integrations (mock): Simulated CRM, Local mock ticket")
+st.caption("Legend: 🟢 Implemented · 🟣 Proposed — Data: synthetic test data")

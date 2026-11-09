@@ -35,6 +35,7 @@ class TrustedIdentity(BaseModel):
     status: Literal["verified", "ambiguous", "unknown"]
     customer_id: Optional[str] = None
     source: str = "customers.json"
+    checks: dict[str, bool] = Field(default_factory=dict)
 
 
 class SourceConflict(BaseModel):

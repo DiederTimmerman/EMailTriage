@@ -18,6 +18,7 @@ supervisor), selectable in the API (`mode=single|multi`) and dashboard. See `doc
 | Live Foundry end-to-end runs (`python -m backend.run_all`) | Done: single and multi, 30 emails each |
 | OpenTelemetry tracing, CI workflow | Planned |
 | Multi-agent mode (backend, API, dashboard) and live comparison (N=1; repeat before concluding) | Implemented |
+| Decision gate (`AI_DECISION_MODEL`, Foundry Decisions API) in front of the full flow; `--gate`, `gate=true`, UI checkbox | Implemented on Microsoft-Decision-1 (`/providers/microsoft/v1/systemone`); measured in [docs/performance_flow.md](docs/performance_flow.md) |
 
 Foundry approach: explicitly named prompt-based agent calls (`single_agent_v1`), not Foundry Agent Service.
 Actions are executed only against the local mock store and labelled `simulated`; proposals that execute nothing are
@@ -40,9 +41,8 @@ Copy-Item .env.example .env   # then fill in Foundry settings; .env is git-ignor
 
 ```powershell
 .\start_backend.ps1     # FastAPI on :8000
-.\start_frontend.ps1    # Streamlit on :8501 (other terminal)
-# Multi-agent dashboard (mockup layout, docs/dasboard.png):
-#   .\.venv\Scripts\python -m streamlit run frontend\app_multi.py
+.\start_frontend.ps1    # Streamlit on :8501: multi-agent dashboard (frontend\app_multi.py, other terminal)
+# Older single/multi selector page: python -m streamlit run frontend\app.py
 ```
 
 Without credentials, choose the **simulated** model in the dashboard (email-003 only):

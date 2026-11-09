@@ -1,6 +1,7 @@
 from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException
 
+from backend.decision_gate import DecisionGate
 from backend.demo_llm import DEMO_TEST_ID, email_003_llm
 from backend.evaluator import evaluate_run
 from backend.llm import FoundryClient, FoundryConfigError
@@ -29,13 +30,13 @@ def _mode(mode: str) -> str:
 def list_emails():
     """Test emails without expected outcomes or test setup."""
     return [
-        {"id": c["id"], **{k: c["email"].get(k) for k in ("message_id", "from", "subject", "body")}}
+        {"id": c["id"], **{k: c["email"].get(k) for k in ("message_id", "from", "subject", "body", "received_at")}}
         for c in load_test_cases()
     ]
 
 
 @app.post("/process/{test_id}")
-def process(test_id: str, mode: str = "single", llm: str = "foundry", reset: bool = False):
+def process(test_id: str, mode: str = "single", llm: str = "foundry", reset: bool = False, gate: bool = False):
     mode = _mode(mode)
     case = get_test_case(test_id)
     if case is None:
@@ -55,7 +56,15 @@ def process(test_id: str, mode: str = "single", llm: str = "foundry", reset: boo
         raise HTTPException(400, detail="llm must be foundry or simulated")
     if reset:
         (RUNTIME_DIR / f"prototype_{mode}.db").unlink(missing_ok=True)
-    return process_email(case, client, storage_for_mode(mode), mode=mode)
+    gate_client = None
+    if gate:
+        if llm != "foundry":
+            raise HTTPException(400, detail="The decision gate needs llm=foundry")
+        try:
+            gate_client = DecisionGate()
+        except FoundryConfigError as error:
+            raise HTTPException(503, detail=str(error))
+    return process_email(case, client, storage_for_mode(mode), mode=mode, gate=gate_client)
 
 
 @app.get("/runs/{run_id}")

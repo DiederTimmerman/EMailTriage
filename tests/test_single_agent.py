@@ -210,7 +210,7 @@ def client(tmp_path, monkeypatch):
 def test_api_lists_emails_without_expected_outcomes(client):
     emails = client.get("/emails").json()
     assert len(emails) == 30
-    assert set(emails[0]) == {"id", "message_id", "from", "subject", "body"}
+    assert set(emails[0]) == {"id", "message_id", "from", "subject", "body", "received_at"}
 
 
 def test_api_process_simulated_and_fetch_run(client):

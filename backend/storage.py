@@ -207,7 +207,15 @@ class Storage:
                 for r in conn.execute("SELECT * FROM agent_outputs WHERE run_id=? ORDER BY id", (run_id,))
             ]
             fallback = next((o for o in result["agent_outputs"] if o["agent_name"] == "backend_fallback"), None)
-            result["decision_source"] = "backend_fallback" if fallback else "agent"
+            gate_row = next((o for o in result["agent_outputs"] if o["agent_name"] == "decision_gate"), None)
+            workflow_ran = any(o["agent_name"] not in ("decision_gate", "backend_fallback")
+                               for o in result["agent_outputs"])
+            if fallback:
+                result["decision_source"] = "backend_fallback"
+            elif gate_row and not workflow_ran and not (gate_row["output"] or {}).get("error"):
+                result["decision_source"] = "decision_gate"
+            else:
+                result["decision_source"] = "agent"
             result["fallback_reason"] = fallback["output"].get("reason") if fallback else None
             return result
 

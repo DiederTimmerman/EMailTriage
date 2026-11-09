@@ -1,1 +1,1 @@
-python -m streamlit run frontend/app.py --server.port 8501
+python -m streamlit run frontend/app_multi.py --server.port 8501
