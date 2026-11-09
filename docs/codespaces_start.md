@@ -36,5 +36,13 @@ curl -i -G "http://127.0.0.1:8000/invoices/INV-2026-1847" \
 
 # Make docs
 
-- Make Squad start
-- Make version oen foleder and aat single_agent_v1.md prompt
+- Make Squad start.md
+- 
+- Make version oen folder and aat single_agent_v1.md prompt
+
+# get skills
+foreach($q in 'prompt evaluation','pytest','opentelemetry tracing'){ "=== $q"; npx -y skills find $q 2>&1 | Select-Object -First 25 }
+
+npx skills add daymade/claude-code-skills@promptfoo-evaluation -g -y
+npx skills add github/awesome-copilot@pytest-coverage -g -y
+npx skills add github/awesome-copilot@appinsights-instrumentation -g -y

@@ -1,7 +1,6 @@
 ## Architecture
 
-- Stream lit front end
-- FastAPI backend
+
                    GEBRUIKER / BROWSER
                            │
                            ▼
@@ -58,6 +57,3 @@
                                               │                     │
                                               │ Model of agents     │
                                               └─────────────────────┘
-
-
-
