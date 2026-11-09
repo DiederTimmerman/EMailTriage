@@ -1,0 +1,22 @@
+[
+  {
+    "case_id": "CS-4471",
+    "customer_id": "CUST-88210",
+    "order_id": "67102",
+    "status": "Open",
+    "issue_type": "damaged_items",
+    "owner_team": "Customer Service",
+    "contact_history": [
+      {
+        "date": "2026-11-02",
+        "channel": "email",
+        "summary": "Customer requested a resolution."
+      },
+      {
+        "date": "2026-11-04",
+        "channel": "phone",
+        "summary": "Customer followed up; case remained unresolved."
+      }
+    ]
+  }
+]
