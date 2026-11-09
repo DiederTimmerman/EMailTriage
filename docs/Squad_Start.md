@@ -142,3 +142,22 @@ The comparison table.
 One failed test.
 The prompt/code change that fixes it.
 The rerun result
+
+## Questions to answer before planning (already decided)
+
+1. Foundry: prompt-based named agents; no Foundry Agent Service unless required.
+2. Same deployment/auth for both modes; credentials only in ignored `.env`/Codespaces secrets (dotenv `NAME=value`).
+3. Demo input: email-003 (Laura Jansen, CS-4471, order 67102) from `data/emails.json`; single authoritative input.
+4. Model-directed read-only function calling; backend validates tools, arguments and authorization; identity supplied separately.
+5. Fake LLM in automated tests (labelled simulated) + opt-in live tests; report separately; final demo has one live run.
+6. English code/UI/prompts/README; Dutch assignment text preserved.
+7. Record tokens; cost only if pricing and date configured, else "Cost unavailable".
+8. Single agent first, then multi-agent (needs approval); same frozen dataset and criteria.
+9. SQLite is the runtime store; `data/policies.json` and `data/cases.json` required.
+10. No expected/scenario/test IDs/raw test_setup to agents; leakage test.
+11. SQLite transactions + idempotency keys; test 030 recovers by same key.
+12. No PII in telemetry; opaque run IDs.
+
+## Foundry connection (must work first time)
+
+Before any live call, confirm in `.env`: `AI_FOUNDRY_ENDPOINT` (ending `/openai/v1`), `AI_FOUNDRY_KEY`, `AI_CHAT_MODEL` = an existing deployment that supports function calling (list deployments to check), and `AI_REASONING_EFFORT=none` for gpt-6-luna. Full details: `docs/Squad_Implementation.md` section "VERIFIED FOUNDRY CONNECTION". Restart the backend after changing `.env`.

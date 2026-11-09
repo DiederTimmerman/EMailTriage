@@ -233,3 +233,26 @@ ai-email-ops/
 10. **No label leakage:** never pass expected, scenario, test IDs or raw `test_setup` to agents. Only the email, permitted tool results, trusted authorization and approved policy. `test_setup` configures the mock environment; `expected` belongs only to evaluation. Add a leakage test.
 11. **Idempotency:** SQLite transactions and unique idempotency keys. Concurrency tests start from isolated initial state. Test 030: simulate a ticket created despite a timeout, then recover it with the same key instead of creating another. SQLite alone does not guarantee exactly-once execution against a future external API.
 12. **Telemetry privacy:** no raw email bodies, attachments, credentials or customer details in telemetry. Use opaque run IDs, tool names, timing, status and sanitized error metadata; keyed hashes only when correlation needs them. Detailed synthetic payloads stored locally for evaluation are kept separate, access-controlled and excluded from Git.
+
+## VERIFIED FOUNDRY CONNECTION (working configuration)
+
+Verified live on the project's Azure OpenAI v1 endpoint with email-003.
+
+`.env` (dotenv syntax `NAME=value`, no `$env:` prefix, git-ignored; names are case-sensitive in dotenv):
+
+```
+AI_FOUNDRY_ENDPOINT=https://<resource>.openai.azure.com/openai/v1
+AI_FOUNDRY_KEY=<key>
+AI_CHAT_MODEL=<deployment name, e.g. gpt-6-luna>
+AI_REASONING_EFFORT=none
+# optional cost: AI_PRICE_INPUT_PER_1M, AI_PRICE_OUTPUT_PER_1M, AI_PRICE_DATE
+```
+
+Request: `POST {AI_FOUNDRY_ENDPOINT}/chat/completions`, header `api-key: <key>`, JSON body with `model` = deployment name, `messages`, `tools`.
+
+Rules learned (must hold on a fresh start):
+- `AI_CHAT_MODEL` must be the exact name of a deployment on the resource that supports function calling. `Decision-1` exists but is not usable for chat tools (404). List deployments with `GET https://<resource>.openai.azure.com/openai/deployments?api-version=2022-12-01` and header `api-key`.
+- `gpt-6-luna` rejects function tools on chat completions unless `reasoning_effort` is `none` (HTTP 400 otherwise). The client sends `AI_REASONING_EFFORT` (default `none`).
+- Restart the backend after editing `.env`; it is loaded at startup.
+- Failed runs must record the HTTP status and a truncated error message so configuration errors are diagnosable (503 = missing config, `Foundry HTTP 4xx` = wrong deployment or parameter).
+- Same model, settings and auth for single and multi-agent mode.

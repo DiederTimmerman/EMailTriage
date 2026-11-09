@@ -3,6 +3,8 @@
 Source: `docs/Squad_Implementation.md`, `docs/architecture.md`, `docs/version_one/*`.
 Status: **Decisions below are answered and approved by the user** (same text recorded in `docs/Squad_Implementation.md`, section "CLARIFIED DECISIONS").
 
+**Plan A progress:** A0 to A11 implemented (schemas, storage, LLM client, prompts, gateway, orchestrator, executor, API, dashboard, pytest, evaluator). Not yet done: live Foundry run (needs credentials and verification of the Foundry request shape), A12 OpenTelemetry and CI, A13 Rai/Fact Checker review. Normal scenarios 001-025 are covered by targeted scripted tests plus the live evaluation, not by 25 scripted cases.
+
 ## 1. Key decisions and answers
 
 | # | Question | Answer |
