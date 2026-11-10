@@ -93,6 +93,8 @@ Persist:
 Run each approach against isolated copies of the same test state.
 Preserve state within duplicate-processing tests.
 
+For multi-agent use Microsft Agent Worflow. Don't use single angents
+Also optimize the prompts by deleting unneeded data like spaces.
 
 ## TECHNICAL STACK
 

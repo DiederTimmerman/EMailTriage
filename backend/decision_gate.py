@@ -18,7 +18,7 @@ from backend.llm import MAX_HTTP_RETRIES, FoundryConfigError
 from backend.schemas import FinalDecision, IncomingEmail
 
 DEPARTMENTS = {  # question key -> schema value
-    "Logistics": "Logistics", "Finance": "Finance", "CustomerService": "Customer Service", "None": "None",
+    "Logistics": "Logistics", "Finance": "Finance", "CustomerService": "Customer Service", "Repairs": "Repairs", "None": "None",
 }
 PRIORITIES = ["Low", "Normal", "High", "Critical"]
 
@@ -34,6 +34,7 @@ QUESTIONS = {
                        "overdue payments, billing questions",
             "CustomerService": "Complaints, returns, cancellations, damaged products, product questions, warranty "
                                "requests, account support, service requests, general customer assistance",
+            "Repairs": "Repair requests, maintenance issues, warranty claims, product defects, technical support",
             "None": "Spam, phishing, scams, marketing messages, newsletters, job applications, sales solicitations, "
                     "or messages unrelated to the business",
         },
