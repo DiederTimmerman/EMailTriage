@@ -66,13 +66,13 @@ def _git(*args: str) -> str:
 
 def build_manifest(mode: str, llm_kind: str) -> dict:
     endpoint = os.getenv("AI_FOUNDRY_ENDPOINT", "")
-    diff = _git("diff", "HEAD", "--", "backend", "docs/version_one", "data")
+    diff = _git("diff", "HEAD", "--", "backend", "docs/prompts", "data")
     return {
         "created_at": datetime.now(timezone.utc).isoformat(),
         "mode": mode,
         "llm_kind": llm_kind,
         "git_commit": _git("rev-parse", "--short", "HEAD"),
-        "git_dirty": bool(_git("status", "--porcelain", "--", "backend", "docs/version_one", "data")),
+        "git_dirty": bool(_git("status", "--porcelain", "--", "backend", "docs/prompts", "data")),
         "working_tree_diff_sha256": hashlib.sha256(diff.encode()).hexdigest()[:16],
         "prompt_version": prompt_version(mode),
         "prompt_revision": PROMPT_REVISION,

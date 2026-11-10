@@ -17,7 +17,7 @@ instead of the current hand-written Python sequence, and compare both on the sam
 
 - No agent framework is used today. `backend/orchestrator.py` defines `WORKFLOWS = {"single": ..., "multi": ...}`.
   The multi flow calls classification -> customer context -> supervisor as plain Python functions, each a direct Foundry model call
-  with its own prompt file in `docs/version_one/`.
+  with its own prompt file in `docs/prompts/`.
 - The decision gate (`backend/decision_gate.py`, Microsoft-Decision-1 on `/providers/microsoft/v1/systemone`) runs before the flow.
 - The executor (`backend/executor.py`), idempotency key (`message_id:action`), storage and read-only tool gateway are deterministic
   Python outside any agent.

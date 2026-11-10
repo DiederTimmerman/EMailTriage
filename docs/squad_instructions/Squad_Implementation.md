@@ -26,13 +26,13 @@ order 67102, references case CS-4471, and reports repeated previous contact.
 
 # IMPLEMENT THREE SPECIALIZED AI AGENTS
 
-1. Classification Agent (see prompt docs/version_one/classification_v1.md)
+1. Classification Agent (see prompt docs/prompts/classification_v1.md)
 - Read only the incoming email.
 - Identify intent and propose a department.
 - Extract order, customer and case references.
 - Do not access CRM or execute actions.
 
-2. Customer Context Agent (see prompt docs/version_one/customer_context_v1.md)
+2. Customer Context Agent (see prompt docs/prompts/customer_context_v1.md)
 - Receive the email and extracted references.
 - Use read-only customer, order and case tools.
 - Verify record ownership.
@@ -40,7 +40,7 @@ order 67102, references case CS-4471, and reports repeated previous contact.
 - Return facts with source references.
 - Treat email statements as customer claims until verified.
 
-3. Supervisor Agent (see prompt docs/version_one/supervisor_v1.md)
+3. Supervisor Agent (see prompt docs/prompts/supervisor_v1.md)
 - Receive the email, classification result, retrieved context,
   and approved routing/escalation rules.
 - Resolve conflicting recommendations.
@@ -213,7 +213,7 @@ ai-email-ops/
 │   ├── storage.py             # SQLite and deduplication
 │   └── evaluator.py           # Comparison with expected
 ├── docs/
-│   └── version_one/
+│   └── prompts/
 │       ├── classification_v1.md
 │       ├── customer_context_v1.md
 │       ├── single_agent_v1.md

@@ -1,5 +1,7 @@
 # Squad Function Requirement: Missing Information Handling and Follow-Up Email Workflow
 
+In Customer context
+
 ## Purpose
 
 Define the functional requirements for handling inbound emails that cannot yet be safely or fully processed because required information is missing, incomplete, unverified, or contradictory.
@@ -76,8 +78,8 @@ The system should instead convert the gap into a concrete next action:
 The target process is:
 
 1. inbound email arrives
-2. system classifies and routes the email
-3. system extracts facts and retrieves context
+2. system classifies and routes the email to customer context
+3. system extracts facts and retrieves context from tools
 4. gap analysis determines whether enough information is available
 5. if not enough information is available:
    - generate a follow-up email draft
@@ -98,6 +100,7 @@ The system shall determine whether the available information is sufficient to ta
 Gap analysis shall evaluate:
 - missing fields,
 - unverified fields,
+- wrong ids
 - contradictory information,
 - unresolved dependencies,
 - and conditions requiring human review.
@@ -276,3 +279,51 @@ Example:
   "recommended_next_action": "prepare_follow_up_email",
   "human_review_required": true
 }
+```
+
+## Human review
+
+Add support for human review.
+So change the left menu and add Triage and departments. So if an inbox e-mail is processed it should be routed to:
+
+- spam (decision marked as spam or prefilter marked as spam)
+- unrelevant (pre filtered, none)
+- Human review/Queue 
+- Logistics
+- Finance
+- CustomerService
+- Repairs
+- Outbox (e-mails that have been returned to the cusomer like we need to following info, thanks ....)
+
+## Human review queue
+
+Imlement the Human queue (needs UI)
+
+Human Review (Queue)
+
+Pending review
+E-mail: Aanvraag samenwerking
+E-Mail body
+
+Reason: Needs follow up
+Customer ID: ####
+Case ID ####
+Order ID ####
+Proposed routing: Sales
+Confidence 72% Voorgestelde afdeling Sales team
+
+Humen Judgement?
+Bijv. De e-mail bevat zowel een commerciële aanvraag als een technische vraag. De juiste afdeling is niet duidelijk.
+
+Human actions
+Approve -> send to sales
+Reclassify -> change department
+Reject -> send to non
+Request information -> edit follow up e-mail
+
+Adter action the e-mail will be rerouted
+
+## When route to this queue
+Confidence to low decision Agent
+Context or Supervisor conclueds Human review 
+Missing info (gap analyses)

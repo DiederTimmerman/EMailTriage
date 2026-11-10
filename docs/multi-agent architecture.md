@@ -51,7 +51,7 @@ Automated tests use `ScriptedLLM` (labelled `simulated`).
 
 ## 4. Prompt files
 
-Loaded from `docs/version_one/` by `backend/prompts.py`; the backend appends shared blocks to each.
+Loaded from `docs/prompts/` by `backend/prompts.py`; the backend appends shared blocks to each.
 
 | Agent | Prompt file | Appended by backend |
 |-------|-------------|---------------------|

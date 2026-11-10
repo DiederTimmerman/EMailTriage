@@ -13,7 +13,7 @@ from backend.schemas import (
     TrustedIdentity,
 )
 
-PROMPT_DIR = Path(__file__).resolve().parents[1] / "docs" / "version_one"
+PROMPT_DIR = Path(__file__).resolve().parents[1] / "docs" / "prompts"
 SINGLE_AGENT_VERSION = "single_agent_v1"
 MULTI_AGENT_VERSION = "multi_agent_v1"
 # Shared guidance revision, applied identically to both modes.
@@ -46,7 +46,11 @@ def _priority_guidance() -> str:
 
 
 def load_prompt(name: str) -> str:
-    return (PROMPT_DIR / f"{name}.md").read_text(encoding="utf-8").strip()
+    """Load `<name>.md`; if a newer `_v<n>` file of the same prompt exists, the highest version wins."""
+    base = name.rsplit("_v", 1)[0]
+    versions = [p for p in PROMPT_DIR.glob(f"{base}_v*.md") if p.stem[len(base) + 2:].isdigit()]
+    chosen = max(versions, key=lambda p: int(p.stem[len(base) + 2:]), default=PROMPT_DIR / f"{name}.md")
+    return chosen.read_text(encoding="utf-8").strip()
 
 
 def prompt_version(mode: str) -> str:
