@@ -1,35 +1,20 @@
-"""Workflows: single agent and multi-agent, both ending in the same Python executor.
+"""Orchestration: the MAF workflow (backend/workflow_maf.py) followed by routing and one Python executor.
 
-single: Email -> Agent <-> read-only tools -> Decision -> executor
-multi:  Email -> Classification -> Customer Context <-> read-only tools -> Supervisor -> executor
-maf:    the multi flow as a Microsoft Agent Framework graph (backend/workflow_maf.py)
+Email -> [Classification || Customer Context (read-only tools)] -> Supervisor -> routing/review queue -> executor
 """
 import json
 import re
 import time
 from dataclasses import dataclass, field
 
-import requests
 from pydantic import BaseModel, ValidationError
 
-from backend.decision_gate import GateError, fast_path_decision
 from backend.executor import ActionOutcomeUnknown, execute_action, idempotency_key
 from backend.llm import ContentFilterError, LLMClient, estimate_cost
 from backend.mock_system import MockSystem, ToolGateway, resolve_identity
-from backend.prompts import (
-    build_classification_message,
-    build_classification_prompt,
-    build_context_message,
-    build_context_prompt,
-    build_supervisor_message,
-    build_supervisor_prompt,
-    build_system_prompt,
-    build_user_message,
-    prompt_version,
-)
+from backend.prompts import prompt_version
+from backend.review import enqueue
 from backend.schemas import (
-    ClassificationResult,
-    ContextResult,
     FinalDecision,
     IncomingEmail,
     human_review_fallback,
@@ -40,7 +25,7 @@ from backend.tools import load_json
 
 MAX_ROUNDS = 8
 DUPLICATE_WAIT_SECONDS = 30.0
-MODES = ("single", "multi", "maf")
+MODE = "maf"
 
 
 def load_test_cases() -> list[dict]:
@@ -126,45 +111,6 @@ def _chat_loop(llm: LLMClient, system: str, user: str, gateway: ToolGateway | No
         trace.latency_ms += (time.perf_counter() - started) * 1000
 
 
-def _single_workflow(llm, policy, email, identity, gateway, traces: list[AgentTrace]) -> FinalDecision:
-    trace = AgentTrace("single_agent")
-    traces.append(trace)
-    content = _chat_loop(llm, build_system_prompt(policy), build_user_message(email, identity), gateway, trace)
-    decision = _parse(FinalDecision, content)
-    trace.output = decision.model_dump()
-    return decision
-
-
-def _multi_workflow(llm, policy, email, identity, gateway, traces: list[AgentTrace]) -> FinalDecision:
-    classify = AgentTrace("classification_agent")
-    traces.append(classify)
-    content = _chat_loop(llm, build_classification_prompt(), build_classification_message(email), None, classify)
-    classification = _parse(ClassificationResult, content)
-    classify.output = classification.model_dump()
-
-    context = AgentTrace("customer_context_agent")
-    traces.append(context)
-    content = _chat_loop(
-        llm, build_context_prompt(policy),
-        build_context_message(email, identity, classify.output), gateway, context,
-    )
-    context_result = _parse(ContextResult, content)
-    context.output = context_result.model_dump()
-
-    supervisor = AgentTrace("supervisor_agent")
-    traces.append(supervisor)
-    content = _chat_loop(
-        llm, build_supervisor_prompt(policy),
-        build_supervisor_message(email, identity, classify.output, context.output), None, supervisor,
-    )
-    decision = _parse(FinalDecision, content)
-    supervisor.output = decision.model_dump()
-    return decision
-
-
-WORKFLOWS = {"single": _single_workflow, "multi": _multi_workflow}
-
-
 def _wait_for_completion(storage: Storage, dedup_key: str, timeout: float) -> dict:
     deadline = time.monotonic() + timeout
     while time.monotonic() < deadline:
@@ -206,31 +152,10 @@ def _persist_traces(storage: Storage, run_id: str, traces: list[AgentTrace]):
                                  round(trace.latency_ms, 2))
 
 
-def _run_gate(gate, email: IncomingEmail, traces: list[AgentTrace]) -> FinalDecision | None:
-    """Run the decision model first. A gate failure never blocks processing: the full flow is used instead."""
-    trace = AgentTrace("decision_gate")
-    traces.append(trace)
-    trace.calls = 1
-    started = time.perf_counter()
-    try:
-        call = gate.decide(email)
-    except (GateError, requests.RequestException) as error:
-        trace.latency_ms = (time.perf_counter() - started) * 1000
-        trace.output = {"route_to_full_agent_flow": True, "route_reason": "gate_error",
-                        "error": f"{type(error).__name__}: {str(error)[:200]}"}
-        return None
-    trace.latency_ms = call.latency_ms
-    trace.input_tokens.append(call.input_tokens)
-    trace.output_tokens.append(call.output_tokens)
-    trace.output = call.result.model_dump()
-    return None if call.result.route_to_full_agent_flow else fast_path_decision(email, call.result)
-
-
-def process_email(test_case: dict, llm: LLMClient, storage: Storage, mode: str = "single", **kwargs) -> dict:
-    """Process one test case inside a trace span (ids, mode, status, counts and timing only)."""
-    with span("triage.process_email", **{"email.test_id": test_case.get("id"), "triage.mode": mode,
-                                          "llm.kind": llm.kind}) as current:
-        result = _process_email(test_case, llm, storage, mode, **kwargs)
+def process_email(test_case: dict, llm: LLMClient, storage: Storage, **kwargs) -> dict:
+    """Process one test case inside a trace span (ids, status, counts and timing only)."""
+    with span("triage.process_email", **{"email.test_id": test_case.get("id"), "llm.kind": llm.kind}) as current:
+        result = _process_email(test_case, llm, storage, **kwargs)
         for key, attr in (("run_id", "run.id"), ("status", "run.status"), ("decision_source", "run.decision_source"),
                           ("input_tokens", "llm.input_tokens"), ("output_tokens", "llm.output_tokens")):
             if result.get(key) is not None:
@@ -243,18 +168,15 @@ def _process_email(
     test_case: dict,
     llm: LLMClient,
     storage: Storage,
-    mode: str = "single",
     fault: str | None = None,
     wait_timeout: float = DUPLICATE_WAIT_SECONDS,
-    gate=None,
 ) -> dict:
     """Process one test case. Only the email and mock environment are used; `expected` is ignored."""
-    if mode not in MODES:
-        raise ValueError(f"Unsupported mode: {mode}")
+    mode = MODE
     email = IncomingEmail.model_validate(test_case["email"])
     policy = load_json("policies.json")
     dedup_key = email.message_id
-    version = prompt_version(mode)
+    version = prompt_version()
 
     run_id, existing = storage.claim_run(dedup_key, test_case["id"], mode, llm.kind, version, policy["policy_version"])
     if existing is not None and existing["status"] == "failed":
@@ -280,15 +202,9 @@ def _process_email(
     gateway = ToolGateway(system, identity)
     traces: list[AgentTrace] = []
     fallback_reason = None
-    fast_decision = None
-    if gate is not None and mode != "maf":
-        fast_decision = _run_gate(gate, email, traces)
     try:
-        if mode == "maf":
-            from backend.workflow_maf import run_maf_workflow  # the gate is a node inside the graph
-            decision = run_maf_workflow(llm, policy, email, identity, gateway, traces, gate=gate, run_id=run_id)
-        else:
-            decision = fast_decision or WORKFLOWS[mode](llm, policy, email, identity, gateway, traces)
+        from backend.workflow_maf import run_maf_workflow
+        decision = run_maf_workflow(llm, policy, email, identity, gateway, traces, run_id=run_id)
     except FallbackNeeded as fallback:
         fallback_reason = fallback.reason
     except ContentFilterError:
@@ -313,6 +229,8 @@ def _process_email(
         storage.add_agent_output(run_id, "backend_fallback", {"reason": fallback_reason}, None, None, 0)
     in_tokens, out_tokens = _totals(traces)
     cost = estimate_cost(in_tokens, out_tokens)
+    enqueue(storage, run_id, test_case.get("id"), email, decision, policy,
+            "backend_fallback" if fallback_reason else "agent")
 
     try:
         action = execute_action(storage, run_id, email.message_id, decision, identity, system, policy, fault)

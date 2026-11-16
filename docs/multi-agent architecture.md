@@ -1,22 +1,24 @@
 # Multi-Agent Architecture
 
-Selected with `mode=multi` (API `POST /process/{test_id}?mode=multi`, dashboard "Agent mode", or
-`python -m backend.run_all --mode multi`). Implemented in `backend/orchestrator.py` (`_multi_workflow`).
+The MAF workflow is the only mode (API `POST /process/{test_id}`, `python -m backend.run_all`). It is a graph in
+`backend/workflow_maf.py`; `backend/orchestrator.py` runs it, then routing/review and the executor.
 
 ## 1. Flow
 
 ```
 Email (+ trusted identity from customers.json, supplied by the backend)
   │
+  ├──────────────────────────────┐   run in parallel (separate worker threads, neither sees the other)
+  ▼                              ▼
+1a. classification_agent      1b. customer_context_agent
+    no tools, email only          read-only tools via ToolGateway (max 8 rounds)
+  │  ClassificationResult         │  ContextResult
+  └──────────────┬───────────────┘
+                 ▼  (fan-in: starts after both finished; skipped if either failed)
+2. supervisor_agent          no tools, sees email + identity + 1a + 1b
+  │  FinalDecision (confidence, gap_analysis, follow_up_email)
   ▼
-1. classification_agent      no tools, sees ONLY the email
-  │  ClassificationResult
-  ▼
-2. customer_context_agent    read-only tools via ToolGateway (max 8 rounds)
-  │  ContextResult
-  ▼
-3. supervisor_agent          no tools, sees email + identity + 1 + 2
-  │  FinalDecision
+Routing (`backend/routing.py`) → mailbox + state; human review queue and Outbox (`backend/review.py`, `backend/outbox.py`)
   ▼
 Deterministic executor (backend, not an LLM) → SQLite actions (idempotency key message_id:action)
 ```

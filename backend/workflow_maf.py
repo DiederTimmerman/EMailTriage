@@ -1,12 +1,14 @@
-"""Microsoft Agent Framework (MAF) workflow mode: the multi-agent flow as a graph of executors.
+"""Microsoft Agent Framework (MAF) workflow: the only triage flow, a graph of executors.
 
-DecisionGate --(fast path)--> Finish
-             \\--(full flow)--> Classification -> CustomerContext (read-only tools) -> Supervisor -> Finish
+Start --> Classification (no tools)        --\\
+      \\-> CustomerContext (read-only tools) ---> Supervisor -> Finish
 
-Agents only produce a decision. The deterministic executor in `orchestrator.process_email` runs after the graph
-and is the only code that writes. Executors reuse the same prompts, `LLMClient` and `ToolGateway` as `multi`.
-Failures inside an executor are recorded on the shared state and routed to Finish; the orchestrator then
-applies the same fallback / failed-run handling as for the other modes.
+Every email always goes through the full flow; there is no pre-decision gate or fast path.
+Classification and CustomerContext run in parallel (each in its own worker thread) and never see each other's
+output. The Supervisor starts once both finished, combines them and makes the final routing decision with gap
+analysis. Agents only produce a decision; the deterministic executor in `orchestrator.process_email` runs after
+the graph and is the only code that writes. A failure inside an executor is recorded on the shared state; the
+Supervisor is then skipped and the orchestrator applies the fallback / failed-run handling.
 """
 import asyncio
 import time
@@ -15,7 +17,7 @@ from dataclasses import dataclass, field
 from agent_framework import WorkflowBuilder, WorkflowContext, executor
 from opentelemetry import trace as otel
 
-from backend.orchestrator import AgentTrace, FallbackNeeded, _chat_loop, _parse, _run_gate
+from backend.orchestrator import AgentTrace, FallbackNeeded, _chat_loop, _parse
 from backend.prompts import (
     build_classification_message,
     build_classification_prompt,
@@ -37,7 +39,6 @@ class FlowState:
     identity: object
     gateway: object
     traces: list
-    gate: object = None
     run_id: str = ""
     classification: dict | None = None
     context: dict | None = None
@@ -46,6 +47,9 @@ class FlowState:
     error: BaseException | None = None
     spans: list = field(default_factory=list)
 
+    def __deepcopy__(self, memo):
+        # The graph copies fan-out messages; both branches must share one state (it holds clients and locks).
+        return self
 
 def _span(state: FlowState, name: str, agent: AgentTrace | None, model: str):
     """Span attributes carry ids, counts and timings only; never email content."""
@@ -93,24 +97,19 @@ def _ok(state: FlowState) -> bool:
 
 
 def build_workflow():
-    @executor(id="decision_gate")
-    async def decision_gate(state: FlowState, ctx: WorkflowContext[FlowState]) -> None:
-        if state.gate is not None:
-            span = _span(state, "decision_gate", None, str(getattr(state.gate, "kind", "decision_gate")))
-            started = time.perf_counter()
-            state.decision = _run_gate(state.gate, state.email, state.traces)
-            _end(span, state.traces[-1], started)
+    @executor(id="intake")
+    async def intake(state: FlowState, ctx: WorkflowContext[FlowState]) -> None:
         await ctx.send_message(state)
 
     @executor(id="classification")
     async def classification(state: FlowState, ctx: WorkflowContext[FlowState]) -> None:
         def run(agent: AgentTrace):
-            content = _chat_loop(state.llm, build_classification_prompt(),
+            content = _chat_loop(state.llm, build_classification_prompt(state.policy),
                                  build_classification_message(state.email), None, agent)
             agent.output = _parse(ClassificationResult, content).model_dump()
             state.classification = agent.output
 
-        _agent_step("classification_agent", state, run)
+        await asyncio.to_thread(_agent_step, "classification_agent", state, run)
         await ctx.send_message(state)
 
     @executor(id="customer_context")
@@ -118,16 +117,18 @@ def build_workflow():
         def run(agent: AgentTrace):
             content = _chat_loop(
                 state.llm, build_context_prompt(state.policy),
-                build_context_message(state.email, state.identity, state.classification), state.gateway, agent,
+                build_context_message(state.email, state.identity), state.gateway, agent,
             )
             agent.output = _parse(ContextResult, content).model_dump()
             state.context = agent.output
 
-        _agent_step("customer_context_agent", state, run)
+        await asyncio.to_thread(_agent_step, "customer_context_agent", state, run)
         await ctx.send_message(state)
 
     @executor(id="supervisor")
-    async def supervisor(state: FlowState, ctx: WorkflowContext[FlowState]) -> None:
+    async def supervisor(states: list[FlowState], ctx: WorkflowContext[FlowState]) -> None:
+        state = states[0]  # both parallel branches hand over the same shared state
+
         def run(agent: AgentTrace):
             content = _chat_loop(
                 state.llm, build_supervisor_prompt(state.policy),
@@ -137,36 +138,32 @@ def build_workflow():
             state.decision = _parse(FinalDecision, content)
             agent.output = state.decision.model_dump()
 
-        _agent_step("supervisor_agent", state, run)
+        if _ok(state):
+            await asyncio.to_thread(_agent_step, "supervisor_agent", state, run)
         await ctx.send_message(state)
 
     @executor(id="finish")
     async def finish(state: FlowState, ctx: WorkflowContext[FlowState, FlowState]) -> None:
         await ctx.yield_output(state)
 
-    def full_flow(state: FlowState) -> bool:
-        return state.decision is None
-
-    def proceed(state: FlowState) -> bool:
-        return _ok(state)
-
     return (
-        WorkflowBuilder(start_executor=decision_gate)
-        .add_edge(decision_gate, classification, condition=full_flow)
-        .add_edge(decision_gate, finish, condition=lambda s: not full_flow(s))
-        .add_edge(classification, customer_context, condition=proceed)
-        .add_edge(classification, finish, condition=lambda s: not proceed(s))
-        .add_edge(customer_context, supervisor, condition=proceed)
-        .add_edge(customer_context, finish, condition=lambda s: not proceed(s))
+        WorkflowBuilder(start_executor=intake)
+        .add_fan_out_edges(intake, [classification, customer_context])
+        .add_fan_in_edges([classification, customer_context], supervisor)
         .add_edge(supervisor, finish)
         .build()
     )
 
 
-def run_maf_workflow(llm, policy, email, identity, gateway, traces: list, gate=None, run_id: str = "") -> FinalDecision:
+AGENT_ORDER = ("classification_agent", "customer_context_agent", "supervisor_agent")
+
+
+def run_maf_workflow(llm, policy, email, identity, gateway, traces: list, run_id: str = "") -> FinalDecision:
     state = FlowState(llm=llm, policy=policy, email=email, identity=identity, gateway=gateway, traces=traces,
-                      gate=gate, run_id=run_id)
+                      run_id=run_id)
     result = asyncio.run(build_workflow().run(state))
+    # Parallel branches finish in any order; persist traces in a stable, readable order.
+    traces.sort(key=lambda t: AGENT_ORDER.index(t.name) if t.name in AGENT_ORDER else len(AGENT_ORDER))
     final = result.get_outputs()[0] if result.get_outputs() else state
     if final.error is not None:
         raise final.error

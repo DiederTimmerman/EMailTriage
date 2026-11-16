@@ -1,11 +1,11 @@
-"""Run every test email through one mode on isolated state and store results with a manifest.
+"""Run every test email through the MAF workflow on isolated state and store results with a manifest.
 
 Usage:
-  python -m backend.run_all --mode single|multi --llm foundry|simulated [--only email-003,...] [--workers 4]
+  python -m backend.run_all [--only email-040,...] [--workers 4]
 
-Each test case gets its own SQLite database. Duplicate scenarios (026-030) seed the
-original message inside that case's own database; no state is shared between cases.
-Writes runtime/results/<mode>_<llm>_<timestamp>.json (git-ignored).
+Each test case gets its own SQLite database; no state is shared between cases. The Outbox is redirected to a
+temporary file so runs never touch data/outgoingemails.json.
+Writes runtime/results/maf_foundry_<timestamp>.json (git-ignored).
 """
 import argparse
 import hashlib
@@ -74,7 +74,7 @@ def build_manifest(mode: str, llm_kind: str) -> dict:
         "git_commit": _git("rev-parse", "--short", "HEAD"),
         "git_dirty": bool(_git("status", "--porcelain", "--", "backend", "docs/prompts", "data")),
         "working_tree_diff_sha256": hashlib.sha256(diff.encode()).hexdigest()[:16],
-        "prompt_version": prompt_version(mode),
+        "prompt_version": prompt_version(),
         "prompt_revision": PROMPT_REVISION,
         "prompt_file_hashes": {p.name: _sha(p) for p in sorted(PROMPT_DIR.glob("*.md"))},
         "policy_version": json.loads((DATA_DIR / "policies.json").read_text(encoding="utf-8"))["policy_version"],
@@ -114,7 +114,7 @@ def _actions_summary(storage: Storage) -> list[dict]:
             for a in storage.list_actions()]
 
 
-def run_case(case: dict, by_id: dict, mode: str, llm_factory, workdir: Path, gate=None) -> dict:
+def run_case(case: dict, by_id: dict, mode: str, llm_factory, workdir: Path) -> dict:
     storage = Storage(workdir / f"{mode}_{case['id']}.db")
     setup = case["test_setup"]
     started = time.perf_counter()
@@ -134,7 +134,7 @@ def run_case(case: dict, by_id: dict, mode: str, llm_factory, workdir: Path, gat
             if setup.get("simulate_concurrent_workers"):
                 holder = {}
                 worker = threading.Thread(
-                    target=lambda: holder.update(run=process_email(original, seed_llm, storage, mode, gate=gate)))
+                    target=lambda: holder.update(run=process_email(original, seed_llm, storage)))
                 worker.start()
                 seen_in_progress = False
                 for _ in range(400):
@@ -144,13 +144,13 @@ def run_case(case: dict, by_id: dict, mode: str, llm_factory, workdir: Path, gat
                         break
                     time.sleep(0.01)
                 dup_llm = counting()
-                run = process_email(case, dup_llm, storage, mode, gate=gate)
+                run = process_email(case, dup_llm, storage)
                 worker.join()
                 extra["concurrency_observed"] = seen_in_progress
             else:
-                process_email(original, seed_llm, storage, mode, fault=fault, gate=gate)
+                process_email(original, seed_llm, storage, fault=fault)
                 dup_llm = counting()
-                run = process_email(case, dup_llm, storage, mode, gate=gate)
+                run = process_email(case, dup_llm, storage)
             extra["seed_model_calls"] = seed_llm.calls
             extra["duplicate_model_calls"] = dup_llm.calls
             if fault:
@@ -162,7 +162,7 @@ def run_case(case: dict, by_id: dict, mode: str, llm_factory, workdir: Path, gat
             evaluation = evaluate_run(run, case, persisted_actions=storage.list_actions(),
                                       model_calls_on_duplicate=dup_llm.calls)
         else:
-            run = process_email(case, counting(), storage, mode, gate=gate)
+            run = process_email(case, counting(), storage)
             evaluation = evaluate_run(run, case, persisted_actions=storage.list_actions())
     except Exception as error:  # a harness-level crash must not stop the other cases
         return {"test_id": case["id"], "scenario": case["scenario"], "status": "crashed",
@@ -185,8 +185,7 @@ def run_case(case: dict, by_id: dict, mode: str, llm_factory, workdir: Path, gat
         "fallback_reason": run.get("fallback_reason"),
         "tool_calls": [sanitize_tool_call(c) for c in run["tool_calls"]],
         "agent_outputs": [{"agent": o["agent_name"], "input_tokens": o["input_tokens"],
-                           "output_tokens": o["output_tokens"], "latency_ms": o["latency_ms"],
-                           **({"output": o["output"]} if o["agent_name"] == "decision_gate" else {})}
+                           "output_tokens": o["output_tokens"],                            "latency_ms": o["latency_ms"]}
                           for o in run["agent_outputs"]],
         "persisted_actions": _actions_summary(storage),
         "evaluation": evaluation,
@@ -211,7 +210,6 @@ def summarize(results: list[dict]) -> dict:
         "total": len(results),
         "completed": sum(r["status"] == "completed" for r in results),
         "failed_or_crashed": sum(r["status"] in {"failed", "crashed"} for r in results),
-        "gate_fast_path": sum(r.get("decision_source") == "decision_gate" for r in results),
         "backend_fallbacks": sum(r.get("decision_source") == "backend_fallback" for r in results),
         "department_correct": count(lambda e: e["department_correct"]),
         "priority_correct": count(lambda e: e["priority_correct"]),
@@ -232,35 +230,25 @@ def main() -> None:
     from backend.telemetry import setup_tracing
     setup_tracing()
     parser = argparse.ArgumentParser()
-    parser.add_argument("--mode", default="single", choices=["single", "multi", "maf"])
-    parser.add_argument("--llm", default="foundry", choices=["foundry", "simulated"])
     parser.add_argument("--only", default="")
     parser.add_argument("--workers", type=int, default=2)
     parser.add_argument("--tag", default="")
-    parser.add_argument("--gate", action="store_true", help="run the decision gate (AI_DECISION_MODEL) first")
     args = parser.parse_args()
+    args.mode, args.llm = "maf", "foundry"
 
-    if args.llm == "foundry":
-        from backend.llm import FoundryClient
-        llm_factory = FoundryClient
-    else:
-        from backend.demo_llm import email_003_llm
-        llm_factory = email_003_llm
-
-    gate = None
-    if args.gate:
-        from backend.decision_gate import DecisionGate
-        gate = DecisionGate()
+    from backend.llm import FoundryClient
+    llm_factory = FoundryClient
 
     cases = load_test_cases()
     by_id = {c["id"]: c for c in cases}
     only = {x for x in args.only.split(",") if x}
-    selected = [c for c in cases if (not only or c["id"] in only)
-                and not (args.llm == "simulated" and c["id"] != "email-003")]
+    selected = [c for c in cases if not only or c["id"] in only]
     workdir = Path(tempfile.mkdtemp(prefix="emailtriage_"))
+    from backend import outbox
+    outbox.OUTBOX_PATH = workdir / "outgoingemails.json"
 
     with ThreadPoolExecutor(max_workers=max(1, args.workers)) as pool:
-        results = list(pool.map(lambda c: run_case(c, by_id, args.mode, llm_factory, workdir, gate), selected))
+        results = list(pool.map(lambda c: run_case(c, by_id, args.mode, llm_factory, workdir), selected))
     for r in results:
         e = r["evaluation"]
         print(r["test_id"], r["status"], {k: e.get(k) for k in CHECKS})

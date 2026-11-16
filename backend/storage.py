@@ -56,6 +56,20 @@ CREATE TABLE IF NOT EXISTS actions (
     label TEXT NOT NULL,
     created_at TEXT NOT NULL
 );
+CREATE TABLE IF NOT EXISTS queue_items (
+    message_id TEXT PRIMARY KEY,
+    run_id TEXT NOT NULL,
+    test_id TEXT,
+    mailbox TEXT NOT NULL,
+    state TEXT NOT NULL,
+    proposed_department TEXT,
+    reasons_json TEXT,
+    confidence REAL,
+    outbox_id TEXT,
+    history_json TEXT NOT NULL,
+    created_at TEXT NOT NULL,
+    updated_at TEXT NOT NULL
+);
 """
 
 
@@ -171,6 +185,59 @@ class Storage:
             rows = conn.execute("SELECT * FROM actions ORDER BY created_at").fetchall()
         return [dict(r) for r in rows]
 
+    def upsert_queue_item(self, message_id: str, run_id: str, test_id: str | None, mailbox: str, state: str,
+                          proposed_department: str | None, reasons: list[str], confidence: float | None,
+                          outbox_id: str | None, event: str):
+        now = _now()
+        history = [{"at": now, "event": event, "mailbox": mailbox, "state": state}]
+        with self._connect() as conn:
+            conn.execute(
+                "INSERT OR IGNORE INTO queue_items (message_id, run_id, test_id, mailbox, state, proposed_department,"
+                " reasons_json, confidence, outbox_id, history_json, created_at, updated_at)"
+                " VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
+                (message_id, run_id, test_id, mailbox, state, proposed_department, json.dumps(reasons), confidence,
+                 outbox_id, json.dumps(history), now, now),
+            )
+
+    def update_queue_item(self, message_id: str, event: str, **fields):
+        """Change mailbox/state/proposed_department/outbox_id and append the event to the item history."""
+        allowed = {"mailbox", "state", "proposed_department", "outbox_id"}
+        if set(fields) - allowed:
+            raise ValueError(f"Unsupported queue fields: {sorted(set(fields) - allowed)}")
+        with self._connect() as conn:
+            row = conn.execute("SELECT * FROM queue_items WHERE message_id=?", (message_id,)).fetchone()
+            if row is None:
+                raise KeyError(message_id)
+            merged = {**dict(row), **fields}
+            history = json.loads(row["history_json"])
+            history.append({"at": _now(), "event": event, "mailbox": merged["mailbox"], "state": merged["state"]})
+            conn.execute(
+                "UPDATE queue_items SET mailbox=?, state=?, proposed_department=?, outbox_id=?, history_json=?,"
+                " updated_at=? WHERE message_id=?",
+                (merged["mailbox"], merged["state"], merged["proposed_department"], merged["outbox_id"],
+                 json.dumps(history), _now(), message_id),
+            )
+
+    @staticmethod
+    def _queue_row(row) -> dict:
+        item = dict(row)
+        item["reasons"] = json.loads(item.pop("reasons_json") or "[]")
+        item["history"] = json.loads(item.pop("history_json"))
+        return item
+
+    def get_queue_item(self, message_id: str):
+        with self._connect() as conn:
+            row = conn.execute("SELECT * FROM queue_items WHERE message_id=?", (message_id,)).fetchone()
+        return self._queue_row(row) if row else None
+
+    def list_queue_items(self, mailbox: str | None = None) -> list[dict]:
+        with self._connect() as conn:
+            if mailbox:
+                rows = conn.execute("SELECT * FROM queue_items WHERE mailbox=? ORDER BY created_at", (mailbox,))
+            else:
+                rows = conn.execute("SELECT * FROM queue_items ORDER BY created_at")
+            return [self._queue_row(r) for r in rows.fetchall()]
+
     def case_updates(self) -> list[dict]:
         with self._connect() as conn:
             rows = conn.execute(
@@ -207,19 +274,10 @@ class Storage:
                 for r in conn.execute("SELECT * FROM agent_outputs WHERE run_id=? ORDER BY id", (run_id,))
             ]
             fallback = next((o for o in result["agent_outputs"] if o["agent_name"] == "backend_fallback"), None)
-            gate_row = next((o for o in result["agent_outputs"] if o["agent_name"] == "decision_gate"), None)
-            workflow_ran = any(o["agent_name"] not in ("decision_gate", "backend_fallback")
-                               for o in result["agent_outputs"])
-            if fallback:
-                result["decision_source"] = "backend_fallback"
-            elif gate_row and not workflow_ran and not (gate_row["output"] or {}).get("error"):
-                result["decision_source"] = "decision_gate"
-            else:
-                result["decision_source"] = "agent"
+            result["decision_source"] = "backend_fallback" if fallback else "agent"
             result["fallback_reason"] = fallback["output"].get("reason") if fallback else None
             return result
 
 
-def storage_for_mode(mode: str) -> Storage:
-    """Each approach gets its own database so state is never shared."""
-    return Storage(RUNTIME_DIR / f"prototype_{mode}.db")
+def default_storage() -> Storage:
+    return Storage(RUNTIME_DIR / "prototype_maf.db")

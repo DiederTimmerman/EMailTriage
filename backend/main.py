@@ -1,17 +1,19 @@
 from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException
+from pydantic import BaseModel
 
-from backend.decision_gate import DecisionGate
-from backend.demo_llm import DEMO_TEST_ID, email_003_llm
+from backend import dashboard, outbox, review
 from backend.evaluator import evaluate_run
 from backend.llm import FoundryClient, FoundryConfigError
 from backend.orchestrator import get_test_case, load_test_cases, process_email
-from backend.storage import RUNTIME_DIR, storage_for_mode
+from backend.schemas import FinalDecision, IncomingEmail
+from backend.storage import RUNTIME_DIR, default_storage
 from backend.telemetry import setup_tracing
 from backend.tools import (
     find_customer_by_email,
     find_order,
     find_invoice,
+    load_json,
 )
 
 load_dotenv()
@@ -19,13 +21,20 @@ setup_tracing()
 
 app = FastAPI(title="Email Operations Mock Tools API")
 
-MODES = {"single", "multi", "maf"}
+
+class ReviewBody(BaseModel):
+    department: str | None = None
+    subject: str | None = None
+    body: str | None = None
 
 
-def _mode(mode: str) -> str:
-    if mode not in MODES:
-        raise HTTPException(400, detail=f"Unsupported mode: {mode}")
-    return mode
+class OutboxEdit(BaseModel):
+    subject: str | None = None
+    body: str | None = None
+
+
+def _review_error(error: review.ReviewError):
+    return HTTPException(error.status_code, detail=str(error))
 
 
 @app.get("/emails")
@@ -38,53 +47,116 @@ def list_emails():
 
 
 @app.post("/process/{test_id}")
-def process(test_id: str, mode: str = "single", llm: str = "foundry", reset: bool = False, gate: bool = False):
-    mode = _mode(mode)
+def process(test_id: str, reset: bool = False):
     case = get_test_case(test_id)
     if case is None:
         raise HTTPException(404, detail="Unknown test id")
-    if llm == "foundry":
-        try:
-            client = FoundryClient()
-        except FoundryConfigError as error:
-            raise HTTPException(503, detail=str(error))
-    elif llm == "simulated":
-        if mode != "single":
-            raise HTTPException(400, detail="Simulated LLM is only scripted for single-agent mode")
-        if test_id != DEMO_TEST_ID:
-            raise HTTPException(400, detail=f"Simulated LLM only supports {DEMO_TEST_ID}")
-        client = email_003_llm()
-    else:
-        raise HTTPException(400, detail="llm must be foundry or simulated")
+    try:
+        client = FoundryClient()
+    except FoundryConfigError as error:
+        raise HTTPException(503, detail=str(error))
     if reset:
-        (RUNTIME_DIR / f"prototype_{mode}.db").unlink(missing_ok=True)
-    gate_client = None
-    if gate:
-        if llm != "foundry":
-            raise HTTPException(400, detail="The decision gate needs llm=foundry")
-        try:
-            gate_client = DecisionGate()
-        except FoundryConfigError as error:
-            raise HTTPException(503, detail=str(error))
-    return process_email(case, client, storage_for_mode(mode), mode=mode, gate=gate_client)
+        (RUNTIME_DIR / "prototype_maf.db").unlink(missing_ok=True)
+    return process_email(case, client, default_storage())
 
 
 @app.get("/runs/{run_id}")
-def get_run(run_id: str, mode: str = "single"):
-    run = storage_for_mode(_mode(mode)).get_run(run_id)
+def get_run(run_id: str):
+    run = default_storage().get_run(run_id)
     if run is None:
         raise HTTPException(404, detail="Run not found")
     return run
 
 
 @app.get("/runs/{run_id}/evaluation")
-def get_evaluation(run_id: str, mode: str = "single"):
-    storage = storage_for_mode(_mode(mode))
+def get_evaluation(run_id: str):
+    storage = default_storage()
     run = storage.get_run(run_id)
     if run is None:
         raise HTTPException(404, detail="Run not found")
     case = get_test_case(run["test_id"])
     return evaluate_run(run, case, persisted_actions=storage.list_actions())
+
+
+def _queue_email_and_decision(storage, item: dict):
+    case = get_test_case(item["test_id"]) if item.get("test_id") else None
+    email = IncomingEmail.model_validate(case["email"]) if case else None
+    run = storage.get_run(item["run_id"])
+    decision = FinalDecision.model_validate(run["decision"]) if run and run.get("decision") else None
+    return email, decision, run
+
+
+@app.get("/dashboard/summary")
+def dashboard_summary():
+    return dashboard.build_summary(default_storage(), len(load_test_cases()), load_json("policies.json"))
+
+
+@app.get("/queue")
+def list_queue(mailbox: str | None = None):
+    return default_storage().list_queue_items(mailbox)
+
+
+@app.get("/queue/{message_id}")
+def get_queue_item(message_id: str):
+    storage = default_storage()
+    item = storage.get_queue_item(message_id)
+    if item is None:
+        raise HTTPException(404, detail="Queue item not found")
+    email, decision, run = _queue_email_and_decision(storage, item)
+    return {
+        "item": item,
+        "email": email.model_dump(by_alias=True) if email else None,
+        "decision": decision.model_dump() if decision else None,
+        "review_context": review.review_context(email, decision.model_dump() if decision else None) if email else None,
+        "suggested_follow_up": review.suggested_follow_up(email, decision).model_dump() if email else None,
+        "outbox": outbox.open_draft_for(message_id),
+    }
+
+
+@app.post("/review/{message_id}/{action}")
+def review_action(message_id: str, action: str, payload: ReviewBody | None = None):
+    storage = default_storage()
+    item = storage.get_queue_item(message_id)
+    if item is None:
+        raise HTTPException(404, detail="Queue item not found")
+    email, decision, _ = _queue_email_and_decision(storage, item)
+    payload = payload or ReviewBody()
+    try:
+        return review.apply_review_action(
+            storage, message_id, action, load_json("policies.json"), department=payload.department,
+            subject=payload.subject, body=payload.body, email=email, decision=decision,
+        )
+    except review.ReviewError as error:
+        raise _review_error(error)
+
+
+@app.get("/outbox")
+def list_outbox(status: str | None = None):
+    return outbox.list_items(status)
+
+
+@app.put("/outbox/{outbox_id}")
+def edit_outbox(outbox_id: str, payload: OutboxEdit):
+    try:
+        return review.edit_outbox(outbox_id, payload.subject, payload.body)
+    except review.ReviewError as error:
+        raise _review_error(error)
+
+
+@app.post("/outbox/{outbox_id}/approve")
+def approve_outbox(outbox_id: str):
+    try:
+        return review.approve_outbox(default_storage(), outbox_id)
+    except review.ReviewError as error:
+        raise _review_error(error)
+
+
+@app.post("/outbox/{outbox_id}/discard")
+def discard_outbox(outbox_id: str):
+    try:
+        return review.discard_outbox(default_storage(), outbox_id)
+    except review.ReviewError as error:
+        raise _review_error(error)
 
 
 @app.get("/health")

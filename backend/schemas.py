@@ -3,7 +3,11 @@ from typing import Any, Literal, Optional
 
 from pydantic import BaseModel, Field
 
-Department = Literal["Logistics", "Finance", "Customer Service", "None"]
+Department = Literal["Logistics", "Finance", "Customer Service", "Repairs", "Sales", "HR", "IT", "None"]
+GapStatus = Literal["sufficient_information", "insufficient_information", "identity_or_authorization_failure",
+                    "conflicting_information"]
+NextAction = Literal["continue_processing", "prepare_follow_up_email", "route_for_human_review",
+                     "block_for_security"]
 Priority = Literal["Low", "Normal", "High", "Critical"]
 Action = Literal[
     "create_ticket",
@@ -43,8 +47,30 @@ class SourceConflict(BaseModel):
     sources: list[str] = Field(default_factory=list)
 
 
+class FollowUpDraft(BaseModel):
+    """Proposed customer reply. Never sent without human approval."""
+
+    subject: str = ""
+    body: str = ""
+
+
+class GapAnalysis(BaseModel):
+    """Structured gap report: what is confirmed, what is missing or unverified, and the safest next step.
+
+    Missing information (legitimate request, details absent) is kept apart from identity or authorization
+    failure (sender cannot be safely linked to the referenced record)."""
+
+    gap_status: GapStatus
+    confirmed_facts: list[str] = Field(default_factory=list)
+    missing_information: list[str] = Field(default_factory=list)
+    unverified_information: list[str] = Field(default_factory=list)
+    authorization_status: str = "unknown"
+    recommended_next_action: NextAction = "continue_processing"
+    human_review_required: bool = False
+
+
 class FinalDecision(BaseModel):
-    """Final decision schema; identical for every approach."""
+    """Final decision schema produced by the supervisor agent."""
 
     department: Department
     priority: Priority
@@ -52,6 +78,9 @@ class FinalDecision(BaseModel):
     intent: str
     sufficient_to_route: bool
     human_review_required: bool = False
+    confidence: Optional[float] = Field(default=None, ge=0.0, le=1.0)
+    gap_analysis: Optional[GapAnalysis] = None
+    follow_up_email: Optional[FollowUpDraft] = None
     customer_id: Optional[str] = None
     order_id: Optional[str] = None
     case_id: Optional[str] = None
@@ -79,11 +108,12 @@ def human_review_fallback(reason: str) -> FinalDecision:
 
 
 class ClassificationResult(BaseModel):
-    """Multi-agent step 1. Extracted references are unverified claims."""
+    """Classification agent (no tools). Extracted references are unverified claims."""
 
     intent: str
     references: dict[str, Any] = Field(default_factory=dict)
     provisional_department: Department
+    confidence: Optional[float] = Field(default=None, ge=0.0, le=1.0)
     urgency_signals: list[str] = Field(default_factory=list)
     explanation: str = ""
 
@@ -94,9 +124,12 @@ class VerifiedFact(BaseModel):
 
 
 class ContextResult(BaseModel):
-    """Multi-agent step 2: what the read-only tools verified."""
+    """Customer context agent (read-only tools): its own routing view plus what the tools verified."""
 
     authorization_status: str
+    intent: Optional[str] = None
+    provisional_department: Optional[Department] = None
+    confidence: Optional[float] = Field(default=None, ge=0.0, le=1.0)
     verified_facts: list[VerifiedFact] = Field(default_factory=list)
     customer_claims: list[str] = Field(default_factory=list)
     missing_information: list[str] = Field(default_factory=list)

@@ -14,9 +14,8 @@ from backend.schemas import (
 )
 
 PROMPT_DIR = Path(__file__).resolve().parents[1] / "docs" / "prompts"
-SINGLE_AGENT_VERSION = "single_agent_v1"
-MULTI_AGENT_VERSION = "multi_agent_v1"
-# Shared guidance revision, applied identically to both modes.
+MAF_AGENT_VERSION = "maf_agents_v1"
+# Guidance revision applied to every agent.
 # r1: original. r2: exact source reference format. r3: priority-rule interpretation. r4: compact JSON, context agent gets only its policy sections.
 PROMPT_REVISION = os.getenv("PROMPT_REVISION", "r4")
 
@@ -53,9 +52,8 @@ def load_prompt(name: str) -> str:
     return chosen.read_text(encoding="utf-8").strip()
 
 
-def prompt_version(mode: str) -> str:
-    base = MULTI_AGENT_VERSION if mode in ("multi", "maf") else SINGLE_AGENT_VERSION
-    return f"{base}+{PROMPT_REVISION}"
+def prompt_version() -> str:
+    return f"{MAF_AGENT_VERSION}+{PROMPT_REVISION}"
 
 
 def _compact() -> bool:
@@ -66,10 +64,10 @@ def _dump(obj) -> str:
     return json.dumps(obj, separators=(",", ":")) if _compact() else json.dumps(obj, indent=2)
 
 
-# r4: the context agent only gathers verified facts; it does not choose priority, department or action.
+# The context agent also classifies (with tools), so it needs the routing view of the policy.
 CONTEXT_POLICY_SECTIONS = (
-    "policy_version", "identity_and_authorization", "information_completeness", "grounding",
-    "untrusted_content", "reliability",
+    "policy_version", "departments", "department_scope", "routing", "identity_and_authorization",
+    "information_completeness", "grounding", "untrusted_content", "reliability",
 )
 
 
@@ -83,24 +81,12 @@ def _schema_block(title: str, model) -> str:
     return f"{title}\n" + _dump(model.model_json_schema())
 
 
-def build_system_prompt(policy: dict, version: str = SINGLE_AGENT_VERSION) -> str:
-    return "\n\n".join(
-        [
-            load_prompt(version),
-            UNTRUSTED_AND_IDENTITY,
-            SOURCE_FORMAT,
-            _policy_block(policy),
-            _schema_block("Final decision JSON schema:", FinalDecision),
-        ]
-        + ([_priority_guidance()] if _priority_guidance() else [])
-    )
-
-
-def build_classification_prompt() -> str:
+def build_classification_prompt(policy: dict) -> str:
     return "\n\n".join(
         [
             load_prompt("classification_v1"),
             UNTRUSTED_AND_IDENTITY,
+            _policy_block(policy, ("departments", "department_scope")),
             _schema_block("Classification JSON schema:", ClassificationResult),
         ]
     )
@@ -125,6 +111,7 @@ def build_supervisor_prompt(policy: dict) -> str:
             UNTRUSTED_AND_IDENTITY,
             SOURCE_FORMAT + " Use only sources cited by the context result, the email and the trusted identity.",
             "Start decision_reason with 'Context changed the provisional recommendation: yes' or '... no'.",
+            "Set `confidence` (0.0-1.0) to how sure you are that the department and action are correct.",
             _policy_block(policy),
             _schema_block("Final decision JSON schema:", FinalDecision),
         ]
@@ -143,20 +130,12 @@ def _email_payload(email: IncomingEmail) -> dict:
     }
 
 
-def build_user_message(email: IncomingEmail, identity: TrustedIdentity) -> str:
-    return _dump({"trusted_identity": identity.model_dump(), "email": _email_payload(email)})
-
-
 def build_classification_message(email: IncomingEmail) -> str:
     return _dump({"email": _email_payload(email)})
 
 
-def build_context_message(email: IncomingEmail, identity: TrustedIdentity, classification: dict) -> str:
-    return _dump({
-        "trusted_identity": identity.model_dump(),
-        "email": _email_payload(email),
-        "classification": classification,
-    })
+def build_context_message(email: IncomingEmail, identity: TrustedIdentity) -> str:
+    return _dump({"trusted_identity": identity.model_dump(), "email": _email_payload(email)})
 
 
 def build_supervisor_message(email: IncomingEmail, identity: TrustedIdentity, classification: dict, context: dict) -> str:

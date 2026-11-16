@@ -1,10 +1,8 @@
-# Squad Instruction: Confidence-Based Email Routing
+# Squad Instruction: Confidence-Based Email Routing with the supervisor agent
 
 ## Objective
 
-Improve email-processing speed and cost by introducing a **conditional fast path after Microsoft-Decision-1 triage**.
-
-High-confidence emails should not automatically run through the complete agent chain. However, **routing confidence must never replace security, authorization, or information-completeness checks**.
+Make supervise routing aware
 
 ## 1. Implement three routing paths
 
@@ -12,57 +10,11 @@ Configure thresholds outside the prompt so they can be adjusted without changing
 
 | Department confidence | Path | Required behavior |
 |---|---|---|
-| `≥ 0.85` | Fast routing | Assign the email to the predicted department. Stop additional AI processing when the task is routing-only. |
-| `≥ 0.60 and < 0.85` | Context-assisted routing | Retrieve permitted context only if it can resolve the routing uncertainty. Reassess once, then route or request human review. |
-| `< 0.60` | Human triage | Place the email in a human-review queue with its provisional classification and reason for uncertainty. |
+| `≥ 0.85` | Fast routing | Assign the email to the predicted department. 
+| `≥ 0.60 and < 0.85` |  if customer cotext agent is condident route else request human review. |
+| `< 0.60` | Human triage |
 
-Supported departments:
-- Logistics
-- Finance
-- Customer Service
-- Repairs
-
-**These thresholds are initial experimental settings, not validated accuracy guarantees.**
-
-## 2. Validate the score before using it
-
-The squad must inspect the actual Decision-1 response and establish:
-
-- which value represents department confidence;
-- its range and meaning;
-- whether it is a probability, ranking score, or another numerical output;
-- whether observed routing accuracy supports the proposed thresholds.
-
-Do not invent a confidence score or treat a model-generated number as a calibrated probability.
-
-**If the score is missing, invalid, or unsupported, disable automatic fast routing for that email and use the existing safe fallback.**
-
-## 3. Separate routing from case handling
-
-Implement two explicit processing purposes:
-
-### Routing-only
-Assign ownership and preserve the original email. A high-confidence result can finish here.
-
-### Case handling
-Retrieve context, check authorization, identify gaps, and prepare the appropriate next action.
-If e-mail not refer to an customer Id, order Id or Case there is a gap. The th decision agent must have a high confidence score on this question!!!
-
-**An email routed successfully is not necessarily resolved or ready for action.**
-
-Example:
-
-> “My invoice is incorrect.”
-
-The department may confidently be Finance, but further handling may still require an invoice reference or authorized context retrieval.
-
-The UI must show:
-- **Department:** Finance
-- **Status:** Routed — handling pending
-
-Do not display “completed” merely because routing succeeded.
-
-## 4. Apply independent safety controls
+## 2. Apply independent safety controls
 
 These controls override the fast path:
 
@@ -74,21 +26,20 @@ These controls override the fast path:
 
 A visible sender address, customer ID, or order number alone is not authorization evidence.
 
-## 5. Implement bounded context enrichment
+## 3. Implement bounded context enrichment
 
 For medium-confidence emails:
 
 1. Record why routing is uncertain.
 2. Determine whether permitted internal context could resolve that uncertainty.
-3. If useful, invoke the Customer Context Agent.
-4. Reassess routing **once**, using the approved policy and retrieved evidence.
-5. Route if the validated acceptance condition is met; otherwise request human review.
+3. Reassess routing **once**, using the approved policy and retrieved evidence.
+4. Route if the validated acceptance condition is met; otherwise request human review.
 
 Do not run repeated enrichment loops.
 
 If context cannot help—for example, the request itself is unintelligible—go directly to human review.
 
-## 6. Preserve the gap-analysis workflow
+## 4. Preserve the gap-analysis workflow
 
 When case handling requires additional information:
 
@@ -100,7 +51,7 @@ When case handling requires additional information:
 
 Do not automatically classify every high-confidence email as complete, or every medium-confidence email as missing information.
 
-## 7. Add structured routing output
+## 5. Add structured routing output
 
 Use an application-level contract such as:
 
@@ -122,7 +73,7 @@ Adapt field names to the existing schemas. Record the actual score type; the exa
 
 Authorization and action permissions must remain separate from this routing result.
 
-## 8. Add evaluation and observability
+## 6. Add evaluation and observability
 
 For each email, record:
 
@@ -135,65 +86,9 @@ For each email, record:
 - token usage and cost where available;
 - fallback or human-review reason.
 
-Do not expose expected labels, scenario names, or test setup to agents.
+add evaulation statistics to open telemetr. see also #7 workbook 
 
-## 9. Test before enabling the fast path
-
-Include tests for:
-
-- clear examples from all four departments;
-- ambiguous cross-department requests;
-- high-confidence routing with missing information;
-- security risks despite high department confidence;
-- missing, invalid, and boundary confidence values;
-- context that resolves uncertainty;
-- context that fails to resolve uncertainty;
-- unauthorized record access;
-- repeated email processing without duplicate work items or drafts.
-
-Compare the existing pipeline with the conditional pipeline using the same dataset and concurrency settings. Run repeated trials.
-
-## 10. Acceptance criteria
-
-The squad increment is accepted when:
-
-1. All three paths work and thresholds are configurable.
-2. High-confidence routing-only emails skip downstream agents.
-3. Medium-confidence cases perform no more than one enrichment-and-reassessment cycle.
-4. Invalid scores and unresolved uncertainty trigger a safe fallback.
-5. Routing does not bypass authorization, security, or human approval.
-6. Original emails, department ownership, and workflow status remain visible.
-7. Fast-path routing meets an agreed accuracy target on a held-out evaluation set.
-8. Batch runtime, calls per email, and cost are compared with the baseline.
-9. Any speed improvement is reported alongside quality and human-review workload—not in isolation.
-
-## Deliverables
-
-- Updated orchestration and configuration
-- Updated routing schema and UI status
-- Regression tests
-- Baseline-versus-fast-path benchmark
-- One demo each for fast routing, context-assisted routing, and human triage
-
-**Squad positioning:**  
-> We improve throughput by avoiding unnecessary agent work—not by treating confidence as permission to act. Clear requests take a fast routing path; uncertain requests receive targeted context or human review, while existing safety controls remain enforced.
-
-This instruction extends the project’s decision-layer, authorization, gap-analysis, and department-queue requirements. <sup>1</sup>
-
-## Add Metrics to open telemetry  What it tells you
-gate_latency_ms  Decision Gate cost
-context_latency_ms Retrieval and verification cost
-supervisor_latency_ms Final reasoning cost
-
-tool_calls Number of backend operations
-llm_calls Number of model requests
-input_tokens Prompt/context overhead
-output_tokens Generation overhead
-retry_count Throttling and reliability problems
-429_count Foundry capacity pressure
-
-
-## Azure workbook
+## 7 Azure workbook
 
 Create an azure workbook definition
 See workbook.png in folder docs about layout

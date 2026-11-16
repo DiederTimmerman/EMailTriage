@@ -1,14 +1,37 @@
+# update departments
+
+Update department and policies
+Finance -> about payments and other financial maters
+Sale -> general questions about products
+Customer Service => customer, orders, cases
+Repairs =>  cases
+HR => job appliances
+Logistics => sending product retours (orders) ..
+IT => web portal ...
+None => email is spam or not related (newsletters)  ...
+
+Update routing policies 
+
+
+# Improve MAF
+
+Update tha MAF framework and remove older variant versions
+- No need anymore for single agent email triage or without MAF email triage. The only solution to have is MAF enabled e-mail triage
+- Remove single and without MAF variants
+- Classification agent classifies e-mail for routing decision without tool calling
+- Customer context agent classifies e-mail for routing decision with tool calling
+- Run classification agent and customer context agent in parallel
+- Supervisor agent will combine output of customer agent and classification agent and make final routing decision
+
 # Squad Function Requirement: Missing Information Handling and Follow-Up Email Workflow
 
-In Customer context
+If the supervisor agent has not enough validation that the chosen route is good
 
 ## Purpose
 
 Define the functional requirements for handling inbound emails that cannot yet be safely or fully processed because required information is missing, incomplete, unverified, or contradictory.
 
 This function adds operational value to the AI Email Operations Center by ensuring that incomplete customer emails do not stall silently and do not trigger unsafe assumptions. Instead, the system proposes the next step: request the missing information through a human-reviewed follow-up email.
-
----
 
 ## Function Name
 
@@ -78,16 +101,14 @@ The system should instead convert the gap into a concrete next action:
 The target process is:
 
 1. inbound email arrives
-2. system classifies and routes the email to customer context
-3. system extracts facts and retrieves context from tools
-4. gap analysis determines whether enough information is available
-5. if not enough information is available:
-   - generate a follow-up email draft
+2. system classifies 
+3. system extracts facts and retrieves context from tools with customer context agent
+4. Supervisor does gap analysis determines whether enough information is available for routing (event human in loop)
+5. if not enough information is available (no order id, customer id):
+   - generate a follow-up email draft (reply)
    - place the draft in **Outbox**
    - require human review before send
-6. preserve the original email in the operational inbox/work queue
-7. route the item to the relevant department inbox or status bucket
-8. after approval and send, track that the customer is awaiting response
+6. preserve the original email in the operational "follow up" queue". 
 
 ---
 
@@ -174,6 +195,8 @@ The Outbox should make clear that:
 - the message is proposed,
 - it has not yet been sent,
 - and human approval is required.
+
+In UI the human review must view Customer contact details, the order if available, case history if available
 
 ---
 

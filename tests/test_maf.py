@@ -1,15 +1,14 @@
 import json
+import threading
 
-from backend.decision_gate import ScriptedGate
+from backend.llm import ContentFilterError
 from backend.orchestrator import get_test_case, process_email
-from tests.test_audit import scripted_multi
-from tests.test_gate import NoCallLLM, answers
-from tests.conftest import decision_json, scripted
+from tests.conftest import RoutedLLM, classification_json, context_json, decision_json, full_flow_llm
 
 
-def test_maf_matches_multi_flow(storage):
-    llm = scripted_multi(decision_json())
-    run = process_email(get_test_case("email-001"), llm, storage, mode="maf")
+def test_pipeline_runs_three_agents_and_one_executor(storage):
+    llm = full_flow_llm()
+    run = process_email(get_test_case("email-040"), llm, storage)
 
     assert run["status"] == "completed" and run["mode"] == "maf"
     assert [o["agent_name"] for o in run["agent_outputs"]] == [
@@ -19,23 +18,106 @@ def test_maf_matches_multi_flow(storage):
     assert [c["tool_name"] for c in run["tool_calls"]] == ["get_order"]
 
 
-def test_maf_invalid_output_falls_back_to_human_review(storage):
-    run = process_email(get_test_case("email-001"), scripted("not json"), storage, mode="maf")
+def test_classification_and_context_run_in_parallel_before_supervisor(storage):
+    llm = full_flow_llm(delay=0.3)
+    process_email(get_test_case("email-040"), llm, storage)
+
+    cls_start, cls_end = llm.intervals["classification"]
+    ctx_start, ctx_end = llm.intervals["context"]
+    assert ctx_start < cls_end and cls_start < ctx_end  # time ranges overlap: true parallelism
+    assert llm.requests[-1][0] == "supervisor"  # supervisor only starts after both branches finished
+    assert llm.calls("context") == 2
+
+
+def test_agents_do_not_see_each_others_output_but_supervisor_sees_both(storage):
+    llm = RoutedLLM(
+        classification=[classification_json(explanation="CLS-MARK")],
+        context=[[("get_order", {"order_id": "45822"})],
+                 context_json(verified_facts=[{"fact": "CTX-MARK", "source": "orders.json:45822"}])],
+        supervisor=[decision_json()],
+    )
+    process_email(get_test_case("email-040"), llm, storage)
+    user = {}
+    for role, msgs in llm.requests:
+        user.setdefault(role, "")
+        user[role] += json.dumps(msgs[1:])
+
+    assert "CTX-MARK" not in user["classification"] and "CLS-MARK" not in user["context"]
+    assert "trusted_identity" not in user["classification"]
+    assert "CLS-MARK" in user["supervisor"] and "CTX-MARK" in user["supervisor"]
+    for text in user.values():
+        assert '"expected"' not in text and '"test_setup"' not in text
+
+
+def test_failed_branch_skips_supervisor_and_falls_back_to_human_review(storage):
+    llm = RoutedLLM(classification=["not json"], context=[context_json()], supervisor=[decision_json()])
+    run = process_email(get_test_case("email-040"), llm, storage)
+
+    assert llm.calls("supervisor") == 0
     assert run["decision_source"] == "backend_fallback" and run["fallback_reason"] == "invalid_output"
     assert run["decision"]["action"] == "request_human_review"
+    assert storage.get_queue_item("msg-040")["mailbox"] == "human_review"
 
 
-def test_maf_gate_fast_path_skips_agents(storage):
-    gate = ScriptedGate([answers("None", "Low", spam=0.99)])
-    run = process_email(get_test_case("email-006"), NoCallLLM([]), storage, mode="maf", gate=gate)
-    assert run["decision"]["action"] == "quarantine_spam"
-    assert [o["agent_name"] for o in run["agent_outputs"]] == ["decision_gate"]
+def test_content_filter_becomes_labelled_fallback(storage):
+    class Filtered:
+        kind = "simulated"
+
+        def chat(self, messages, tools):
+            raise ContentFilterError("filtered")
+
+    run = process_email(get_test_case("email-040"), Filtered(), storage)
+    assert run["decision_source"] == "backend_fallback" and run["fallback_reason"] == "content_filter"
 
 
-def test_maf_duplicate_makes_no_model_calls(storage):
-    process_email(get_test_case("email-001"), scripted_multi(decision_json()), storage, mode="maf")
-    duplicate = process_email(get_test_case("email-026"), NoCallLLM([]), storage, mode="maf")
-    assert duplicate["duplicate"] is True
+def test_provider_errors_remain_failed_runs(storage):
+    class Broken:
+        kind = "simulated"
+
+        def chat(self, messages, tools):
+            raise RuntimeError("Foundry HTTP 500")
+
+    run = process_email(get_test_case("email-040"), Broken(), storage)
+    assert run["status"] == "failed" and "HTTP 500" in run["error"]
+    assert storage.get_queue_item("msg-040") is None
+
+
+def test_duplicate_makes_no_model_calls_and_no_second_queue_item(storage):
+    case = get_test_case("email-040")
+    process_email(case, full_flow_llm(), storage)
+    llm = RoutedLLM()
+    duplicate = process_email(case, llm, storage)
+
+    assert duplicate["duplicate"] is True and llm.requests == []
+    assert storage.count_actions() == 1 and len(storage.list_queue_items()) == 1
+
+
+def test_recovery_of_unknown_outcome_never_calls_the_model(storage):
+    case = get_test_case("email-040")
+    first = process_email(case, full_flow_llm(), storage, fault="timeout_after_create")
+    assert first["status"] == "action_unknown"
+
+    llm = RoutedLLM()
+    recovered = process_email(case, llm, storage)
+    assert recovered["recovered"] is True and recovered["status"] == "completed" and llm.requests == []
+    assert [a["idempotency_key"] for a in storage.list_actions()] == ["msg-040:create_ticket"]
+
+
+def test_concurrent_duplicates_execute_one_action(tmp_path):
+    from backend.storage import Storage
+    storage = Storage(tmp_path / "c.db")
+    case = get_test_case("email-040")
+    results = []
+    first_llm = full_flow_llm(delay=0.2)
+
+    worker = threading.Thread(target=lambda: results.append(process_email(case, first_llm, storage)))
+    worker.start()
+    while storage.get_run_by_key("msg-040") is None:
+        pass
+    second = process_email(case, RoutedLLM(), storage)
+    worker.join()
+
+    assert second["duplicate"] is True and storage.count_actions() == 1
 
 
 def test_process_email_span_has_ids_and_no_email_content(storage):
@@ -43,36 +125,18 @@ def test_process_email_span_has_ids_and_no_email_content(storage):
     from opentelemetry.sdk.trace.export import SimpleSpanProcessor
     from opentelemetry.sdk.trace.export.in_memory_span_exporter import InMemorySpanExporter
     import backend.telemetry as telemetry
-
-    exporter = InMemorySpanExporter()
-    provider = TracerProvider()
-    provider.add_span_processor(SimpleSpanProcessor(exporter))
-    telemetry.tracer = provider.get_tracer("test")
-    case = get_test_case("email-001")
-    process_email(case, scripted_multi(decision_json()), storage, mode="multi")
-
-    spans = {s.name: s for s in exporter.get_finished_spans()}
-    top = spans["triage.process_email"].attributes
-    assert top["triage.mode"] == "multi" and top["run.status"] == "completed" and top["run.id"]
-    assert sum(1 for s in exporter.get_finished_spans() if s.name == "llm.chat") == 4
-    assert case["email"]["body"][:30] not in json.dumps([dict(s.attributes) for s in spans.values()])
-
-
-def test_maf_spans_have_no_email_content(storage):
-    from opentelemetry import trace
-    from opentelemetry.sdk.trace import TracerProvider
-    from opentelemetry.sdk.trace.export import SimpleSpanProcessor
-    from opentelemetry.sdk.trace.export.in_memory_span_exporter import InMemorySpanExporter
     import backend.workflow_maf as maf
 
     exporter = InMemorySpanExporter()
     provider = TracerProvider()
     provider.add_span_processor(SimpleSpanProcessor(exporter))
-    maf.tracer = provider.get_tracer("test")
-    case = get_test_case("email-001")
-    process_email(case, scripted_multi(decision_json()), storage, mode="maf")
+    telemetry.tracer = maf.tracer = provider.get_tracer("test")
+    case = get_test_case("email-040")
+    process_email(case, full_flow_llm(), storage)
 
-    spans = exporter.get_finished_spans()
-    names = [s.attributes["executor.name"] for s in spans]
-    assert names == ["classification_agent", "customer_context_agent", "supervisor_agent"]
-    assert case["email"]["body"][:30] not in json.dumps([dict(s.attributes) for s in spans])
+    spans = {s.name: s for s in exporter.get_finished_spans()}
+    top = spans["triage.process_email"].attributes
+    assert top["run.status"] == "completed" and top["run.id"] and "triage.mode" not in top
+    names = {s.attributes["executor.name"] for s in exporter.get_finished_spans() if "executor.name" in s.attributes}
+    assert names == {"classification_agent", "customer_context_agent", "supervisor_agent"}
+    assert case["email"]["body"][:30] not in json.dumps([dict(s.attributes) for s in spans.values()])

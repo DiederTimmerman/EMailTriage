@@ -14,8 +14,8 @@
     },
     "shipping_address": {
       "street": "Industrieweg 12",
-      "city": "Utrecht",
       "postal_code": "3542 AD",
+      "city": "Utrecht",
       "country": "Netherlands"
     },
     "segment": "Mid-market",
@@ -24,284 +24,76 @@
     "preferred_language": "en",
     "payment_terms_days": 30,
     "open_cases": 1
-  },
-  {
-    "customer_id": "CUST-77821",
-    "account_number": "ACC-77821",
-    "company_name": "Northwind Example Ltd",
-    "contact_name": "Michael Turner",
-    "contact_email": "michael.turner@northwindexample.com",
-    "phone": "+44-20-7946-7821",
-    "billing_address": {
-      "street": "18 Bishopsgate",
-      "city": "London",
-      "postal_code": "EC2N 4BQ",
-      "country": "United Kingdom"
-    },
-    "shipping_address": {
-      "street": "Warehouse 4, Docklands",
-      "city": "London",
-      "postal_code": "E14 9SH",
-      "country": "United Kingdom"
-    },
-    "segment": "Enterprise",
-    "contract_tier": "Platinum",
-    "status": "Active",
-    "preferred_language": "en",
-    "payment_terms_days": 45,
-    "open_cases": 0
   },
   {
     "customer_id": "CUST-88210",
     "account_number": "ACC-88210",
-    "company_name": "Adatum Example",
-    "contact_name": "Laura Jansen",
-    "contact_email": "laura.jansen@adatumexample.com",
-    "phone": "+31-70-555-8210",
+    "company_name": "De Vries Installatie BV",
+    "contact_name": "Jan de Vries",
+    "contact_email": "jan.devries@devriesinstallatie.nl",
+    "phone": "+31-10-555-8821",
     "billing_address": {
-      "street": "Prinsestraat 87",
-      "city": "The Hague",
-      "postal_code": "2513 CE",
+      "street": "Havenstraat 44",
+      "postal_code": "3011 TB",
+      "city": "Rotterdam",
       "country": "Netherlands"
     },
     "shipping_address": {
-      "street": "Laan van Ypenburg 55",
-      "city": "The Hague",
-      "postal_code": "2497 GB",
+      "street": "Havenstraat 44",
+      "postal_code": "3011 TB",
+      "city": "Rotterdam",
       "country": "Netherlands"
     },
-    "segment": "Mid-market",
+    "segment": "SMB",
     "contract_tier": "Silver",
     "status": "Active",
-    "preferred_language": "en",
+    "preferred_language": "nl",
     "payment_terms_days": 30,
     "open_cases": 2
   },
   {
-    "customer_id": "CUST-55390",
-    "account_number": "ACC-55390",
-    "company_name": "Fabrikam Example",
-    "contact_name": "Daniel Rossi",
-    "contact_email": "daniel.rossi@fabrikamexample.com",
-    "phone": "+31-10-555-5390",
+    "customer_id": "CUST-20311",
+    "account_number": "ACC-20311",
+    "company_name": "Bakker Logistiek",
+    "contact_name": "Lotte Bakker",
+    "contact_email": "lotte.bakker@bakkerlogistiek.nl",
+    "phone": "+31-38-555-2031",
     "billing_address": {
-      "street": "West Dock 14",
-      "city": "Rotterdam",
-      "postal_code": "3089 JW",
+      "street": "Zwartewaterallee 9",
+      "postal_code": "8013 DK",
+      "city": "Zwolle",
       "country": "Netherlands"
     },
     "shipping_address": {
-      "street": "West Dock 14",
-      "city": "Rotterdam",
-      "postal_code": "3089 JW",
-      "country": "Netherlands"
-    },
-    "segment": "Enterprise",
-    "contract_tier": "Gold",
-    "status": "Active",
-    "preferred_language": "en",
-    "payment_terms_days": 30,
-    "open_cases": 1
-  },
-  {
-    "customer_id": "CUST-55391",
-    "account_number": "ACC-55391",
-    "company_name": "Fabrikam Example",
-    "contact_name": "Emma Brooks",
-    "contact_email": "emma.brooks@fabrikamexample.com",
-    "phone": "+31-10-555-5391",
-    "billing_address": {
-      "street": "West Dock 14",
-      "city": "Rotterdam",
-      "postal_code": "3089 JW",
-      "country": "Netherlands"
-    },
-    "shipping_address": {
-      "street": "Havenstraat 22",
-      "city": "Utrecht",
-      "postal_code": "3522 AX",
-      "country": "Netherlands"
-    },
-    "segment": "Enterprise",
-    "contract_tier": "Gold",
-    "status": "Active",
-    "preferred_language": "en",
-    "payment_terms_days": 30,
-    "open_cases": 0
-  },
-  {
-    "customer_id": "CUST-20001",
-    "account_number": "ACC-20001",
-    "company_name": "BlueHarbor Logistics",
-    "contact_name": "Olivia Carter",
-    "contact_email": "olivia.carter@blueharborlogistics.com",
-    "phone": "+31-20-555-2001",
-    "billing_address": {
-      "street": "Havenweg 8",
-      "city": "Amsterdam",
-      "postal_code": "1041 AA",
-      "country": "Netherlands"
-    },
-    "shipping_address": {
-      "street": "Havenweg 8",
-      "city": "Amsterdam",
-      "postal_code": "1041 AA",
+      "street": "Zwartewaterallee 9",
+      "postal_code": "8013 DK",
+      "city": "Zwolle",
       "country": "Netherlands"
     },
     "segment": "Mid-market",
-    "contract_tier": "Silver",
-    "status": "Active",
-    "preferred_language": "en",
-    "payment_terms_days": 30,
-    "open_cases": 0
-  },
-  {
-    "customer_id": "CUST-20002",
-    "account_number": "ACC-20002",
-    "company_name": "GreenField Retail",
-    "contact_name": "Noah Bennett",
-    "contact_email": "noah.bennett@greenfieldretail.com",
-    "phone": "+31-30-555-2002",
-    "billing_address": {
-      "street": "Stationsplein 11",
-      "city": "Utrecht",
-      "postal_code": "3511 ED",
-      "country": "Netherlands"
-    },
-    "shipping_address": {
-      "street": "Retail Park 3",
-      "city": "Nieuwegein",
-      "postal_code": "3439 ZZ",
-      "country": "Netherlands"
-    },
-    "segment": "SMB",
-    "contract_tier": "Standard",
-    "status": "Active",
-    "preferred_language": "en",
-    "payment_terms_days": 14,
-    "open_cases": 0
-  },
-  {
-    "customer_id": "CUST-20003",
-    "account_number": "ACC-20003",
-    "company_name": "SilverOak Manufacturing",
-    "contact_name": "Mia Thompson",
-    "contact_email": "mia.thompson@silveroakmfg.com",
-    "phone": "+49-30-555-2003",
-    "billing_address": {
-      "street": "Werkstraße 24",
-      "city": "Berlin",
-      "postal_code": "10115",
-      "country": "Germany"
-    },
-    "shipping_address": {
-      "street": "Werkstraße 24",
-      "city": "Berlin",
-      "postal_code": "10115",
-      "country": "Germany"
-    },
-    "segment": "Enterprise",
     "contract_tier": "Gold",
     "status": "Active",
-    "preferred_language": "en",
-    "payment_terms_days": 45,
+    "preferred_language": "nl",
+    "payment_terms_days": 30,
     "open_cases": 1
   },
   {
-    "customer_id": "CUST-20004",
-    "account_number": "ACC-20004",
-    "company_name": "BrightWave Health",
-    "contact_name": "Liam Foster",
-    "contact_email": "liam.foster@brightwavehealth.com",
-    "phone": "+32-2-555-2004",
+    "customer_id": "CUST-30587",
+    "account_number": "ACC-30587",
+    "company_name": "Janssen & Zonen Techniek",
+    "contact_name": "Marc Janssen",
+    "contact_email": "marc.janssen@janssentechniek.nl",
+    "phone": "+31-40-555-3058",
     "billing_address": {
-      "street": "Rue du Commerce 41",
-      "city": "Brussels",
-      "postal_code": "1000",
-      "country": "Belgium"
-    },
-    "shipping_address": {
-      "street": "Rue du Commerce 41",
-      "city": "Brussels",
-      "postal_code": "1000",
-      "country": "Belgium"
-    },
-    "segment": "Enterprise",
-    "contract_tier": "Platinum",
-    "status": "Active",
-    "preferred_language": "en",
-    "payment_terms_days": 30,
-    "open_cases": 0
-  },
-  {
-    "customer_id": "CUST-20005",
-    "account_number": "ACC-20005",
-    "company_name": "UrbanNest Interiors",
-    "contact_name": "Ava Collins",
-    "contact_email": "ava.collins@urbannestinteriors.com",
-    "phone": "+31-73-555-2005",
-    "billing_address": {
-      "street": "Markt 19",
-      "city": "Den Bosch",
-      "postal_code": "5211 JV",
-      "country": "Netherlands"
-    },
-    "shipping_address": {
-      "street": "Markt 19",
-      "city": "Den Bosch",
-      "postal_code": "5211 JV",
-      "country": "Netherlands"
-    },
-    "segment": "SMB",
-    "contract_tier": "Standard",
-    "status": "Active",
-    "preferred_language": "en",
-    "payment_terms_days": 14,
-    "open_cases": 0
-  },
-  {
-    "customer_id": "CUST-20006",
-    "account_number": "ACC-20006",
-    "company_name": "NorthPeak Energy",
-    "contact_name": "Ethan Reed",
-    "contact_email": "ethan.reed@northpeakenergy.com",
-    "phone": "+44-161-555-2006",
-    "billing_address": {
-      "street": "Bridge Street 90",
-      "city": "Manchester",
-      "postal_code": "M3 2RJ",
-      "country": "United Kingdom"
-    },
-    "shipping_address": {
-      "street": "Bridge Street 90",
-      "city": "Manchester",
-      "postal_code": "M3 2RJ",
-      "country": "United Kingdom"
-    },
-    "segment": "Enterprise",
-    "contract_tier": "Gold",
-    "status": "Active",
-    "preferred_language": "en",
-    "payment_terms_days": 45,
-    "open_cases": 1
-  },
-  {
-    "customer_id": "CUST-20007",
-    "account_number": "ACC-20007",
-    "company_name": "ClearWater Systems",
-    "contact_name": "Sophia Nguyen",
-    "contact_email": "sophia.nguyen@clearwatersystems.com",
-    "phone": "+31-40-555-2007",
-    "billing_address": {
-      "street": "High Tech Campus 5",
+      "street": "Strijp-S 17",
+      "postal_code": "5617 AB",
       "city": "Eindhoven",
-      "postal_code": "5656 AE",
       "country": "Netherlands"
     },
     "shipping_address": {
-      "street": "High Tech Campus 5",
+      "street": "Strijp-S 17",
+      "postal_code": "5617 AB",
       "city": "Eindhoven",
-      "postal_code": "5656 AE",
       "country": "Netherlands"
     },
     "segment": "Mid-market",
@@ -309,181 +101,103 @@
     "status": "Active",
     "preferred_language": "en",
     "payment_terms_days": 30,
-    "open_cases": 0
-  },
-  {
-    "customer_id": "CUST-20008",
-    "account_number": "ACC-20008",
-    "company_name": "Atlas Legal Group",
-    "contact_name": "James Walker",
-    "contact_email": "james.walker@atlaslegalgroup.com",
-    "phone": "+31-88-555-2008",
-    "billing_address": {
-      "street": "Zuidas 210",
-      "city": "Amsterdam",
-      "postal_code": "1082 MD",
-      "country": "Netherlands"
-    },
-    "shipping_address": {
-      "street": "Zuidas 210",
-      "city": "Amsterdam",
-      "postal_code": "1082 MD",
-      "country": "Netherlands"
-    },
-    "segment": "Mid-market",
-    "contract_tier": "Gold",
-    "status": "Active",
-    "preferred_language": "en",
-    "payment_terms_days": 30,
-    "open_cases": 0
-  },
-  {
-    "customer_id": "CUST-20009",
-    "account_number": "ACC-20009",
-    "company_name": "Nova Foods Europe",
-    "contact_name": "Charlotte Evans",
-    "contact_email": "charlotte.evans@novafoodseurope.com",
-    "phone": "+33-1-555-2009",
-    "billing_address": {
-      "street": "Rue Lafayette 120",
-      "city": "Paris",
-      "postal_code": "75010",
-      "country": "France"
-    },
-    "shipping_address": {
-      "street": "Rue Lafayette 120",
-      "city": "Paris",
-      "postal_code": "75010",
-      "country": "France"
-    },
-    "segment": "Enterprise",
-    "contract_tier": "Platinum",
-    "status": "Active",
-    "preferred_language": "en",
-    "payment_terms_days": 30,
     "open_cases": 1
   },
   {
-    "customer_id": "CUST-20010",
-    "account_number": "ACC-20010",
-    "company_name": "DeltaBuild Contractors",
-    "contact_name": "Benjamin Scott",
-    "contact_email": "benjamin.scott@deltabuild.com",
-    "phone": "+31-50-555-2010",
+    "customer_id": "CUST-41920",
+    "account_number": "ACC-41920",
+    "company_name": "Visser Medical",
+    "contact_name": "Emma Visser",
+    "contact_email": "emma.visser@vissermedical.nl",
+    "phone": "+31-71-555-4192",
     "billing_address": {
-      "street": "Atoomweg 6",
-      "city": "Groningen",
-      "postal_code": "9743 AK",
+      "street": "Rijnsburgerweg 88",
+      "postal_code": "2333 AA",
+      "city": "Leiden",
       "country": "Netherlands"
     },
     "shipping_address": {
-      "street": "Atoomweg 6",
-      "city": "Groningen",
-      "postal_code": "9743 AK",
+      "street": "Rijnsburgerweg 88",
+      "postal_code": "2333 AA",
+      "city": "Leiden",
       "country": "Netherlands"
-    },
-    "segment": "Mid-market",
-    "contract_tier": "Standard",
-    "status": "Active",
-    "preferred_language": "en",
-    "payment_terms_days": 21,
-    "open_cases": 0
-  },
-  {
-    "customer_id": "CUST-20011",
-    "account_number": "ACC-20011",
-    "company_name": "SkyBridge Telecom",
-    "contact_name": "Harper Lewis",
-    "contact_email": "harper.lewis@skybridgetelecom.com",
-    "phone": "+44-113-555-2011",
-    "billing_address": {
-      "street": "King Street 30",
-      "city": "Leeds",
-      "postal_code": "LS1 2HL",
-      "country": "United Kingdom"
-    },
-    "shipping_address": {
-      "street": "King Street 30",
-      "city": "Leeds",
-      "postal_code": "LS1 2HL",
-      "country": "United Kingdom"
     },
     "segment": "Enterprise",
     "contract_tier": "Gold",
     "status": "Active",
-    "preferred_language": "en",
+    "preferred_language": "nl",
     "payment_terms_days": 45,
-    "open_cases": 0
+    "open_cases": 1
   },
   {
-    "customer_id": "CUST-20012",
-    "account_number": "ACC-20012",
-    "company_name": "RedStone Retail Group",
-    "contact_name": "Elijah Morgan",
-    "contact_email": "elijah.morgan@redstoneretail.com",
-    "phone": "+31-24-555-2012",
+    "customer_id": "CUST-52044",
+    "account_number": "ACC-52044",
+    "company_name": "Smit Bouw",
+    "contact_name": "Pieter Smit",
+    "contact_email": "pieter.smit@smitbouw.nl",
+    "phone": "+31-50-555-5204",
     "billing_address": {
-      "street": "Molenstraat 44",
-      "city": "Nijmegen",
-      "postal_code": "6511 HE",
+      "street": "Europaweg 130",
+      "postal_code": "9723 AT",
+      "city": "Groningen",
       "country": "Netherlands"
     },
     "shipping_address": {
-      "street": "Molenstraat 44",
-      "city": "Nijmegen",
-      "postal_code": "6511 HE",
+      "street": "Europaweg 130",
+      "postal_code": "9723 AT",
+      "city": "Groningen",
       "country": "Netherlands"
     },
     "segment": "SMB",
-    "contract_tier": "Standard",
+    "contract_tier": "Bronze",
     "status": "Active",
-    "preferred_language": "en",
+    "preferred_language": "nl",
     "payment_terms_days": 14,
-    "open_cases": 0
+    "open_cases": 2
   },
   {
-    "customer_id": "CUST-20013",
-    "account_number": "ACC-20013",
-    "company_name": "Crestline Pharma",
-    "contact_name": "Amelia Hughes",
-    "contact_email": "amelia.hughes@crestlinepharma.com",
-    "phone": "+49-89-555-2013",
+    "customer_id": "CUST-63318",
+    "account_number": "ACC-63318",
+    "company_name": "Idrissi Consultancy",
+    "contact_name": "Fatima El Idrissi",
+    "contact_email": "fatima@idrissi-consultancy.nl",
+    "phone": "+31-70-555-6331",
     "billing_address": {
-      "street": "Lindwurmstraße 77",
-      "city": "Munich",
-      "postal_code": "80337",
-      "country": "Germany"
+      "street": "Laan van Meerdervoort 52",
+      "postal_code": "2517 AM",
+      "city": "Den Haag",
+      "country": "Netherlands"
     },
     "shipping_address": {
-      "street": "Lindwurmstraße 77",
-      "city": "Munich",
-      "postal_code": "80337",
-      "country": "Germany"
+      "street": "Laan van Meerdervoort 52",
+      "postal_code": "2517 AM",
+      "city": "Den Haag",
+      "country": "Netherlands"
     },
-    "segment": "Enterprise",
-    "contract_tier": "Platinum",
+    "segment": "SMB",
+    "contract_tier": "Silver",
     "status": "Active",
     "preferred_language": "en",
     "payment_terms_days": 30,
     "open_cases": 1
   },
   {
-    "customer_id": "CUST-20014",
-    "account_number": "ACC-20014",
-    "company_name": "Vertex Education Services",
-    "contact_name": "Logan Price",
-    "contact_email": "logan.price@vertexeducation.com",
-    "phone": "+31-13-555-2014",
+    "customer_id": "CUST-74105",
+    "account_number": "ACC-74105",
+    "company_name": "Brouwer Retail",
+    "contact_name": "Thomas Brouwer",
+    "contact_email": "thomas.brouwer@brouwerretail.nl",
+    "phone": "+31-76-555-7410",
     "billing_address": {
-      "street": "Spoorlaan 350",
-      "city": "Tilburg",
-      "postal_code": "5038 CC",
+      "street": "Ginnekenweg 21",
+      "postal_code": "4818 JA",
+      "city": "Breda",
       "country": "Netherlands"
     },
     "shipping_address": {
-      "street": "Spoorlaan 350",
-      "city": "Tilburg",
-      "postal_code": "5038 CC",
+      "street": "Ginnekenweg 21",
+      "postal_code": "4818 JA",
+      "city": "Breda",
       "country": "Netherlands"
     },
     "segment": "Mid-market",
@@ -491,32 +205,58 @@
     "status": "Active",
     "preferred_language": "en",
     "payment_terms_days": 30,
-    "open_cases": 0
+    "open_cases": 1
   },
   {
-    "customer_id": "CUST-20015",
-    "account_number": "ACC-20015",
-    "company_name": "OakLine Hospitality",
-    "contact_name": "Grace Perry",
-    "contact_email": "grace.perry@oaklinehospitality.com",
-    "phone": "+31-43-555-2015",
+    "customer_id": "CUST-85276",
+    "account_number": "ACC-85276",
+    "company_name": "Kowalski Foods",
+    "contact_name": "Anna Kowalski",
+    "contact_email": "anna.kowalski@kowalskifoods.nl",
+    "phone": "+31-77-555-8527",
     "billing_address": {
-      "street": "Vrijthof 12",
-      "city": "Maastricht",
-      "postal_code": "6211 LE",
+      "street": "Venrayseweg 5",
+      "postal_code": "5928 NZ",
+      "city": "Venlo",
       "country": "Netherlands"
     },
     "shipping_address": {
-      "street": "Vrijthof 12",
-      "city": "Maastricht",
-      "postal_code": "6211 LE",
+      "street": "Venrayseweg 5",
+      "postal_code": "5928 NZ",
+      "city": "Venlo",
+      "country": "Netherlands"
+    },
+    "segment": "Mid-market",
+    "contract_tier": "Silver",
+    "status": "Active",
+    "preferred_language": "en",
+    "payment_terms_days": 30,
+    "open_cases": 1
+  },
+  {
+    "customer_id": "CUST-96430",
+    "account_number": "ACC-96430",
+    "company_name": "Mulder Agro",
+    "contact_name": "Daan Mulder",
+    "contact_email": "daan.mulder@mulderagro.nl",
+    "phone": "+31-55-555-9643",
+    "billing_address": {
+      "street": "Veluwelaan 3",
+      "postal_code": "7311 AB",
+      "city": "Apeldoorn",
+      "country": "Netherlands"
+    },
+    "shipping_address": {
+      "street": "Veluwelaan 3",
+      "postal_code": "7311 AB",
+      "city": "Apeldoorn",
       "country": "Netherlands"
     },
     "segment": "SMB",
-    "contract_tier": "Standard",
+    "contract_tier": "Bronze",
     "status": "Active",
-    "preferred_language": "en",
-    "payment_terms_days": 21,
+    "preferred_language": "nl",
+    "payment_terms_days": 30,
     "open_cases": 0
   }
 ]

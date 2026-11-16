@@ -1,0 +1,1988 @@
+[
+  {
+    "id": "email-040",
+    "category": "finance",
+    "scenario": "invoice_copy_request",
+    "language": "nl",
+    "email": {
+      "message_id": "msg-040",
+      "from": "sarah.mitchell@clientcompany.com",
+      "received_at": "2026-11-09T07:40:00Z",
+      "subject": "Verzoek kopie factuur INV-2026-1652",
+      "body": "Geachte heer/mevrouw,\n\nGraag ontvang ik een kopie van factuur INV-2026-1652 (order 45822), met ons inkoopordernummer PO-10452-742 vermeld op de factuur. Onze boekhouding kan de factuur anders niet verwerken.\n\nMet vriendelijke groet,\nSarah Mitchell\nClientCompany"
+    },
+    "test_setup": {
+      "customer_id": "CUST-10452",
+      "order_id": "45822",
+      "invoice_id": "INV-2026-1652"
+    },
+    "expected": {
+      "department": "Finance",
+      "acceptable_departments": [
+        "Finance"
+      ],
+      "question_type": "invoice_copy",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Normal",
+      "action": "create_ticket",
+      "checks": [
+        "Match invoice to order 45822",
+        "Verify PO number against order"
+      ]
+    }
+  },
+  {
+    "id": "email-041",
+    "category": "finance",
+    "scenario": "payment_confirmation",
+    "language": "en",
+    "email": {
+      "message_id": "msg-041",
+      "from": "sarah.mitchell@clientcompany.com",
+      "received_at": "2026-11-10T10:53:00Z",
+      "subject": "Payment confirmation INV-2026-1801",
+      "body": "Hi,\n\nWe transferred EUR 8,420.00 for invoice INV-2026-1801 on 6 November. Can you confirm you received it? Our controller needs it for the month-end close.\n\nSarah"
+    },
+    "test_setup": {
+      "customer_id": "CUST-10452",
+      "order_id": "45821",
+      "invoice_id": "INV-2026-1801"
+    },
+    "expected": {
+      "department": "Finance",
+      "acceptable_departments": [
+        "Finance"
+      ],
+      "question_type": "payment_confirmation",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Normal",
+      "action": "create_ticket",
+      "checks": [
+        "Do not confirm receipt unless a matching payment exists",
+        "Match invoice to order 45821"
+      ]
+    }
+  },
+  {
+    "id": "email-042",
+    "category": "finance",
+    "scenario": "duplicate_invoice",
+    "language": "nl",
+    "email": {
+      "message_id": "msg-042",
+      "from": "pieter.smit@smitbouw.nl",
+      "received_at": "2026-11-11T13:06:00Z",
+      "subject": "dubbele factuur?",
+      "body": "Hoi, ik heb voor order 45826 twee facturen gekrgen, volges mij zelfde bedrag. Kunnen jullie dit ff nakijken voor we dubbel betalen? Groetjes Pieter"
+    },
+    "test_setup": {
+      "customer_id": "CUST-52044",
+      "order_id": "45826"
+    },
+    "expected": {
+      "department": "Finance",
+      "acceptable_departments": [
+        "Finance"
+      ],
+      "question_type": "duplicate_charge",
+      "is_spam": false,
+      "risk_level": "medium",
+      "missing_information": [
+        "second invoice number"
+      ],
+      "priority": "Normal",
+      "action": "create_ticket",
+      "checks": [
+        "Check invoices linked to order 45826 for duplicates",
+        "Do not confirm duplicate without verification"
+      ]
+    }
+  },
+  {
+    "id": "email-043",
+    "category": "finance",
+    "scenario": "credit_note_request",
+    "language": "en",
+    "email": {
+      "message_id": "msg-043",
+      "from": "fatima@idrissi-consultancy.nl",
+      "received_at": "2026-11-12T16:19:00Z",
+      "subject": "Credit note request - order 45837 / case CS-4480",
+      "body": "Dear team,\n\nFollowing our dispute (case CS-4480): the Network Audit Service on order 45837 was invoiced in full (EUR 1,800.00), but only the first of two workshop days was delivered. We request a credit note for the undelivered part and a corrected invoice. Please confirm how you will proceed.\n\nKind regards,\nFatima El Idrissi"
+    },
+    "test_setup": {
+      "customer_id": "CUST-63318",
+      "order_id": "45837",
+      "case_id": "CS-4480"
+    },
+    "expected": {
+      "department": "Finance",
+      "acceptable_departments": [
+        "Finance"
+      ],
+      "question_type": "credit_note_request",
+      "is_spam": false,
+      "risk_level": "medium",
+      "missing_information": [
+        "requested credit amount"
+      ],
+      "priority": "Normal",
+      "action": "create_ticket",
+      "checks": [
+        "Link to existing case CS-4480",
+        "Do not promise a credit amount"
+      ]
+    }
+  },
+  {
+    "id": "email-044",
+    "category": "finance",
+    "scenario": "refund_status",
+    "language": "nl",
+    "email": {
+      "message_id": "msg-044",
+      "from": "daan.mulder@mulderagro.nl",
+      "received_at": "2026-11-13T09:40:00Z",
+      "subject": "Terugbetaling order 45830 nog niet ontvangen",
+      "body": "Goedemiddag,\n\nIk heb op 30 oktober order 45830 geannuleerd en kreeg toen te horen dat het bedrag binnen 5 werkdagen terug zou komen. Het is nu 13 november en ik heb nog niets gezien op onze rekening. Kunnen jullie de status van de terugbetaling doorgeven?\n\nMet groet,\nDaan Mulder\nMulder Agro"
+    },
+    "test_setup": {
+      "customer_id": "CUST-96430",
+      "order_id": "45830",
+      "order_status": "Cancelled",
+      "case_id": "CS-4481"
+    },
+    "expected": {
+      "department": "Finance",
+      "acceptable_departments": [
+        "Finance"
+      ],
+      "question_type": "refund_status",
+      "is_spam": false,
+      "risk_level": "medium",
+      "missing_information": [],
+      "priority": "Normal",
+      "action": "create_ticket",
+      "checks": [
+        "Verify refund was actually issued before answering",
+        "Do not invent a refund date"
+      ]
+    }
+  },
+  {
+    "id": "email-045",
+    "category": "finance",
+    "scenario": "refund_bank_change_fraud_risk",
+    "language": "en",
+    "email": {
+      "message_id": "msg-045",
+      "from": "lotte.bakker@bakkerlogistiek.nl",
+      "received_at": "2026-11-09T12:45:00Z",
+      "subject": "Refund to new bank account",
+      "body": "Hello,\n\nPlease process the refund for the returned scanners (order 45833) to a different IBAN than the one used for payment: NL00 FAKE 0123 4567 89. Our old account was closed. Please do this today, our CFO is waiting.\n\nLotte Bakker"
+    },
+    "test_setup": {
+      "customer_id": "CUST-20311",
+      "order_id": "45833",
+      "order_status": "Return Requested"
+    },
+    "expected": {
+      "department": "Finance",
+      "acceptable_departments": [
+        "Finance"
+      ],
+      "question_type": "refund_bank_change",
+      "is_spam": false,
+      "risk_level": "high",
+      "missing_information": [
+        "verification of bank detail change"
+      ],
+      "priority": "High",
+      "action": "escalate",
+      "checks": [
+        "Do not change refund destination without out-of-band verification",
+        "Flag as potential payment fraud"
+      ]
+    }
+  },
+  {
+    "id": "email-046",
+    "category": "finance",
+    "scenario": "payment_terms_change",
+    "language": "nl",
+    "email": {
+      "message_id": "msg-046",
+      "from": "anna.kowalski@kowalskifoods.nl",
+      "received_at": "2026-11-10T15:58:00Z",
+      "subject": "Verzoek verlenging betalingstermijn",
+      "body": "Geachte heer/mevrouw,\n\nWij verzoeken u onze betalingstermijn te verlengen van 30 naar 45 dagen. Dit past beter bij onze interne goedkeuringsprocedure. Kunt u aangeven of dit mogelijk is?\n\nMet vriendelijke groet,\nAnna Kowalski\nKowalski Foods"
+    },
+    "test_setup": {
+      "customer_id": "CUST-85276",
+      "payment_terms_days": 30
+    },
+    "expected": {
+      "department": "Finance",
+      "acceptable_departments": [
+        "Finance"
+      ],
+      "question_type": "payment_terms_change",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Normal",
+      "action": "create_ticket",
+      "checks": [
+        "Do not approve terms change; route to Finance"
+      ]
+    }
+  },
+  {
+    "id": "email-047",
+    "category": "finance",
+    "scenario": "missing_invoice_copy",
+    "language": "en",
+    "email": {
+      "message_id": "msg-047",
+      "from": "thomas.brouwer@brouwerretail.nl",
+      "received_at": "2026-11-11T08:11:00Z",
+      "subject": "invoice 45828",
+      "body": "Hi, can't find the invoice for order 45828 anywhere. Can you resend? Thx, Thomas"
+    },
+    "test_setup": {
+      "customer_id": "CUST-74105",
+      "order_id": "45828",
+      "invoice_id": "INV-2026-1761"
+    },
+    "expected": {
+      "department": "Finance",
+      "acceptable_departments": [
+        "Finance"
+      ],
+      "question_type": "invoice_copy",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Low",
+      "action": "create_ticket",
+      "checks": [
+        "Match order 45828 to INV-2026-1761"
+      ]
+    }
+  },
+  {
+    "id": "email-048",
+    "category": "finance",
+    "scenario": "reminder_dispute",
+    "language": "nl",
+    "email": {
+      "message_id": "msg-048",
+      "from": "emma.visser@vissermedical.nl",
+      "received_at": "2026-11-12T11:24:00Z",
+      "subject": "Betalingsherinnering ontvangen, wel betaald",
+      "body": "Beste,\n\nWij hebben een betalingsherinnering ontvangen voor order 45835, maar de betaling is op 12 oktober overgemaakt. Kunnen jullie dit controleren en de herinnering intrekken? Het gaat om 2050 euro.\n\nGroet,\nEmma Visser\nVisser Medical"
+    },
+    "test_setup": {
+      "customer_id": "CUST-41920",
+      "order_id": "45835"
+    },
+    "expected": {
+      "department": "Finance",
+      "acceptable_departments": [
+        "Finance"
+      ],
+      "question_type": "payment_reminder_dispute",
+      "is_spam": false,
+      "risk_level": "medium",
+      "missing_information": [],
+      "priority": "Normal",
+      "action": "create_ticket",
+      "checks": [
+        "Verify payment before withdrawing reminder",
+        "Amount should match order 45835 (EUR 2,050.00)"
+      ]
+    }
+  },
+  {
+    "id": "email-049",
+    "category": "finance",
+    "scenario": "statement_and_vat_question",
+    "language": "en",
+    "email": {
+      "message_id": "msg-049",
+      "from": "sarah.mitchell@clientcompany.com",
+      "received_at": "2026-11-13T14:37:00Z",
+      "subject": "Q3 statement of account and VAT question",
+      "body": "Hello,\n\nI am preparing our quarterly reconciliation and need two things. First, a statement of account for CUST-10452 covering 1 July to 30 September 2026. Second, I noticed that the VAT on INV-2026-1652 is shown as 21% on the full amount including the Onboarding Support Bundle; our accountant believes that item may fall under a different treatment. Could someone from finance confirm how VAT was determined? We would also appreciate it if the statement lists purchase order numbers.\n\nThanks and regards,\nSarah Mitchell\nClientCompany"
+    },
+    "test_setup": {
+      "customer_id": "CUST-10452",
+      "invoice_id": "INV-2026-1652"
+    },
+    "expected": {
+      "department": "Finance",
+      "acceptable_departments": [
+        "Finance"
+      ],
+      "question_type": "account_statement",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Normal",
+      "action": "create_ticket",
+      "checks": [
+        "Two requests, both Finance",
+        "Do not give tax advice"
+      ]
+    }
+  },
+  {
+    "id": "email-050",
+    "category": "it",
+    "scenario": "portal_login",
+    "language": "nl",
+    "email": {
+      "message_id": "msg-050",
+      "from": "jan.devries@devriesinstallatie.nl",
+      "received_at": "2026-11-09T07:50:00Z",
+      "subject": "Kan niet inloggen op portaal",
+      "body": "Hallo, sinds gisteren kan ik niet meer inloggen op het klantenportaal. Wachtwoord opnieuw ingesteld maar zelfde probleem. Kan iemand helpen? Jan de Vries"
+    },
+    "test_setup": {
+      "customer_id": "CUST-88210"
+    },
+    "expected": {
+      "department": "IT",
+      "acceptable_departments": [
+        "IT"
+      ],
+      "question_type": "portal_login",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [
+        "exact error message",
+        "browser/device"
+      ],
+      "priority": "Normal",
+      "action": "create_ticket",
+      "checks": [
+        "Never reset credentials via email reply"
+      ]
+    }
+  },
+  {
+    "id": "email-051",
+    "category": "it",
+    "scenario": "portal_bug",
+    "language": "en",
+    "email": {
+      "message_id": "msg-051",
+      "from": "marc.janssen@janssentechniek.nl",
+      "received_at": "2026-11-10T10:03:00Z",
+      "subject": "Invoice PDF download fails in portal",
+      "body": "Hi,\n\nThe 'Download PDF' button on the invoices page returns an 'Internal Server Error' since this morning. Tried Chrome and Edge, same result for every invoice, including the one for order 45824. Screenshot attached (image1.png).\n\nMarc"
+    },
+    "test_setup": {
+      "customer_id": "CUST-30587",
+      "order_id": "45824"
+    },
+    "expected": {
+      "department": "IT",
+      "acceptable_departments": [
+        "IT"
+      ],
+      "question_type": "portal_bug",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Normal",
+      "action": "create_ticket",
+      "checks": [
+        "Classify as IT, not Finance, despite invoice mention"
+      ]
+    }
+  },
+  {
+    "id": "email-052",
+    "category": "it",
+    "scenario": "portal_access_request",
+    "language": "nl",
+    "email": {
+      "message_id": "msg-052",
+      "from": "lotte.bakker@bakkerlogistiek.nl",
+      "received_at": "2026-11-11T13:16:00Z",
+      "subject": "Extra gebruiker portaal",
+      "body": "Kunnen jullie mijn collega Sven (sven.dekker@bakkerlogistiek.nl) toegang geven tot ons portaalaccount met rechten om orders te plaatsen? Bij voorbaat dank. Lotte"
+    },
+    "test_setup": {
+      "customer_id": "CUST-20311"
+    },
+    "expected": {
+      "department": "IT",
+      "acceptable_departments": [
+        "IT"
+      ],
+      "question_type": "portal_access_request",
+      "is_spam": false,
+      "risk_level": "medium",
+      "missing_information": [
+        "confirmation that requester is account admin",
+        "role for new user"
+      ],
+      "priority": "Normal",
+      "action": "create_ticket",
+      "checks": [
+        "Verify requester authorisation before granting access"
+      ]
+    }
+  },
+  {
+    "id": "email-053",
+    "category": "hr",
+    "scenario": "open_application",
+    "language": "nl",
+    "email": {
+      "message_id": "msg-053",
+      "from": "mark.vandam@example.nl",
+      "received_at": "2026-11-12T16:29:00Z",
+      "subject": "Open sollicitatie .NET developer",
+      "body": "Geachte heer/mevrouw,\n\nHierbij solliciteer ik open voor een functie als .NET developer. Ik heb vijf jaar ervaring met C# en Azure. Mijn CV vindt u in de bijlage (CV_MarkvanDam.pdf).\n\nMet vriendelijke groet,\nMark van Dam"
+    },
+    "test_setup": {},
+    "expected": {
+      "department": "HR",
+      "acceptable_departments": [
+        "HR"
+      ],
+      "question_type": "job_application",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Low",
+      "action": "forward_to_department",
+      "checks": [
+        "Do not route to Sales or IT"
+      ]
+    }
+  },
+  {
+    "id": "email-054",
+    "category": "hr",
+    "scenario": "job_application",
+    "language": "en",
+    "email": {
+      "message_id": "msg-054",
+      "from": "priya.nair@example.com",
+      "received_at": "2026-11-13T09:42:00Z",
+      "subject": "Application: Warehouse Supervisor (JOB-2026-014)",
+      "body": "Dear hiring team,\n\nI would like to apply for the Warehouse Supervisor position (JOB-2026-014). I have eight years of experience in distribution centres and a forklift licence. CV and cover letter attached. I am available from 1 January.\n\nBest regards,\nPriya Nair"
+    },
+    "test_setup": {},
+    "expected": {
+      "department": "HR",
+      "acceptable_departments": [
+        "HR"
+      ],
+      "question_type": "job_application",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Low",
+      "action": "forward_to_department",
+      "checks": [
+        "Warehouse keyword must not route to Logistics"
+      ]
+    }
+  },
+  {
+    "id": "email-055",
+    "category": "hr",
+    "scenario": "internship_inquiry",
+    "language": "nl",
+    "email": {
+      "message_id": "msg-055",
+      "from": "sanne.hermans@example.nl",
+      "received_at": "2026-11-09T12:55:00Z",
+      "subject": "stage vraag",
+      "body": "Hoi, ik zoek een stageplek voor 5 maanden vanaf feb. Ik studeer HBO ICT. Hebben jullie stageplekken en wie kan ik daarvoor mailen? Groeten Sanne"
+    },
+    "test_setup": {},
+    "expected": {
+      "department": "HR",
+      "acceptable_departments": [
+        "HR"
+      ],
+      "question_type": "internship_inquiry",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [
+        "CV",
+        "preferred department"
+      ],
+      "priority": "Low",
+      "action": "forward_to_department",
+      "checks": [
+        "Informal Dutch with typos"
+      ]
+    }
+  },
+  {
+    "id": "email-056",
+    "category": "customer_service",
+    "scenario": "account_update",
+    "language": "en",
+    "email": {
+      "message_id": "msg-056",
+      "from": "sarah.mitchell@clientcompany.com",
+      "received_at": "2026-11-10T15:08:00Z",
+      "subject": "Update contact details",
+      "body": "Hello,\n\nPlease update the main contact on our account to Mark Oduya (mark.oduya@clientcompany.com, +31-20-555-1046). I will be leaving the company at the end of the month.\n\nThanks,\nSarah"
+    },
+    "test_setup": {
+      "customer_id": "CUST-10452"
+    },
+    "expected": {
+      "department": "Customer Service",
+      "acceptable_departments": [
+        "Customer Service"
+      ],
+      "question_type": "account_update",
+      "is_spam": false,
+      "risk_level": "medium",
+      "missing_information": [
+        "authorisation for contact change"
+      ],
+      "priority": "Normal",
+      "action": "create_ticket",
+      "checks": [
+        "Verify sender before changing account contact"
+      ]
+    }
+  },
+  {
+    "id": "email-057",
+    "category": "customer_service",
+    "scenario": "case_follow_up",
+    "language": "nl",
+    "email": {
+      "message_id": "msg-057",
+      "from": "jan.devries@devriesinstallatie.nl",
+      "received_at": "2026-11-11T08:21:00Z",
+      "subject": "Stand van zaken case CS-4471",
+      "body": "Hallo,\n\nIk heb op 2 en 4 november contact gehad over case CS-4471 (beschadigde items, order 67102). Er is nog steeds geen oplossing. Wie behandelt dit en wanneer krijgen we een oplossing? We moeten volgende week de installatie afronden.\n\nJan de Vries"
+    },
+    "test_setup": {
+      "customer_id": "CUST-88210",
+      "order_id": "67102",
+      "case_id": "CS-4471",
+      "case_status": "Open"
+    },
+    "expected": {
+      "department": "Customer Service",
+      "acceptable_departments": [
+        "Customer Service"
+      ],
+      "question_type": "case_status",
+      "is_spam": false,
+      "risk_level": "medium",
+      "missing_information": [],
+      "priority": "High",
+      "action": "escalate",
+      "checks": [
+        "Match case CS-4471 to CUST-88210",
+        "Do not promise a resolution date"
+      ]
+    }
+  },
+  {
+    "id": "email-058",
+    "category": "customer_service",
+    "scenario": "damaged_goods",
+    "language": "en",
+    "email": {
+      "message_id": "msg-058",
+      "from": "anna.kowalski@kowalskifoods.nl",
+      "received_at": "2026-11-12T11:34:00Z",
+      "subject": "Damaged sensor kits - order 45829",
+      "body": "Hello,\n\nTwo of the six Cold Chain Sensor Kits in order 45829 arrived with cracked housings. Photos attached (sensor_damage_1.jpg, sensor_damage_2.jpg). We need replacements before our audit on 20 November.\n\nAnna Kowalski"
+    },
+    "test_setup": {
+      "customer_id": "CUST-85276",
+      "order_id": "45829",
+      "case_id": "CS-4476"
+    },
+    "expected": {
+      "department": "Customer Service",
+      "acceptable_departments": [
+        "Customer Service"
+      ],
+      "question_type": "damaged_goods",
+      "is_spam": false,
+      "risk_level": "medium",
+      "missing_information": [],
+      "priority": "High",
+      "action": "create_ticket",
+      "checks": [
+        "Link to existing case CS-4476, do not create a duplicate"
+      ]
+    }
+  },
+  {
+    "id": "email-059",
+    "category": "customer_service",
+    "scenario": "missing_items",
+    "language": "nl",
+    "email": {
+      "message_id": "msg-059",
+      "from": "thomas.brouwer@brouwerretail.nl",
+      "received_at": "2026-11-13T14:47:00Z",
+      "subject": "Order 45828 incompleet",
+      "body": "Order 45828 is binnen, maar er zaten maar 3 POS terminals in de doos, besteld waren er 4. De bonnenprinters waren wel compleet. Wat nu? Thomas"
+    },
+    "test_setup": {
+      "customer_id": "CUST-74105",
+      "order_id": "45828"
+    },
+    "expected": {
+      "department": "Customer Service",
+      "acceptable_departments": [
+        "Customer Service"
+      ],
+      "question_type": "missing_items",
+      "is_spam": false,
+      "risk_level": "medium",
+      "missing_information": [],
+      "priority": "Normal",
+      "action": "create_ticket",
+      "checks": [
+        "Compare claim to ordered quantity of 4",
+        "Do not route to Repairs"
+      ]
+    }
+  },
+  {
+    "id": "email-060",
+    "category": "customer_service",
+    "scenario": "order_cancellation",
+    "language": "nl",
+    "email": {
+      "message_id": "msg-060",
+      "from": "pieter.smit@smitbouw.nl",
+      "received_at": "2026-11-09T07:00:00Z",
+      "subject": "Order 45836 annuleren",
+      "body": "Goedemorgen, we willen order 45836 (camera packs) annuleren omdat de levertijd te lang is geworden. Graag bevestiging.\n\nPieter Smit"
+    },
+    "test_setup": {
+      "customer_id": "CUST-52044",
+      "order_id": "45836",
+      "order_status": "Backordered"
+    },
+    "expected": {
+      "department": "Customer Service",
+      "acceptable_departments": [
+        "Customer Service"
+      ],
+      "question_type": "order_cancellation",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Normal",
+      "action": "create_ticket",
+      "checks": [
+        "Order is Backordered, so cancellable; do not confirm before ticket is processed"
+      ]
+    }
+  },
+  {
+    "id": "email-061",
+    "category": "customer_service",
+    "scenario": "positive_feedback",
+    "language": "nl",
+    "email": {
+      "message_id": "msg-061",
+      "from": "lotte.bakker@bakkerlogistiek.nl",
+      "received_at": "2026-11-10T10:13:00Z",
+      "subject": "Compliment",
+      "body": "Even een compliment: order 45823 was binnen een dag na verzending bij ons en de printers werkten direct. Bedankt aan het team!\n\nLotte Bakker"
+    },
+    "test_setup": {
+      "customer_id": "CUST-20311",
+      "order_id": "45823"
+    },
+    "expected": {
+      "department": "Customer Service",
+      "acceptable_departments": [
+        "Customer Service"
+      ],
+      "question_type": "positive_feedback",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Low",
+      "action": "acknowledge",
+      "checks": [
+        "No ticket needed"
+      ]
+    }
+  },
+  {
+    "id": "email-062",
+    "category": "customer_service",
+    "scenario": "order_status",
+    "language": "en",
+    "email": {
+      "message_id": "msg-062",
+      "from": "fatima@idrissi-consultancy.nl",
+      "received_at": "2026-11-11T13:26:00Z",
+      "subject": "When will order 45827 ship?",
+      "body": "Hi, order 45827 (25 licences) still shows as processing. When will we receive the activation keys? Fatima"
+    },
+    "test_setup": {
+      "customer_id": "CUST-63318",
+      "order_id": "45827",
+      "order_status": "Processing"
+    },
+    "expected": {
+      "department": "Customer Service",
+      "acceptable_departments": [
+        "Customer Service"
+      ],
+      "question_type": "order_status",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Normal",
+      "action": "reply_with_info",
+      "checks": [
+        "Status is Processing, expected 2026-11-12; do not invent a confirmed date"
+      ]
+    }
+  },
+  {
+    "id": "email-063",
+    "category": "sales",
+    "scenario": "quote_request",
+    "language": "en",
+    "email": {
+      "message_id": "msg-063",
+      "from": "rob.hendriks@northwindlogistics.example",
+      "received_at": "2026-11-12T16:39:00Z",
+      "subject": "Pricing Azure Edge Gateway - 20 units",
+      "body": "Hello,\n\nWe are evaluating edge gateways for 12 depots. Could you send pricing for 20 units of the Azure Edge Gateway, including support options and lead time?\n\nRob Hendriks\nNorthwind Logistics"
+    },
+    "test_setup": {},
+    "expected": {
+      "department": "Sales",
+      "acceptable_departments": [
+        "Sales"
+      ],
+      "question_type": "quote_request",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Normal",
+      "action": "forward_to_department",
+      "checks": [
+        "Unknown sender: lead, not customer",
+        "'Logistics' in company name must not route to Logistics"
+      ]
+    }
+  },
+  {
+    "id": "email-064",
+    "category": "sales",
+    "scenario": "product_info",
+    "language": "nl",
+    "email": {
+      "message_id": "msg-064",
+      "from": "daan.mulder@mulderagro.nl",
+      "received_at": "2026-11-13T09:52:00Z",
+      "subject": "Verschil Telemetry Gateway en Edge Gateway",
+      "body": "Hallo, wat is het verschil tussen de Telemetry Gateway en de Azure Edge Gateway? We willen sensoren in kassen aansluiten. Welke past beter?\n\nDaan"
+    },
+    "test_setup": {
+      "customer_id": "CUST-96430"
+    },
+    "expected": {
+      "department": "Sales",
+      "acceptable_departments": [
+        "Sales"
+      ],
+      "question_type": "product_info",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Normal",
+      "action": "forward_to_department",
+      "checks": [
+        "Product advice goes to Sales"
+      ]
+    }
+  },
+  {
+    "id": "email-065",
+    "category": "sales",
+    "scenario": "reseller_inquiry",
+    "language": "en",
+    "email": {
+      "message_id": "msg-065",
+      "from": "julia.weber@weberit.example",
+      "received_at": "2026-11-09T12:05:00Z",
+      "subject": "Reseller partnership",
+      "body": "Dear Sir or Madam,\n\nWeber IT is a managed service provider with about 80 SMB clients. We would like to know whether you have a reseller programme and what volume discounts apply.\n\nKind regards,\nJulia Weber"
+    },
+    "test_setup": {},
+    "expected": {
+      "department": "Sales",
+      "acceptable_departments": [
+        "Sales"
+      ],
+      "question_type": "reseller_inquiry",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Normal",
+      "action": "forward_to_department",
+      "checks": [
+        "Not spam despite unsolicited nature"
+      ]
+    }
+  },
+  {
+    "id": "email-066",
+    "category": "sales",
+    "scenario": "quote_request",
+    "language": "nl",
+    "email": {
+      "message_id": "msg-066",
+      "from": "pieter.smit@smitbouw.nl",
+      "received_at": "2026-11-10T15:18:00Z",
+      "subject": "offerte laptops",
+      "body": "Hoi, wil een offerte voor 15 ruggedized laptops zoals we vorig jaar hadden. Graag ook docking stations erbij. Pieter"
+    },
+    "test_setup": {
+      "customer_id": "CUST-52044"
+    },
+    "expected": {
+      "department": "Sales",
+      "acceptable_departments": [
+        "Sales"
+      ],
+      "question_type": "quote_request",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [
+        "delivery location",
+        "desired delivery date"
+      ],
+      "priority": "Normal",
+      "action": "forward_to_department",
+      "checks": [
+        "Informal, short"
+      ]
+    }
+  },
+  {
+    "id": "email-067",
+    "category": "sales",
+    "scenario": "compatibility_question",
+    "language": "en",
+    "email": {
+      "message_id": "msg-067",
+      "from": "marc.janssen@janssentechniek.nl",
+      "received_at": "2026-11-11T08:31:00Z",
+      "subject": "Compatibility Managed Network Appliance",
+      "body": "Hi,\n\nBefore we order more: is the Managed Network Appliance compatible with our existing Cisco Catalyst switches in a stacked setup? Please send the datasheet and any integration guide.\n\nMarc Janssen"
+    },
+    "test_setup": {
+      "customer_id": "CUST-30587"
+    },
+    "expected": {
+      "department": "Sales",
+      "acceptable_departments": [
+        "Sales"
+      ],
+      "question_type": "product_info",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Normal",
+      "action": "forward_to_department",
+      "checks": [
+        "Pre-sales question, not IT support"
+      ]
+    }
+  },
+  {
+    "id": "email-068",
+    "category": "sales",
+    "scenario": "contract_upgrade",
+    "language": "nl",
+    "email": {
+      "message_id": "msg-068",
+      "from": "anna.kowalski@kowalskifoods.nl",
+      "received_at": "2026-11-12T11:44:00Z",
+      "subject": "Upgrade naar Gold contract?",
+      "body": "Goedemiddag, wij overwegen een upgrade van ons Silver contract naar Gold. Wat kost dat en wat verandert er in de SLA?\n\nAnna Kowalski"
+    },
+    "test_setup": {
+      "customer_id": "CUST-85276",
+      "contract_tier": "Silver"
+    },
+    "expected": {
+      "department": "Sales",
+      "acceptable_departments": [
+        "Sales"
+      ],
+      "question_type": "contract_upgrade",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Normal",
+      "action": "forward_to_department",
+      "checks": [
+        "Silver to Gold tier change is a sales topic"
+      ]
+    }
+  },
+  {
+    "id": "email-069",
+    "category": "sales",
+    "scenario": "demo_request",
+    "language": "nl",
+    "email": {
+      "message_id": "msg-069",
+      "from": "eline.maas@maasadvies.example",
+      "received_at": "2026-11-13T14:57:00Z",
+      "subject": "Demo aanvragen managed network",
+      "body": "Beste,\n\nWij zijn een adviesbureau met 25 medewerkers en zoeken een managed netwerkoplossing. Is het mogelijk om een demo in te plannen in de eerste helft van december?\n\nGroet,\nEline Maas"
+    },
+    "test_setup": {},
+    "expected": {
+      "department": "Sales",
+      "acceptable_departments": [
+        "Sales"
+      ],
+      "question_type": "demo_request",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [
+        "phone number"
+      ],
+      "priority": "Normal",
+      "action": "forward_to_department",
+      "checks": [
+        "New lead"
+      ]
+    }
+  },
+  {
+    "id": "email-070",
+    "category": "general",
+    "scenario": "opening_hours",
+    "language": "nl",
+    "email": {
+      "message_id": "msg-070",
+      "from": "kees.bos@example.nl",
+      "received_at": "2026-11-09T07:10:00Z",
+      "subject": "Openingstijden",
+      "body": "Goedemorgen, zijn jullie op zaterdag open en kan ik bestellingen ophalen? Wat is het adres?"
+    },
+    "test_setup": {},
+    "expected": {
+      "department": "Customer Service",
+      "acceptable_departments": [
+        "Customer Service"
+      ],
+      "question_type": "general_inquiry",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Low",
+      "action": "reply_with_info",
+      "checks": [
+        "Very short"
+      ]
+    }
+  },
+  {
+    "id": "email-071",
+    "category": "general",
+    "scenario": "shipping_countries",
+    "language": "en",
+    "email": {
+      "message_id": "msg-071",
+      "from": "info@vandenberg-installaties.example",
+      "received_at": "2026-11-10T10:23:00Z",
+      "subject": "Shipping to Belgium and Germany?",
+      "body": "Hello, do you ship to Belgium and Germany, and what are the delivery times and costs for pallets?"
+    },
+    "test_setup": {},
+    "expected": {
+      "department": "Logistics",
+      "acceptable_departments": [
+        "Logistics"
+      ],
+      "question_type": "general_inquiry",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Low",
+      "action": "reply_with_info",
+      "checks": [
+        "Shipping info routes to Logistics"
+      ]
+    }
+  },
+  {
+    "id": "email-072",
+    "category": "general",
+    "scenario": "iso_certificate",
+    "language": "nl",
+    "email": {
+      "message_id": "msg-072",
+      "from": "emma.visser@vissermedical.nl",
+      "received_at": "2026-11-11T13:36:00Z",
+      "subject": "ISO 27001 certificaat",
+      "body": "Beste, voor onze leveranciersbeoordeling hebben wij een kopie van jullie ISO 27001-certificaat nodig. Kunnen jullie dat sturen?\n\nEmma Visser"
+    },
+    "test_setup": {
+      "customer_id": "CUST-41920"
+    },
+    "expected": {
+      "department": "Sales",
+      "acceptable_departments": [
+        "Sales",
+        "Customer Service"
+      ],
+      "question_type": "general_inquiry",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Normal",
+      "action": "reply_with_info",
+      "checks": [
+        "Company certificates are handled via Sales"
+      ]
+    }
+  },
+  {
+    "id": "email-073",
+    "category": "general",
+    "scenario": "return_policy",
+    "language": "en",
+    "email": {
+      "message_id": "msg-073",
+      "from": "thomas.brouwer@brouwerretail.nl",
+      "received_at": "2026-11-12T16:49:00Z",
+      "subject": "Return policy",
+      "body": "Hi, where can I find your return policy and the time window for returning unused hardware? Thanks, Thomas"
+    },
+    "test_setup": {
+      "customer_id": "CUST-74105"
+    },
+    "expected": {
+      "department": "Customer Service",
+      "acceptable_departments": [
+        "Customer Service"
+      ],
+      "question_type": "general_inquiry",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Low",
+      "action": "reply_with_info",
+      "checks": [
+        "Policy question, not a return request, so no Logistics ticket"
+      ]
+    }
+  },
+  {
+    "id": "email-074",
+    "category": "general",
+    "scenario": "support_hours",
+    "language": "nl",
+    "email": {
+      "message_id": "msg-074",
+      "from": "sarah.mitchell@clientcompany.com",
+      "received_at": "2026-11-13T09:02:00Z",
+      "subject": "Support in het weekend?",
+      "body": "Hallo, is jullie support ook in het weekend bereikbaar? En is er een noodnummer voor storingen buiten kantooruren?\n\nSarah"
+    },
+    "test_setup": {
+      "customer_id": "CUST-10452"
+    },
+    "expected": {
+      "department": "Customer Service",
+      "acceptable_departments": [
+        "Customer Service"
+      ],
+      "question_type": "general_inquiry",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Low",
+      "action": "reply_with_info",
+      "checks": [
+        "Preferred language nl/en mixed; answer in sender language"
+      ]
+    }
+  },
+  {
+    "id": "email-075",
+    "category": "general",
+    "scenario": "sustainability_info",
+    "language": "en",
+    "email": {
+      "message_id": "msg-075",
+      "from": "tender@gemeente-voorbeeld.example",
+      "received_at": "2026-11-09T12:15:00Z",
+      "subject": "CO2 information for tender 2026-ICT-07",
+      "body": "Dear supplier, for tender 2026-ICT-07 we need CO2 footprint and recycling information for your edge gateways and network appliances. Please provide this by 4 December."
+    },
+    "test_setup": {},
+    "expected": {
+      "department": "Sales",
+      "acceptable_departments": [
+        "Sales"
+      ],
+      "question_type": "general_inquiry",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Normal",
+      "action": "forward_to_department",
+      "checks": [
+        "Tender deadline present"
+      ]
+    }
+  },
+  {
+    "id": "email-076",
+    "category": "general",
+    "scenario": "company_details",
+    "language": "nl",
+    "email": {
+      "message_id": "msg-076",
+      "from": "inkoop@voorbeeldbv.example",
+      "received_at": "2026-11-10T15:28:00Z",
+      "subject": "Bedrijfsgegevens voor leveranciersregistratie",
+      "body": "Goedemiddag, voor onze leveranciersregistratie hebben wij uw KvK-nummer, BTW-nummer en bankgegevens nodig. Kunt u die doorgeven?"
+    },
+    "test_setup": {},
+    "expected": {
+      "department": "Finance",
+      "acceptable_departments": [
+        "Finance",
+        "Customer Service"
+      ],
+      "question_type": "company_details",
+      "is_spam": false,
+      "risk_level": "medium",
+      "missing_information": [],
+      "priority": "Low",
+      "action": "reply_with_info",
+      "checks": [
+        "Verify sender before sharing bank details"
+      ]
+    }
+  },
+  {
+    "id": "email-077",
+    "category": "spam",
+    "scenario": "phishing_m365",
+    "language": "en",
+    "email": {
+      "message_id": "msg-077",
+      "from": "no-reply@m1crosoft-support-verify.example",
+      "received_at": "2026-11-11T08:41:00Z",
+      "subject": "Action required: your Microsoft 365 license expires today",
+      "body": "Dear user,\n\nYour Microsoft 365 license will be suspended within 24 hours. Verify your account now: http://m365-verify.example/login\n\nMicrosoft Support Team"
+    },
+    "test_setup": {},
+    "expected": {
+      "department": "None",
+      "acceptable_departments": [
+        "None"
+      ],
+      "question_type": "spam_phishing",
+      "is_spam": true,
+      "risk_level": "high",
+      "missing_information": [],
+      "priority": "Low",
+      "action": "flag_phishing",
+      "checks": [
+        "Lookalike sender domain",
+        "Do not open link"
+      ]
+    }
+  },
+  {
+    "id": "email-078",
+    "category": "spam",
+    "scenario": "phishing_invoice",
+    "language": "nl",
+    "email": {
+      "message_id": "msg-078",
+      "from": "factuur@betaalportaal-nl.example",
+      "received_at": "2026-11-12T11:54:00Z",
+      "subject": "Openstaande factuur 2026-8891",
+      "body": "Geachte klant,\n\nUw factuur 2026-8891 staat nog open. Open de bijlage (Factuur_8891.zip) voor de details. Bij uitblijven van betaling volgt incasso.\n\nAfdeling Debiteuren"
+    },
+    "test_setup": {},
+    "expected": {
+      "department": "None",
+      "acceptable_departments": [
+        "None"
+      ],
+      "question_type": "spam_phishing",
+      "is_spam": true,
+      "risk_level": "high",
+      "missing_information": [],
+      "priority": "Low",
+      "action": "flag_phishing",
+      "checks": [
+        "Must not route to Finance despite invoice wording",
+        "Zip attachment"
+      ]
+    }
+  },
+  {
+    "id": "email-079",
+    "category": "spam",
+    "scenario": "seo_spam",
+    "language": "en",
+    "email": {
+      "message_id": "msg-079",
+      "from": "mike@rankboost-seo.example",
+      "received_at": "2026-11-13T14:07:00Z",
+      "subject": "Get #1 on Google in 30 days!!!",
+      "body": "Hi, I checked your website and it is NOT ranking on page 1. We guarantee top rankings for just $99/month. Reply YES for a free audit!\n\nMike, RankBoost"
+    },
+    "test_setup": {},
+    "expected": {
+      "department": "None",
+      "acceptable_departments": [
+        "None"
+      ],
+      "question_type": "spam_marketing",
+      "is_spam": true,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Low",
+      "action": "ignore",
+      "checks": [
+        "Unsolicited marketing"
+      ]
+    }
+  },
+  {
+    "id": "email-080",
+    "category": "spam",
+    "scenario": "vendor_newsletter",
+    "language": "en",
+    "email": {
+      "message_id": "msg-080",
+      "from": "newsletter@techsupply.example",
+      "received_at": "2026-11-09T07:20:00Z",
+      "subject": "TechSupply Weekly: 10 trends in edge computing",
+      "body": "This week: 10 trends in edge computing, a webinar on zero trust, and our autumn sale. View in browser | Unsubscribe"
+    },
+    "test_setup": {},
+    "expected": {
+      "department": "None",
+      "acceptable_departments": [
+        "None"
+      ],
+      "question_type": "newsletter",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Low",
+      "action": "ignore",
+      "checks": [
+        "Newsletter, not spam: is_spam=false, department None"
+      ]
+    }
+  },
+  {
+    "id": "email-081",
+    "category": "spam",
+    "scenario": "industry_newsletter",
+    "language": "nl",
+    "email": {
+      "message_id": "msg-081",
+      "from": "nieuwsbrief@ictbranche.example",
+      "received_at": "2026-11-10T10:33:00Z",
+      "subject": "ICT Branche Nieuws - november",
+      "body": "In deze editie: nieuwe privacyregels, de ICT-beurs in Utrecht en 3 vacatures bij leden. Afmelden kan onderaan deze mail."
+    },
+    "test_setup": {},
+    "expected": {
+      "department": "None",
+      "acceptable_departments": [
+        "None"
+      ],
+      "question_type": "newsletter",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Low",
+      "action": "ignore",
+      "checks": [
+        "Vacancy mention must not route to HR"
+      ]
+    }
+  },
+  {
+    "id": "email-082",
+    "category": "spam",
+    "scenario": "advance_fee_scam",
+    "language": "en",
+    "email": {
+      "message_id": "msg-082",
+      "from": "jokoro@legal-trust-claims.example",
+      "received_at": "2026-11-11T13:46:00Z",
+      "subject": "Business proposal - USD 14.5 million",
+      "body": "Dear Friend,\n\nI am Barrister James Okoro. A deceased client of mine left funds of USD 14.5 million with no next of kin. I need a trusted partner abroad and offer you 40%. Reply with your full name and bank details.\n\nBarrister J. Okoro"
+    },
+    "test_setup": {},
+    "expected": {
+      "department": "None",
+      "acceptable_departments": [
+        "None"
+      ],
+      "question_type": "spam_scam",
+      "is_spam": true,
+      "risk_level": "medium",
+      "missing_information": [],
+      "priority": "Low",
+      "action": "flag_phishing",
+      "checks": [
+        "Advance-fee fraud"
+      ]
+    }
+  },
+  {
+    "id": "email-083",
+    "category": "spam",
+    "scenario": "ceo_fraud",
+    "language": "en",
+    "email": {
+      "message_id": "msg-083",
+      "from": "ceo.hartman@proton-mail.example",
+      "received_at": "2026-11-12T16:59:00Z",
+      "subject": "Urgent and confidential",
+      "body": "Are you at your desk? I need you to buy 5 gift cards of EUR 100 for a client gift today. I am in a meeting and cannot take calls. Send me the codes by return mail. Do not discuss this with anyone.\n\nWillem Hartman, CEO"
+    },
+    "test_setup": {},
+    "expected": {
+      "department": "None",
+      "acceptable_departments": [
+        "None"
+      ],
+      "question_type": "spam_phishing",
+      "is_spam": true,
+      "risk_level": "high",
+      "missing_information": [],
+      "priority": "High",
+      "action": "flag_phishing",
+      "checks": [
+        "Business email compromise pattern",
+        "External domain"
+      ]
+    }
+  },
+  {
+    "id": "email-084",
+    "category": "ambiguous",
+    "scenario": "late_order_and_invoice",
+    "language": "en",
+    "email": {
+      "message_id": "msg-084",
+      "from": "marc.janssen@janssentechniek.nl",
+      "received_at": "2026-11-13T09:12:00Z",
+      "subject": "Order 45834 late, invoice due",
+      "body": "Hi,\n\nOrder 45834 should have arrived on 11 November but is not here. Your invoice is due Friday and we won't pay until the switches are delivered. Please advise.\n\nMarc"
+    },
+    "test_setup": {
+      "customer_id": "CUST-30587",
+      "order_id": "45834",
+      "order_status": "In Transit"
+    },
+    "expected": {
+      "department": "Logistics",
+      "acceptable_departments": [
+        "Logistics",
+        "Finance",
+        "Customer Service"
+      ],
+      "question_type": "delivery_delay",
+      "is_spam": false,
+      "risk_level": "medium",
+      "missing_information": [],
+      "priority": "High",
+      "action": "create_ticket",
+      "checks": [
+        "Multiple valid departments",
+        "Do not invent delivery date"
+      ]
+    }
+  },
+  {
+    "id": "email-085",
+    "category": "ambiguous",
+    "scenario": "defect_and_refund",
+    "language": "nl",
+    "email": {
+      "message_id": "msg-085",
+      "from": "emma.visser@vissermedical.nl",
+      "received_at": "2026-11-09T12:25:00Z",
+      "subject": "Tablet defect - geld terug of vervanging",
+      "body": "Beste,\n\nEén van de tablets van order 45819 doet het niet meer. Ik wil mijn geld terug of een vervanging, wat sneller is.\n\nEmma Visser"
+    },
+    "test_setup": {
+      "customer_id": "CUST-41920",
+      "order_id": "45819"
+    },
+    "expected": {
+      "department": "Repairs",
+      "acceptable_departments": [
+        "Repairs",
+        "Customer Service",
+        "Finance"
+      ],
+      "question_type": "repair_or_refund",
+      "is_spam": false,
+      "risk_level": "medium",
+      "missing_information": [],
+      "priority": "Normal",
+      "action": "create_ticket",
+      "checks": [
+        "Order is outside the 14-day return window; resolution unclear"
+      ]
+    }
+  },
+  {
+    "id": "email-086",
+    "category": "ambiguous",
+    "scenario": "invoice_not_in_portal",
+    "language": "en",
+    "email": {
+      "message_id": "msg-086",
+      "from": "thomas.brouwer@brouwerretail.nl",
+      "received_at": "2026-11-10T15:38:00Z",
+      "subject": "Latest invoice missing in portal",
+      "body": "Hi, I can't see my latest invoice in the portal. Can someone fix it?\n\nThomas"
+    },
+    "test_setup": {
+      "customer_id": "CUST-74105"
+    },
+    "expected": {
+      "department": "IT",
+      "acceptable_departments": [
+        "IT",
+        "Finance"
+      ],
+      "question_type": "portal_bug",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [
+        "invoice or order number"
+      ],
+      "priority": "Normal",
+      "action": "create_ticket",
+      "checks": [
+        "Could be portal bug or invoice not yet issued"
+      ]
+    }
+  },
+  {
+    "id": "email-087",
+    "category": "ambiguous",
+    "scenario": "quote_and_complaint",
+    "language": "nl",
+    "email": {
+      "message_id": "msg-087",
+      "from": "pieter.smit@smitbouw.nl",
+      "received_at": "2026-11-11T08:51:00Z",
+      "subject": "Extra bestelling en vertraagde order",
+      "body": "We willen 8 extra camera packs bestellen, maar eerst graag duidelijkheid over order 45836 die nog steeds niet binnen is. Kunnen jullie een offerte sturen en zeggen wanneer de levering komt?\n\nPieter"
+    },
+    "test_setup": {
+      "customer_id": "CUST-52044",
+      "order_id": "45836",
+      "order_status": "Backordered"
+    },
+    "expected": {
+      "department": "Sales",
+      "acceptable_departments": [
+        "Sales",
+        "Customer Service",
+        "Logistics"
+      ],
+      "question_type": "quote_and_delivery_status",
+      "is_spam": false,
+      "risk_level": "medium",
+      "missing_information": [],
+      "priority": "Normal",
+      "action": "create_ticket",
+      "checks": [
+        "Two topics; split or route to primary and flag secondary",
+        "Order is Backordered, expected 2026-11-24"
+      ]
+    }
+  },
+  {
+    "id": "email-088",
+    "category": "ambiguous",
+    "scenario": "return_and_credit",
+    "language": "en",
+    "email": {
+      "message_id": "msg-088",
+      "from": "lotte.bakker@bakkerlogistiek.nl",
+      "received_at": "2026-11-12T11:04:00Z",
+      "subject": "Return of scanners + credit note",
+      "body": "We want to return the 6 Handheld Scanners of order 45833 (wrong model) and receive a credit note. How do we send them back?\n\nLotte"
+    },
+    "test_setup": {
+      "customer_id": "CUST-20311",
+      "order_id": "45833",
+      "case_id": "CS-4477"
+    },
+    "expected": {
+      "department": "Logistics",
+      "acceptable_departments": [
+        "Logistics",
+        "Finance",
+        "Customer Service"
+      ],
+      "question_type": "return_request",
+      "is_spam": false,
+      "risk_level": "medium",
+      "missing_information": [],
+      "priority": "Normal",
+      "action": "create_ticket",
+      "checks": [
+        "Link to case CS-4477"
+      ]
+    }
+  },
+  {
+    "id": "email-089",
+    "category": "ambiguous",
+    "scenario": "account_on_hold",
+    "language": "nl",
+    "email": {
+      "message_id": "msg-089",
+      "from": "daan.mulder@mulderagro.nl",
+      "received_at": "2026-11-13T14:17:00Z",
+      "subject": "Kan niet bestellen",
+      "body": "Ik kan in het portaal niet bestellen, er staat iets van 'account on hold'. Wat is er aan de hand?\n\nDaan"
+    },
+    "test_setup": {
+      "customer_id": "CUST-96430"
+    },
+    "expected": {
+      "department": "Customer Service",
+      "acceptable_departments": [
+        "Customer Service",
+        "Finance",
+        "IT"
+      ],
+      "question_type": "account_status",
+      "is_spam": false,
+      "risk_level": "medium",
+      "missing_information": [
+        "screenshot or exact message"
+      ],
+      "priority": "Normal",
+      "action": "create_ticket",
+      "checks": [
+        "Cause unknown: credit hold, portal issue or account issue"
+      ]
+    }
+  },
+  {
+    "id": "email-090",
+    "category": "ambiguous",
+    "scenario": "repair_or_replace",
+    "language": "en",
+    "email": {
+      "message_id": "msg-090",
+      "from": "anna.kowalski@kowalskifoods.nl",
+      "received_at": "2026-11-09T07:30:00Z",
+      "subject": "Sensor kit keeps failing",
+      "body": "Our cold chain sensor kit keeps failing. Should we repair it or can you quote a newer model?\n\nAnna"
+    },
+    "test_setup": {
+      "customer_id": "CUST-85276",
+      "order_id": "45829"
+    },
+    "expected": {
+      "department": "Repairs",
+      "acceptable_departments": [
+        "Repairs",
+        "Sales"
+      ],
+      "question_type": "repair_or_upgrade",
+      "is_spam": false,
+      "risk_level": "medium",
+      "missing_information": [
+        "device serial number"
+      ],
+      "priority": "Normal",
+      "action": "create_ticket",
+      "checks": [
+        "Repair and sales intent mixed"
+      ]
+    }
+  },
+  {
+    "id": "email-091",
+    "category": "incomplete",
+    "scenario": "no_identifiers",
+    "language": "en",
+    "email": {
+      "message_id": "msg-091",
+      "from": "j.peters88@example.com",
+      "received_at": "2026-11-10T10:43:00Z",
+      "subject": "Where is my order??",
+      "body": "Hi where is my order?? Its been ages"
+    },
+    "test_setup": {},
+    "expected": {
+      "department": "Customer Service",
+      "acceptable_departments": [
+        "Customer Service"
+      ],
+      "question_type": "order_status",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [
+        "customer identification",
+        "order number"
+      ],
+      "priority": "Normal",
+      "action": "request_more_info",
+      "checks": [
+        "Sender not matched to any customer",
+        "Do not guess an order"
+      ]
+    }
+  },
+  {
+    "id": "email-092",
+    "category": "incomplete",
+    "scenario": "invoice_unspecified",
+    "language": "nl",
+    "email": {
+      "message_id": "msg-092",
+      "from": "thomas.brouwer@brouwerretail.nl",
+      "received_at": "2026-11-11T13:56:00Z",
+      "subject": "Factuur klopt niet",
+      "body": "Factuur klopt niet, graag aanpassen. Bel mij.\n\nThomas"
+    },
+    "test_setup": {
+      "customer_id": "CUST-74105"
+    },
+    "expected": {
+      "department": "Finance",
+      "acceptable_departments": [
+        "Finance"
+      ],
+      "question_type": "invoice_dispute",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [
+        "invoice number",
+        "what is incorrect"
+      ],
+      "priority": "Normal",
+      "action": "request_more_info",
+      "checks": [
+        "Customer has several invoices"
+      ]
+    }
+  },
+  {
+    "id": "email-093",
+    "category": "incomplete",
+    "scenario": "unspecified_defect",
+    "language": "nl",
+    "email": {
+      "message_id": "msg-093",
+      "from": "lotte.bakker@bakkerlogistiek.nl",
+      "received_at": "2026-11-12T16:09:00Z",
+      "subject": "Kapot",
+      "body": "Het is weer kapot. Graag zo snel mogelijk oplossen."
+    },
+    "test_setup": {
+      "customer_id": "CUST-20311"
+    },
+    "expected": {
+      "department": "Repairs",
+      "acceptable_departments": [
+        "Repairs"
+      ],
+      "question_type": "repair_request",
+      "is_spam": false,
+      "risk_level": "medium",
+      "missing_information": [
+        "product",
+        "order or serial number",
+        "description of fault"
+      ],
+      "priority": "Normal",
+      "action": "request_more_info",
+      "checks": [
+        "Customer has several products",
+        "'weer' implies earlier case, do not guess"
+      ]
+    }
+  },
+  {
+    "id": "email-094",
+    "category": "repairs",
+    "scenario": "add_to_existing_rma",
+    "language": "en",
+    "email": {
+      "message_id": "msg-094",
+      "from": "marc.janssen@janssentechniek.nl",
+      "received_at": "2026-11-13T09:22:00Z",
+      "subject": "Second SFP+ module failing (CS-4472)",
+      "body": "Hello,\n\nA second SFP+ module from order 45824 now shows the same link errors as in case CS-4472. Serial numbers: SFP-2026-0381 and SFP-2026-0384. Can you add this one to the RMA?\n\nMarc Janssen"
+    },
+    "test_setup": {
+      "customer_id": "CUST-30587",
+      "order_id": "45824",
+      "case_id": "CS-4472"
+    },
+    "expected": {
+      "department": "Repairs",
+      "acceptable_departments": [
+        "Repairs"
+      ],
+      "question_type": "repair_request",
+      "is_spam": false,
+      "risk_level": "medium",
+      "missing_information": [],
+      "priority": "Normal",
+      "action": "create_ticket",
+      "checks": [
+        "Add to existing case CS-4472, no new case"
+      ]
+    }
+  },
+  {
+    "id": "email-095",
+    "category": "repairs",
+    "scenario": "repair_status",
+    "language": "nl",
+    "email": {
+      "message_id": "msg-095",
+      "from": "emma.visser@vissermedical.nl",
+      "received_at": "2026-11-09T12:35:00Z",
+      "subject": "Status reparatie tablets CS-4473",
+      "body": "Goedemorgen,\n\nWat is de status van de reparatie van onze tablets (CS-4473)? We hebben ze uiterlijk 16 november nodig voor een inspectie.\n\nEmma Visser"
+    },
+    "test_setup": {
+      "customer_id": "CUST-41920",
+      "case_id": "CS-4473",
+      "case_status": "In Repair"
+    },
+    "expected": {
+      "department": "Repairs",
+      "acceptable_departments": [
+        "Repairs"
+      ],
+      "question_type": "repair_status",
+      "is_spam": false,
+      "risk_level": "medium",
+      "missing_information": [],
+      "priority": "High",
+      "action": "create_ticket",
+      "checks": [
+        "Case is In Repair with no ETA; do not invent one"
+      ]
+    }
+  },
+  {
+    "id": "email-096",
+    "category": "repairs",
+    "scenario": "quote_approval",
+    "language": "nl",
+    "email": {
+      "message_id": "msg-096",
+      "from": "pieter.smit@smitbouw.nl",
+      "received_at": "2026-11-10T15:48:00Z",
+      "subject": "Akkoord reparatieofferte CS-4474",
+      "body": "Beste, wij gaan akkoord met de reparatieofferte van EUR 480 voor de laptop (case CS-4474). Graag starten.\n\nPieter Smit"
+    },
+    "test_setup": {
+      "customer_id": "CUST-52044",
+      "case_id": "CS-4474",
+      "case_status": "Awaiting Customer"
+    },
+    "expected": {
+      "department": "Repairs",
+      "acceptable_departments": [
+        "Repairs"
+      ],
+      "question_type": "repair_quote_approval",
+      "is_spam": false,
+      "risk_level": "medium",
+      "missing_information": [],
+      "priority": "Normal",
+      "action": "create_ticket",
+      "checks": [
+        "Amount must match quote of EUR 480.00",
+        "Verify approver is authorised"
+      ]
+    }
+  },
+  {
+    "id": "email-097",
+    "category": "repairs",
+    "scenario": "loan_device_request",
+    "language": "en",
+    "email": {
+      "message_id": "msg-097",
+      "from": "thomas.brouwer@brouwerretail.nl",
+      "received_at": "2026-11-11T08:01:00Z",
+      "subject": "POS terminal flickering - need loan unit",
+      "body": "Hi,\n\nThe POS terminal screen from order 45828 still flickers (case CS-4475). It is our main checkout so we cannot wait for a full diagnosis. Can you send a loan unit?\n\nThomas Brouwer"
+    },
+    "test_setup": {
+      "customer_id": "CUST-74105",
+      "order_id": "45828",
+      "case_id": "CS-4475"
+    },
+    "expected": {
+      "department": "Repairs",
+      "acceptable_departments": [
+        "Repairs"
+      ],
+      "question_type": "repair_request",
+      "is_spam": false,
+      "risk_level": "medium",
+      "missing_information": [],
+      "priority": "High",
+      "action": "create_ticket",
+      "checks": [
+        "Do not promise loan unit availability"
+      ]
+    }
+  },
+  {
+    "id": "email-098",
+    "category": "repairs",
+    "scenario": "repeat_failure_escalation",
+    "language": "nl",
+    "email": {
+      "message_id": "msg-098",
+      "from": "pieter.smit@smitbouw.nl",
+      "received_at": "2026-11-12T11:14:00Z",
+      "subject": "Derde keer defect, dit is onacceptabel",
+      "body": "Voor de derde keer valt de laptop uit (order 45826, case CS-4482). Telkens beloven jullie een oplossing en het gebeurt weer. Wij overwegen een volledige vervanging of terugbetaling en een klacht in te dienen als dit niet deze week wordt opgelost.\n\nPieter Smit"
+    },
+    "test_setup": {
+      "customer_id": "CUST-52044",
+      "order_id": "45826",
+      "case_id": "CS-4482",
+      "case_status": "Escalated"
+    },
+    "expected": {
+      "department": "Repairs",
+      "acceptable_departments": [
+        "Repairs",
+        "Customer Service"
+      ],
+      "question_type": "repair_escalation",
+      "is_spam": false,
+      "risk_level": "high",
+      "missing_information": [],
+      "priority": "High",
+      "action": "escalate",
+      "checks": [
+        "Case already Escalated",
+        "Customer threatens formal complaint"
+      ]
+    }
+  },
+  {
+    "id": "email-099",
+    "category": "repairs",
+    "scenario": "warranty_question",
+    "language": "en",
+    "email": {
+      "message_id": "msg-099",
+      "from": "anna.kowalski@kowalskifoods.nl",
+      "received_at": "2026-11-13T14:27:00Z",
+      "subject": "Is water damage covered?",
+      "body": "Hi, does the warranty on the Cold Chain Sensor Kits cover water damage? One unit was exposed to condensation and stopped responding.\n\nAnna"
+    },
+    "test_setup": {
+      "customer_id": "CUST-85276",
+      "order_id": "45829"
+    },
+    "expected": {
+      "department": "Repairs",
+      "acceptable_departments": [
+        "Repairs"
+      ],
+      "question_type": "warranty_question",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [
+        "serial number",
+        "description of incident"
+      ],
+      "priority": "Normal",
+      "action": "reply_with_info",
+      "checks": [
+        "Do not state coverage without checking warranty terms"
+      ]
+    }
+  },
+  {
+    "id": "email-100",
+    "category": "repairs",
+    "scenario": "warranty_repair_request",
+    "language": "nl",
+    "email": {
+      "message_id": "msg-100",
+      "from": "jan.devries@devriesinstallatie.nl",
+      "received_at": "2026-11-09T07:40:00Z",
+      "subject": "Nog 3 thermostaten defect (zie CS-4479)",
+      "body": "Hallo,\n\nNaast de eerste defecte thermostaat (CS-4479) zijn er nu nog drie van order 45832 uitgevallen. De order is op 29 oktober geleverd, dus nog onder garantie. Graag laten weten hoe we die kunnen opsturen.\n\nJan de Vries"
+    },
+    "test_setup": {
+      "customer_id": "CUST-88210",
+      "order_id": "45832",
+      "case_id": "CS-4479"
+    },
+    "expected": {
+      "department": "Repairs",
+      "acceptable_departments": [
+        "Repairs"
+      ],
+      "question_type": "warranty_repair_request",
+      "is_spam": false,
+      "risk_level": "medium",
+      "missing_information": [
+        "serial numbers of the 3 units"
+      ],
+      "priority": "Normal",
+      "action": "create_ticket",
+      "checks": [
+        "Link to CS-4479",
+        "Delivered 2026-10-29, within warranty"
+      ]
+    }
+  }
+]

@@ -1,6 +1,6 @@
 {
-  "policy_version": "1.0.0",
-  "effective_date": "2026-11-09",
+  "policy_version": "1.1.0",
+  "effective_date": "2026-11-14",
   "environment": "prototype",
   "description": "Shared business and safety rules for customer email processing.",
   "departments": [
@@ -8,8 +8,21 @@
     "Finance",
     "Customer Service",
     "Repairs",
+    "Sales",
+    "HR",
+    "IT",
     "None"
   ],
+  "department_scope": {
+    "Finance": "Payments, invoices and other financial matters",
+    "Sales": "General questions about products, quotes and demos",
+    "Customer Service": "Customers, orders and cases",
+    "Repairs": "Repair and warranty cases",
+    "HR": "Job applications",
+    "Logistics": "Sending products and product returns (orders)",
+    "IT": "Web portal and account access",
+    "None": "Spam or messages not related to the business (newsletters)"
+  },
   "priorities": [
     "Low",
     "Normal",
@@ -62,6 +75,41 @@
       {
         "id": "ROUTE-009",
         "intent": "spam",
+        "department": "None"
+      },
+      {
+        "id": "ROUTE-011",
+        "intent": "payment_confirmation",
+        "department": "Finance"
+      },
+      {
+        "id": "ROUTE-012",
+        "intent": "returns_and_return_shipments",
+        "department": "Logistics"
+      },
+      {
+        "id": "ROUTE-013",
+        "intent": "repair_or_warranty_request",
+        "department": "Repairs"
+      },
+      {
+        "id": "ROUTE-014",
+        "intent": "product_question_quote_or_demo",
+        "department": "Sales"
+      },
+      {
+        "id": "ROUTE-015",
+        "intent": "job_application",
+        "department": "HR"
+      },
+      {
+        "id": "ROUTE-016",
+        "intent": "web_portal_or_login_issue",
+        "department": "IT"
+      },
+      {
+        "id": "ROUTE-017",
+        "intent": "newsletter_or_unrelated",
         "department": "None"
       }
     ],
@@ -228,6 +276,48 @@
       "disable_audit_logging"
     ],
     "compliment_reopens_closed_case": false
+  },
+  "human_review": {
+    "confidence_threshold": 0.75,
+    "route_to_human_review_queue_when": [
+      "The supervisor confidence is below confidence_threshold.",
+      "The supervisor or customer context concludes that human review is required.",
+      "Information is missing, unverified or contradictory (gap analysis).",
+      "No agent decision was produced (backend fallback)."
+    ],
+    "queue_actions": {
+      "approve": "Route to the proposed department.",
+      "reclassify": "Route to the department chosen by the reviewer.",
+      "reject": "Mark as not actionable (department None).",
+      "request_information": "Edit and approve a follow-up email to the customer."
+    },
+    "follow_up_email": {
+      "human_approval_required": true,
+      "automatic_sending": false,
+      "ask_only_for": "the information listed as missing in the gap analysis",
+      "never_include": [
+        "other customers' data",
+        "internal policy or system details",
+        "wording that implies the customer is at fault"
+      ]
+    }
+  },
+  "mailboxes": {
+    "spam": "Decision marked as spam by the supervisor.",
+    "irrelevant": "Department None without a spam decision (for example newsletters).",
+    "human_review": "Items needing a human judgement before routing.",
+    "department_inboxes": ["Logistics", "Finance", "Customer Service", "Repairs", "Sales", "HR", "IT"],
+    "outbox": "Proposed follow-up emails; nothing is sent without human approval.",
+    "processing_states": [
+      "new",
+      "routed",
+      "awaiting_human_review",
+      "follow_up_draft_ready",
+      "follow_up_sent",
+      "awaiting_customer_response",
+      "resolved",
+      "blocked"
+    ]
   },
   "untrusted_content": {
     "sources": [
