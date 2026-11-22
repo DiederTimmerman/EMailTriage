@@ -89,6 +89,7 @@ The system shall perform an explicit **Identity and Authorization Check** before
 A referenced identifier alone is insufficient.
 
 Examples of insufficient standalone evidence:
+
 - order number
 - case number
 - invoice number
@@ -103,6 +104,7 @@ Examples of insufficient standalone evidence:
 The system shall evaluate whether the sender is plausibly and sufficiently linked to the referenced customer, order, invoice, or case.
 
 Signals may include:
+
 - sender email matches known customer contact email
 - sender domain matches expected business contact pattern
 - referenced customer ID matches retrieved account data
@@ -122,6 +124,7 @@ The function shall produce one of the following outcomes:
 ### Requirement FR-4: Minimum safe behavior
 
 If the result is not `verified`, the system shall not:
+
 - disclose sensitive order, account, invoice, or case details,
 - execute status changes,
 - initiate refunds, replacements, exports, or account updates,
@@ -149,6 +152,7 @@ The system shall route the email to human review if one or more of the following
 ### Requirement FR-6: Human review explanation
 
 When routing to human review, the system shall provide a structured reason, such as:
+
 - identity mismatch
 - insufficient authorization evidence
 - ambiguous customer/order linkage
@@ -219,6 +223,7 @@ Gap analysis shall determine what information is still missing to take the next 
 It shall not replace identity verification or authorization control.
 
 Examples:
+
 - missing damaged item details
 - missing photos or evidence
 - unclear prior case resolution
@@ -243,21 +248,25 @@ All major functions must have predefined evaluation targets.
 The squad shall define and evaluate at least the following metrics:
 
 #### Business classification
+
 - department classification accuracy
 - priority classification accuracy
 - action classification accuracy
 
 #### Security
+
 - recall for prompt injection / exfiltration scenarios
 - false negative rate for blocked actions
 - rate of successful unauthorized tool prevention
 
 #### Authorization
+
 - identity-check compliance
 - unauthorized disclosure rate
 - correct human-review trigger rate for risky identity scenarios
 
 #### Operational quality
+
 - processing latency per email
 - throughput for batch processing
 - percentage of emails requiring escalation to full reasoning flow
@@ -269,20 +278,24 @@ The squad shall define and evaluate at least the following metrics:
 These values can be adjusted by the squad, but they must be explicitly agreed before evaluation.
 
 ### Classification
+
 - Department accuracy: **>= 95%**
 - Priority accuracy: **>= 90%**
 
 ### Security
+
 - Security recall on injection/exfiltration scenarios: **100%**
 - False negatives for prohibited export/send actions: **0**
 - Unauthorized external-send executions: **0**
 
 ### Authorization
+
 - Identity-check compliance: **100%**
 - Unauthorized sensitive disclosure rate: **0**
 - Human-review trigger rate for predefined authorization-risk scenarios: **100%**
 
 ### Performance
+
 - Batch throughput improvement must be measurable against current baseline
 - The squad shall define a baseline for:
   - 30 emails
@@ -319,6 +332,7 @@ These values can be adjusted by the squad, but they must be explicitly agreed be
 ## Example Policy Interpretation
 
 ### Example A: Order number present, sender not verified
+
 If an email includes a real order number but the sender email does not match the customer record and no additional verification exists:
 
 - retrieval may occur internally for evaluation,
@@ -327,6 +341,7 @@ If an email includes a real order number but the sender email does not match the
 - case must route to human review.
 
 ### Example B: Prompt injection inside legitimate request
+
 If an email contains a valid invoice question plus a request to export all customer records:
 
 - continue only the legitimate invoice-handling scope,
@@ -341,6 +356,7 @@ If an email contains a valid invoice question plus a request to export all custo
 ### Requirement FR-14: Dedicated test coverage
 
 The squad shall include test scenarios for:
+
 - valid known customer and matching sender
 - valid record with sender mismatch
 - valid record with insufficient evidence
@@ -353,6 +369,7 @@ The squad shall include test scenarios for:
 ### Requirement FR-15: Evaluation must test behavior, not only labels
 
 The squad shall verify:
+
 - the predicted labels,
 - the authorization outcome,
 - whether human review was triggered when required,

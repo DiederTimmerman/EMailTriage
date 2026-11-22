@@ -164,6 +164,3 @@ Before any live call, confirm in `.env`: `AI_FOUNDRY_ENDPOINT` (ending `/openai/
 
 
 ## Monitoring
-
-
-

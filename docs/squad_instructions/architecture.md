@@ -23,11 +23,12 @@
 │  ORCHESTRATOR                                            │
 │  1. Testinput voorbereiden                               │
 │  2. Dubbele verwerking controleren                       │
-│  3. Classificatie                                        │
-│  4. Klant- en ordercontext ophalen                       │
-│  5. Volledigheid controleren                             │
-│  6. Prioriteit en besluit bepalen                        │
-│  7. Toegestane mockactie uitvoeren                       │
+|  3. Parallel                                             |
+│  3a. Classificatie                                        │
+│  3b. Klant- en ordercontext ophalen                       │
+│  4. Volledigheid controleren                             │
+│  5. Prioriteit en besluit bepalen                        │
+│  6. Toegestane mockactie uitvoeren                       │
 │          │                    │                          │
 │          ▼                    ▼                          │
 │  MOCKTOOLS                FOUNDRY CLIENT ───────────────┼───┐
