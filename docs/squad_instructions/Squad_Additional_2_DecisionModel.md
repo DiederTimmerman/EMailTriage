@@ -1,9 +1,9 @@
 ## Use decision model
 
-We are introducing Microsoft-Decision-1 as a low-cost, high-throughput decision layer for email triage. It is not replacing the full agent flow; it reduces unnecessary LLM work by handling bounded classification, routing, prioritization, and safety checks up front.
+We are introducing Microsoft-Decision-1.1 as a low-cost, high-throughput decision layer for email triage. It is not replacing the full agent flow; it reduces unnecessary LLM work by handling bounded classification, routing, prioritization, and safety checks up front.
 
 
-Common use cases for Microsoft-Decision-1
+Common use cases for Microsoft-Decision-1.1
 Classification: Categorize support tickets, emails, feedback, or user requests.
 Routing: Decide which agent, tool, workflow, or team should handle a request.
 Prioritization: Score incidents, leads, or tasks by urgency or importance.

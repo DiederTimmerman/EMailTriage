@@ -63,7 +63,7 @@ OpenTelemetry span (ids, counts and timings only).
 - Trusted identity + tool gateway (authorization-scoped read-only tools), idempotent executor, duplicate and
   timeout recovery, SQLite storage, evaluator that compares to `expected` without ever exposing it to agents.
 - Tracing to Application Insights, 22 offline tests with a scripted LLM, live evaluation harness (`backend.run_all`).
-- The Decision-1 gate was built, measured (it only helped on 1-2 of 30 emails and was weaker than the full flow on
+- The Decision-1.1 gate was built, measured (it only helped on 1-2 of 30 emails and was weaker than the full flow on
   department/priority) and then removed in favour of always running the full parallel flow.
 
 ## Model evaluation vs expected outcomes

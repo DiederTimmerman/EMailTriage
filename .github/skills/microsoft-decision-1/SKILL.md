@@ -19,12 +19,12 @@ Not for: chat, content generation, creative writing, open-ended questions, summa
 - Do NOT use `/chat/completions`, `/responses` or `/openai/v1/decisions`: they return 404 / 400 / `model_not_found`.
 - Auth: header `api-key: <key>` works. Entra ID also works (`Authorization: Bearer`, scope
   `https://cognitiveservices.azure.com/.default`).
-- `model` = the deployment name (`Decision-1`). The response echoes `"model": "microsoft-decision-1"`.
+- `model` = the deployment name (`Decision-1.1`). The response echoes `"model": "microsoft-decision-1"`.
 
 ## Request
 ```json
 {
-  "model": "Decision-1",
+  "model": "Decision-1.1",
   "state": "<the content to evaluate, plain text or JSON string>",
   "questions": { "<question-name>": { "type": "choice | score | noul", "instructions": "...", "criteria": ... } }
 }
@@ -51,11 +51,11 @@ Notes from live use:
 root = os.environ["AI_FOUNDRY_ENDPOINT"].split("/openai")[0].rstrip("/")
 r = requests.post(f"{root}/providers/microsoft/v1/systemone",
                   headers={"api-key": os.environ["AI_FOUNDRY_KEY"]}, timeout=60,
-                  json={"model": "Decision-1", "state": text, "questions": questions})
+                  json={"model": "Decision-1.1", "state": text, "questions": questions})
 answers = r.json()["answers"]
 ```
 
 ## This repo
 Implementation: `backend/decision_gate.py` (question set `QUESTIONS`, `interpret`, `DecisionGate`).
-Env: `AI_DECISION_MODEL=Decision-1`. Tests: `tests/test_gate.py`.
+Env: `AI_DECISION_MODEL=Decision-1.1`. Tests: `tests/test_gate.py`.
 Official sample: https://github.com/shreyan1999/Microsoft-Decision-1-Samples
