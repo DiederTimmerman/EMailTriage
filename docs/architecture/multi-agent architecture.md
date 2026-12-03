@@ -59,7 +59,7 @@ Loaded from `docs/prompts/` by `backend/prompts.py`; the backend appends shared 
 |-------|-------------|---------------------|
 | classification_agent | `classification_v1.md` | untrusted-data/identity rule, `ClassificationResult` JSON schema |
 | customer_context_agent | `customer_context_v1.md` | untrusted-data/identity rule, source-reference format, approved policy JSON (`data/policies.json`), `ContextResult` schema |
-| supervisor_agent | `supervisor_v1.md` | untrusted-data/identity rule, source-reference format, "Context changed the provisional recommendation: yes/no" instruction, approved policy JSON, `FinalDecision` schema, priority guidance (r3+) |
+| supervisor_agent | latest `supervisor_v*.md` | untrusted-data/identity rule, source-reference format, concise department/review rationale guidance, approved policy JSON, `FinalDecision` schema, priority guidance (r3+) |
 
 For comparison, the single agent uses `single_agent_v1.md` with the same shared blocks.
 

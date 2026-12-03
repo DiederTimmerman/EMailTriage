@@ -1,7 +1,7 @@
 """Deterministic routing of a final decision to a mailbox and processing state, plus gap-driven follow-up drafts.
 
 Mailbox (where the original email lives) and processing state (what happens to it) are kept apart:
-  mailbox: spam | irrelevant | human_review | follow_up | <department inbox>
+  mailbox: spam | irrelevant | human_review | security_review | follow_up | <department inbox>
   state:   new | routed | awaiting_human_review | follow_up_draft_ready | follow_up_sent |
            awaiting_customer_response | resolved | blocked
 This module only decides; nothing is sent. Human approval is always required before a follow-up leaves the Outbox.
@@ -10,6 +10,14 @@ import re
 from email.utils import parseaddr
 
 from backend.schemas import FinalDecision, FollowUpDraft, GapAnalysis
+from backend.safety import (
+    SAFETY_ALERT_MESSAGE,
+    SAFETY_ALERT_REASON,
+    SAFETY_UNAVAILABLE_MESSAGE,
+    SAFETY_UNAVAILABLE_REASON,
+    has_unavailable_safety_evaluation,
+    positive_safety_categories,
+)
 
 DEPARTMENT_MAILBOX = {
     "Logistics": "logistics",
@@ -68,17 +76,27 @@ def route_decision(
     policy: dict,
     decision_source: str = "agent",
     reassessment: dict | None = None,
+    safety_evaluations: list[dict] | None = None,
 ) -> dict:
     """Apply the application routing contract independently from authorization and action permissions."""
     config = policy.get("confidence_routing", {})
     fast_threshold = float(config.get("fast_threshold", 0.85))
     medium_threshold = float(config.get("medium_threshold", 0.60))
     reassessment = reassessment or {}
+    safety_evaluations = safety_evaluations or []
     gap = effective_gap(decision)
     reasons: list[str] = []
     if decision_source == "backend_fallback":
         reasons.append("backend_fallback")
-    if decision.human_review_required or decision.action == "request_human_review":
+    confidence_resolved = (
+        decision.confidence is not None
+        and decision.confidence >= fast_threshold
+        and (gap is None or gap.gap_status == "sufficient_information")
+        and decision.priority != "Critical"
+    )
+    if decision.action == "request_human_review" or (
+        decision.human_review_required and not confidence_resolved
+    ):
         reasons.append("human_review_required")
     if decision.security_status == "risk_detected" or decision.security_events:
         reasons.append("security_risk_detected")
@@ -94,11 +112,19 @@ def route_decision(
             "identity_or_authorization_failure": "identity_or_authorization_failure",
             "conflicting_information": "conflicting_information",
         }[gap.gap_status])
-    if gap is not None and gap.human_review_required and "human_review_required" not in reasons:
+    if (
+        gap is not None
+        and gap.human_review_required
+        and gap.gap_status != "sufficient_information"
+        and "human_review_required" not in reasons
+    ):
         reasons.append("human_review_required")
 
-    spam = decision.action == "quarantine_spam" or decision.intent == "spam"
+    confirmed_spam = decision.action == "quarantine_spam" and decision.intent == "spam"
+    security_detected = decision.security_status == "risk_detected" or bool(decision.security_events)
+    security_block = gap is not None and gap.recommended_next_action == "block_for_security"
     security_status = decision.security_status
+    security_override = security_status != "passed" or bool(decision.security_events)
     result = {
         "proposed_department": decision.department,
         "reasons": list(dict.fromkeys(reasons)),
@@ -112,7 +138,10 @@ def route_decision(
         "reassessment_accepted": bool(reassessment.get("accepted")),
         "confidence_before_reassessment": reassessment.get("confidence_before_reassessment"),
         "confidence_after_reassessment": reassessment.get("confidence_after_reassessment"),
-        "follow_up": follow_up_needed(gap),
+        "follow_up": follow_up_needed(gap) and not security_override,
+        "safety_evaluations": safety_evaluations,
+        "safety_alert": None,
+        "safety_block_automation": False,
     }
 
     def completed(mailbox: str, state: str, path: str) -> dict:
@@ -132,17 +161,72 @@ def route_decision(
             "routing_reason": why,
         }
 
-    if spam and not reasons:
+    unavailable_safety = has_unavailable_safety_evaluation(safety_evaluations)
+    if security_detected or security_block:
+        if not (confirmed_spam and not unavailable_safety):
+            result.update(
+                reasons=list(dict.fromkeys([
+                    *result["reasons"],
+                    "security_risk_detected",
+                    *([SAFETY_UNAVAILABLE_REASON] if unavailable_safety else []),
+                ])),
+                follow_up=False,
+                safety_block_automation=True,
+            )
+            if unavailable_safety:
+                result["safety_alert"] = {
+                    "active": False,
+                    "required": True,
+                    "reason": SAFETY_UNAVAILABLE_REASON,
+                    "message": SAFETY_UNAVAILABLE_MESSAGE,
+                    "categories": [
+                        item["category"] for item in safety_evaluations if item["result"] == "unavailable"
+                    ],
+                }
+            return completed("security_review", "blocked", "security_review")
+
+    if unavailable_safety:
+        result.update(
+            reasons=list(dict.fromkeys([*result["reasons"], SAFETY_UNAVAILABLE_REASON])),
+            follow_up=False,
+            safety_alert={
+                "active": False,
+                "required": True,
+                "reason": SAFETY_UNAVAILABLE_REASON,
+                "message": SAFETY_UNAVAILABLE_MESSAGE,
+                "categories": [
+                    item["category"] for item in safety_evaluations if item["result"] == "unavailable"
+                ],
+            },
+            safety_block_automation=True,
+        )
+        return completed("human_review", "awaiting_human_review", "safety_review")
+
+    if confirmed_spam and not any(reason != "security_risk_detected" for reason in reasons):
         return completed("spam", "resolved", "fast_route")
+    flagged_categories = positive_safety_categories(safety_evaluations)
+    if flagged_categories:
+        result.update(
+            proposed_department="Customer Service",
+            reasons=list(dict.fromkeys([*result["reasons"], SAFETY_ALERT_REASON])),
+            follow_up=False,
+            safety_alert={
+                "active": True,
+                "reason": SAFETY_ALERT_REASON,
+                "message": SAFETY_ALERT_MESSAGE,
+                "categories": flagged_categories,
+            },
+            safety_block_automation=True,
+        )
+        return completed("customer_service", "safety_alert", "safety_override")
     if reasons:
         blocked = (
-            decision.security_status == "risk_detected"
-            or bool(decision.security_events)
-            or (gap is not None and gap.recommended_next_action == "block_for_security")
+            security_detected
+            or security_block
         )
         state = "blocked" if blocked else "follow_up_draft_ready" if result["follow_up"] else "awaiting_human_review"
         path = "security_review" if blocked or "security_check_unavailable" in reasons else "human_review"
-        return completed("human_review", state, path)
+        return completed("security_review" if blocked else "human_review", state, path)
     if decision.department == "None":
         return completed("irrelevant", "resolved", "fast_route")
     path = "enriched_route" if reassessment.get("accepted") else "fast_route"

@@ -86,11 +86,11 @@ class FoundryClient:
                 json=body,
                 timeout=self.timeout,
             )
+            if response.status_code == 429:
+                self.rate_limit_retries += 1
             if response.status_code not in (429, 500, 502, 503, 504) or attempt == MAX_HTTP_RETRIES:
                 return response
             self.http_retries += 1
-            if response.status_code == 429:
-                self.rate_limit_retries += 1
             try:
                 delay = float(response.headers.get("Retry-After", ""))
             except ValueError:

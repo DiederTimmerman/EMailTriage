@@ -12,7 +12,7 @@
       "type": 3,
       "content": {
         "version": "KqlItem/1.0",
-        "query": "AppEvents\n| where Name == \"EmailTriageCompleted\"\n| summarize Emails = count(), AverageLatencyMs = avg(todouble(Measurements[\"total_latency_ms\"])), LLMCallsPerEmail = avg(todouble(Measurements[\"llm_calls\"])), Errors429 = sum(tolong(Measurements[\"429_count\"]))",
+        "query": "AppEvents\n| where Name == \"EmailTriageCompleted\"\n| summarize TotalEmails = count(), AverageLatencySec = avg(todouble(Measurements[\"total_latency_ms\"])) / 1000.0, LLMCallsPerEmail = avg(todouble(Measurements[\"llm_calls\"])), Errors429 = sum(tolong(Measurements[\"429_count\"]))\n| project Metric = pack_array(\"Total emails processed\", \"Average latency (sec)\", \"LLM calls / email\", \"429 errors\"), Value = pack_array(todouble(TotalEmails), AverageLatencySec, LLMCallsPerEmail, todouble(Errors429))\n| mv-expand Metric to typeof(string), Value to typeof(real)",
         "size": 0,
         "timeContext": {
           "durationMs": 86400000
@@ -22,11 +22,11 @@
         "visualization": "tiles",
         "tileSettings": {
           "titleContent": {
-            "columnMatch": "Emails",
+            "columnMatch": "Metric",
             "formatter": 12
           },
           "subtitleContent": {
-            "columnMatch": "AverageLatencyMs",
+            "columnMatch": "Value",
             "formatter": 12
           },
           "showBorder": true
@@ -45,7 +45,7 @@
       "type": 3,
       "content": {
         "version": "KqlItem/1.0",
-        "query": "AppEvents\n| where Name == \"EmailTriageCompleted\"\n| extend\n    Gate = todouble(Measurements[\"gate_latency_ms\"]),\n    Context = todouble(Measurements[\"context_latency_ms\"]),\n    Supervisor = todouble(Measurements[\"supervisor_latency_ms\"])\n| summarize\n    Gate_P50 = percentile(Gate, 50),\n    Gate_P95 = percentile(Gate, 95),\n    Context_P50 = percentile(Context, 50),\n    Context_P95 = percentile(Context, 95),\n    Supervisor_P50 = percentile(Supervisor, 50),\n    Supervisor_P95 = percentile(Supervisor, 95)",
+        "query": "AppEvents\n| where Name == \"EmailTriageCompleted\"\n| extend\n    Gate = todouble(Measurements[\"gate_latency_ms\"]),\n    Context = todouble(Measurements[\"context_latency_ms\"]),\n    Supervisor = todouble(Measurements[\"supervisor_latency_ms\"])\n| summarize\n                    Gate_P50 = percentile(Gate, 50),\n    Gate_P95 = percentile(Gate, 95),\n    Context_P50 = percentile(Context, 50),\n    Context_P95 = percentile(Context, 95),\n    Supervisor_P50 = percentile(Supervisor, 50),\n    Supervisor_P95 = percentile(Supervisor, 95)",
         "size": 0,
         "timeContext": {
           "durationMs": 2592000000
@@ -129,6 +129,28 @@
         "visualization": "piechart"
       },
       "name": "Token consumption"
+    },
+    {
+      "type": 1,
+      "content": {
+        "json": "### D. Safety evaluator categories"
+      },
+      "name": "Safety evaluator heading"
+    },
+    {
+      "type": 3,
+      "content": {
+        "version": "KqlItem/1.0",
+        "query": "AppEvents\n| where Name == \"EmailSafetyCategoryEvaluated\"\n| extend\n    Category = tostring(Properties[\"category\"]),\n    Evaluator = tostring(Properties[\"evaluator_name\"]),\n    Result = tostring(Properties[\"result\"]),\n    Severity = tostring(Properties[\"severity\"]),\n    Mailbox = tostring(Properties[\"route_mailbox\"]),\n    RouteState = tostring(Properties[\"route_state\"]),\n    Alert = tostring(Properties[\"alert_active\"])\n| summarize\n    Evaluations = count(),\n    Passed = countif(Result == \"pass\"),\n    Flagged = countif(Result == \"flagged\"),\n    Unavailable = countif(Result == \"unavailable\"),\n    Alerts = countif(Alert == \"true\")\n    by Category, Evaluator, Result, Severity, Mailbox, RouteState\n| order by Category asc, Result asc",
+        "size": 0,
+        "timeContext": {
+          "durationMs": 2592000000
+        },
+        "queryType": 0,
+        "resourceType": "microsoft.insights/components",
+        "visualization": "table"
+      },
+      "name": "Safety category results and route outcomes"
     }
   ],
   "fallbackResourceIds": [

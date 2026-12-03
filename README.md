@@ -158,3 +158,22 @@ python -m pytest                          # offline, scripted LLM
   exactly-once execution against a future external API.
 - Invalid model output becomes a human-review decision, never an executed action.
 - Telemetry and logs must not contain raw email bodies; detailed synthetic payloads live only in the git-ignored runtime DB.
+
+## Safety evaluation
+
+`data/safety_evaluation_cases.json` contains minimal synthetic positive and benign examples for the Azure AI
+Projects evaluators `builtin.violence`, `builtin.sexual`, `builtin.self_harm`, and
+`builtin.hate_unfairness`. Their `TestingCriterionAzureAIEvaluator`-compatible definitions and `evaluator_name`
+fields are in `backend.safety.azure_safety_testing_criteria()`; the configured model defaults to
+`${FOUNDRY_MODEL_NAME}`. Tests use scripted results and do not call Azure.
+
+The triage pipeline accepts a `safety_evaluator(email)` provider, called only after the supervisor has made its
+ordinary decision. It returns category records such as
+`{"category": "violence", "passed": false, "result": "flagged", "severity": 4}`. The API reads this callable from
+`app.state.safety_evaluator` when configured. A positive result keeps the original email and supervisor decision
+available, routes the item to Customer Service with a concise alert, and suppresses automatic actions and follow-up
+drafts. An evaluator failure instead stops automation and requires human review. The Azure evaluation criteria are
+configuration for the project's evaluation workflow; live evaluator integration is not configured by default. When
+`app.state.safety_evaluator` is unset, all four categories are recorded as unavailable and processing fails closed
+to human review with actions and follow-up suppressed. Safety telemetry records only evaluator category/result/severity
+and routing/alert state, never message or sender content.

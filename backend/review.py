@@ -31,9 +31,10 @@ def _address(sender: str) -> str:
 
 
 def enqueue(storage: Storage, run_id: str, test_id: str | None, email: IncomingEmail, decision: FinalDecision,
-            policy: dict, decision_source: str, reassessment: dict | None = None) -> dict:
+            policy: dict, decision_source: str, reassessment: dict | None = None,
+            safety_evaluations: list[dict] | None = None) -> dict:
     """Route the decision to a mailbox and create the follow-up draft in the Outbox when the gap analysis asks for it."""
-    routing = route_decision(decision, policy, decision_source, reassessment)
+    routing = route_decision(decision, policy, decision_source, reassessment, safety_evaluations)
     outbox_id = None
     gap = effective_gap(decision)
     if routing["follow_up"]:
@@ -84,8 +85,8 @@ def apply_review_action(storage: Storage, message_id: str, action: str, policy: 
     item = storage.get_queue_item(message_id)
     if item is None:
         raise ReviewError("Queue item not found", 404)
-    if item["mailbox"] != "human_review":
-        raise ReviewError("Item is not in the human review queue", 409)
+    if item["mailbox"] not in {"human_review", "security_review"}:
+        raise ReviewError("Item is not in a review queue", 409)
     if action not in REVIEW_ACTIONS:
         raise ReviewError(f"Unsupported review action: {action}", 400)
 

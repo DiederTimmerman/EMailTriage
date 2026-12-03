@@ -1,6 +1,7 @@
 """Operations dashboard: KPIs -> queue -> decision workspace -> audit trail. Agent internals sit behind diagnostics."""
 import html
 import os
+import re
 from datetime import date, datetime
 
 import pandas as pd
@@ -16,6 +17,7 @@ DEPARTMENTS = ["Logistics", "Finance", "Customer Service", "Repairs", "Sales", "
 MENU = {
     "inbox": ("📥 Inbox", "inbox"),
     "human_review": ("🧑‍💼 Human review", "human_review"),
+    "security_review": ("🔒 Security review", "security_review"),
     "follow_up": ("❓ Follow-up", "follow_up"),
     "spam": ("🛡️ Spam", "spam"),
     "irrelevant": ("➖ Irrelevant", "irrelevant"),
@@ -44,7 +46,12 @@ REASON_LABEL = {
     "identity_or_authorization_failure": "Identity not verified",
     "human_review_required": "Flagged for review", "conflicting_information": "Conflicting information",
     "backend_fallback": "No usable AI decision",
+    "harmful_or_abusive_intent_detected": "Potential harmful or abusive intent detected",
+    "safety_evaluation_unavailable": "Safety screening unavailable",
+    "security_risk_detected": "Backend security risk detected",
+    "security_check_unavailable": "Backend security check unavailable",
 }
+SECURITY_REASONS = {"security_risk_detected", "security_check_unavailable"}
 ORDER_TOOLS, INVOICE_TOOLS, CASE_TOOLS = {"get_order", "search_orders"}, {"get_invoice", "find_invoice_by_purchase_order"}, \
     {"get_case", "list_customer_cases"}
 
@@ -52,29 +59,35 @@ st.set_page_config(page_title="AI Email Operations Center", layout="wide")
 st.markdown(
     """
 <style>
+:root {
+  --app-panel-bg: color-mix(in srgb, var(--background-color, #ffffff) 92%, var(--text-color, #202124));
+  --app-panel-border: color-mix(in srgb, var(--text-color, #202124) 18%, transparent);
+}
 section[data-testid="stSidebar"] {background:#0b1f4d;}
 section[data-testid="stSidebar"] * {color:#e6ecff !important;}
+div[data-testid="stVerticalBlockBorderWrapper"],
+div[data-testid="stPopoverBody"] {background:var(--app-panel-bg);border-color:var(--app-panel-border)}
 .badge{display:inline-block;padding:2px 10px;border-radius:6px;border:1px solid;font-size:.8rem;margin-left:8px}
 .b-green{color:#0f766e;border-color:#0f766e}.b-blue{color:#1d4ed8;border-color:#1d4ed8}
-.kpi{border:1px solid #e5e7eb;border-radius:10px;padding:12px 16px;background:#fff;border-top:4px solid var(--c)}
-.kpi .lbl{color:#6b7280;font-size:.8rem;text-transform:uppercase;letter-spacing:.03em}
-.kpi .num{font-size:1.9rem;font-weight:700;line-height:1.1;color:#111827}.kpi .sub{color:#6b7280;font-size:.8rem}
-.tile{border:1px solid #e5e7eb;border-radius:8px;padding:8px 12px;background:#f9fafb}
-.tile .lbl{color:#6b7280;font-size:.72rem;text-transform:uppercase}.tile .val{font-weight:700;font-size:1.05rem}
+.kpi{border:1px solid var(--app-panel-border);border-radius:10px;padding:12px 16px;background:var(--app-panel-bg);border-top:4px solid var(--c)}
+.kpi .lbl{color:var(--text-color);opacity:.75;font-size:.8rem;text-transform:uppercase;letter-spacing:.03em}
+.kpi .num{font-size:1.9rem;font-weight:700;line-height:1.1;color:var(--text-color)}.kpi .sub{color:var(--text-color);opacity:.8;font-size:.8rem}
+.tile{border:1px solid var(--app-panel-border);border-radius:8px;padding:8px 12px;background:var(--app-panel-bg)}
+.tile .lbl{color:var(--text-color);opacity:.75;font-size:.72rem;text-transform:uppercase}.tile .val{color:var(--text-color);font-weight:700;font-size:1.05rem}
 .conf{display:inline-block;padding:2px 10px;border-radius:999px;font-weight:700;font-size:.9rem;color:#fff}
 .c-green{background:#16a34a}.c-yellow{background:#d97706}.c-red{background:#dc2626}
-.tl{border-left:3px solid #e5e7eb;margin-left:10px;padding-left:14px}
+.tl{border-left:3px solid var(--app-panel-border);margin-left:10px;padding-left:14px}
 .tl .st{position:relative;padding:3px 0 9px 0;font-size:.9rem}
 .tl .st:before{content:"";position:absolute;left:-23px;top:7px;width:11px;height:11px;border-radius:50%;background:var(--c)}
 .tl .ok{--c:#16a34a}.tl .warn{--c:#d97706}.tl .bad{--c:#dc2626}.tl .muted{--c:#9ca3af}
-.ev{padding:4px 0;border-bottom:1px solid #f1f5f9;font-size:.9rem}.ev span{color:#6b7280}
+.ev{padding:4px 0;border-bottom:1px solid var(--app-panel-border);font-size:.9rem}.ev span{color:var(--text-color);opacity:.8}
 .bar{display:flex;align-items:center;gap:8px;margin:4px 0;font-size:.85rem}
-.bar .name{width:210px;color:#374151}.bar .fill{height:18px;border-radius:4px;background:var(--c)}
-.bar .n{font-weight:700;color:#111827}
-.kv{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #f1f5f9}
+.bar .name{width:210px;color:var(--text-color);opacity:.85}.bar .fill{height:18px;border-radius:4px;background:var(--c)}
+.bar .n{font-weight:700;color:var(--text-color)}
+.kv{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--app-panel-border)}
 .trace{width:100%;border-collapse:collapse;font-size:.85rem}
-.trace th{text-align:left;color:#374151;border-bottom:1px solid #e5e7eb;padding:6px 8px}
-.trace td{padding:6px 8px;border-bottom:1px solid #f1f5f9}
+.trace th{text-align:left;color:var(--text-color);border-bottom:1px solid var(--app-panel-border);padding:6px 8px}
+.trace td{padding:6px 8px;border-bottom:1px solid var(--app-panel-border)}
 .sdot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
 .sdot.ok{background:#16a34a}.sdot.bad{background:#dc2626}
 [data-testid="stMain"] div[data-testid="stButton"] button{justify-content:flex-start !important;text-align:left !important}
@@ -101,6 +114,16 @@ def api(method: str, path: str, **kwargs):
 
 def label_of(text):
     return str(text).replace("_", " ").capitalize()
+
+
+def summary_for_display(value):
+    summary = str(value or "").strip()
+    summary = re.sub(
+        r"(?i)context changed the provisional recommendation:\s*(?:yes|no)?\s*[.;,:—-]?\s*",
+        "",
+        summary,
+    ).strip()
+    return summary or "Decision summary unavailable."
 
 
 def fmt_dt(value):
@@ -137,9 +160,54 @@ def mailbox_of(email_row) -> str:
     return entry["mailbox"] if entry else "inbox"
 
 
+def is_security_review_item(email_row) -> bool:
+    entry = queue.get(email_row["message_id"])
+    if not entry or entry.get("mailbox") == "spam":
+        return False
+    routing = entry.get("routing") or {}
+    reasons = set(entry.get("reasons") or []) | set(routing.get("reasons") or [])
+    signal = security_signal(entry)
+    return (
+        entry.get("mailbox") == "security_review"
+        or routing.get("routing_path") == "security_review"
+        or bool(reasons & SECURITY_REASONS)
+        or signal["active"]
+        or signal["unavailable"]
+    )
+
+
+def security_signal(entry) -> dict:
+    routing = (entry or {}).get("routing") or {}
+    reasons = list(dict.fromkeys([
+        *((entry or {}).get("reasons") or []),
+        *(routing.get("reasons") or []),
+    ]))
+    status = routing.get("security_status") or (entry or {}).get("security_status")
+    events = routing.get("security_events") or (entry or {}).get("security_events") or []
+    active = "security_risk_detected" in reasons or status == "risk_detected" or bool(events)
+    unavailable = (
+        "security_check_unavailable" in reasons
+        or status in {"unavailable", "failed"}
+    )
+    return {
+        "active": active,
+        "unavailable": unavailable and not active,
+        "reasons": [reason for reason in reasons if reason in SECURITY_REASONS],
+        "status": status,
+        "events": events,
+    }
+
+
 def members(folder: str) -> list[dict]:
     if folder == "outbox":
         return [e for e in emails if e["message_id"] in outbox_by_message]
+    if folder == "security_review":
+        return [e for e in emails if is_security_review_item(e)]
+    if folder == "human_review":
+        return [
+            e for e in emails
+            if mailbox_of(e) == "human_review" and not is_security_review_item(e)
+        ]
     return [e for e in emails if mailbox_of(e) == MENU[folder][1]]
 
 
@@ -218,7 +286,21 @@ def timeline(run, decision, entry):
     steps.append(("ok", f"Department and priority set: {decision['department']}, {decision['priority']}"))
     steps.append(("ok", f"Action selected: {ACTION_LABEL.get(decision['action'], label_of(decision['action']))}"))
     if entry:
-        steps.append(("warn" if entry["mailbox"] == "human_review" else "ok",
+        alert = (entry.get("routing") or {}).get("safety_alert") or {}
+        signal = security_signal(entry)
+        if signal["active"]:
+            reasons = ", ".join(REASON_LABEL.get(reason, label_of(reason)) for reason in signal["reasons"])
+            suffix = f": {reasons}" if reasons else ""
+            steps.append(("warn", f"Backend security signal detected{suffix}"))
+        elif signal["unavailable"]:
+            steps.append(("warn", "Backend security check unavailable; review required"))
+        if alert.get("active"):
+            categories = ", ".join(label_of(category) for category in alert.get("categories", []))
+            suffix = f" ({categories})" if categories else ""
+            steps.append(("warn", f"Safety alert: harmful or abusive intent detected{suffix}"))
+        elif alert.get("required"):
+            steps.append(("warn", "Safety screening unavailable; manual review required"))
+        steps.append(("warn" if entry["mailbox"] in {"human_review", "security_review"} else "ok",
                       f"{label_of(entry['mailbox'])} · {label_of(entry['state'])}"))
     return steps
 
@@ -333,10 +415,23 @@ with tab_work:
                         icon, first, second = "✉️", f"**{sender}**", f"**{e['subject']}**"
                     else:
                         risk = risk_of.get(e["message_id"])
-                        icon = RISK[risk["tier"]][0] if risk else "📧"
+                        alert = (entry.get("routing") or {}).get("safety_alert") or {}
+                        signal = security_signal(entry)
+                        icon = (
+                            "🔒" if ss.folder == "security_review"
+                            else "⚠️" if alert.get("active") or signal["active"]
+                            else RISK[risk["tier"]][0] if risk else "📧"
+                        )
                         first, second = sender, e["subject"]
                         if ss.folder != "inbox":
                             second += f" · {label_of(entry['state'])}"
+                        if ss.folder == "security_review":
+                            reason = (
+                                "Backend security signal detected" if signal["active"]
+                                else "Security check unavailable" if signal["unavailable"]
+                                else "Security review required"
+                            )
+                            second += f" · {reason}"
                     if st.button(f"{icon} {first} · {fmt_dt(e.get('received_at'))}\n\n{second}",
                                  key=f"pick-{e['id']}", width="stretch",
                                  type="primary" if e["id"] == ss.selected else "secondary"):
@@ -347,6 +442,14 @@ with tab_work:
     run = run_for(ss.selected)
     entry = queue.get(email["message_id"])
     decision = (run or {}).get("decision")
+    detail_info = None
+    detail_status = None
+    if entry:
+        detail_resp = api("GET", f"/queue/{entry['message_id']}")
+        detail_status = detail_resp.status_code
+        if detail_resp.ok:
+            detail_info = detail_resp.json()
+    review_context = (detail_info or {}).get("review_context")
 
     with work_col:
         with st.container(border=True):
@@ -363,8 +466,76 @@ with tab_work:
                     ss.results[ss.selected] = response.json()
                     st.rerun()
 
+        signal = security_signal(entry)
+        if signal["active"]:
+            reasons = ", ".join(
+                REASON_LABEL.get(reason, label_of(reason)) for reason in signal["reasons"]
+            )
+            status = f" (status: {label_of(signal['status'])})" if signal["status"] else ""
+            detail = f" Backend reason: {reasons}." if reasons else ""
+            if signal["events"]:
+                detail += f" {len(signal['events'])} backend security event(s) reported."
+            st.error(f"🔒 Backend security signal detected{status}.{detail}")
+        elif signal["unavailable"]:
+            reasons = ", ".join(
+                REASON_LABEL.get(reason, label_of(reason)) for reason in signal["reasons"]
+            )
+            detail = f" Backend reason: {reasons}." if reasons else ""
+            st.warning(f"🔒 Backend security check unavailable; manual review is required.{detail}")
+        elif is_security_review_item(email):
+            st.warning("🔒 Security review required by backend routing; no active detection signal was reported.")
+
+        alert = (entry.get("routing") or {}).get("safety_alert") if entry else None
+        if alert:
+            if alert.get("active"):
+                st.error(alert["message"])
+                categories = ", ".join(label_of(category) for category in alert.get("categories", []))
+                if categories:
+                    st.caption(f"Evaluator categories: {categories}. No automated action or follow-up was created.")
+            elif alert.get("required"):
+                st.warning(alert["message"])
+
         left, right = st.columns([1, 1.25])
         with left:
+            with st.popover("👤 Customer, order & case details", use_container_width=True):
+                if not entry:
+                    st.caption("Process the email to request backend-verified customer context.")
+                elif detail_info is None:
+                    st.warning(f"Customer and related records are unavailable (queue details returned {detail_status}).")
+                elif not review_context:
+                    st.warning("Customer and related records are unavailable for this queue item.")
+                else:
+                    identity = review_context.get("identity") or {}
+                    if identity.get("status") != "verified":
+                        status = identity.get("status")
+                        detail = f" (status: {html.escape(str(status))})" if status else ""
+                        st.warning(f"Sender identity is not verified{detail}; customer-scoped records are not shown.")
+                    else:
+                        st.success("Sender identity verified by the backend.")
+                        customer = review_context.get("customer")
+                        st.markdown("**Customer information**")
+                        if customer:
+                            st.json(customer)
+                        else:
+                            st.info("Identity verified, but customer information is unavailable.")
+
+                        st.markdown("**Order information**")
+                        order = review_context.get("order")
+                        if order:
+                            st.json(order)
+                        else:
+                            st.caption("No customer-scoped order details are available for this email.")
+
+                        st.markdown("**Case history**")
+                        cases = review_context.get("cases")
+                        if cases is None:
+                            st.caption("Case history is unavailable.")
+                        elif cases:
+                            for index, case in enumerate(cases, 1):
+                                st.markdown(f"**Case {index}**")
+                                st.json(case)
+                        else:
+                            st.caption("No customer-scoped cases were returned.")
             with st.container(border=True):
                 st.markdown("**Original email**")
                 with st.container(height=230, border=False):
@@ -388,31 +559,54 @@ with tab_work:
                     st.warning(f"No usable AI decision ({run.get('fallback_reason')}): the backend routed this to a human.")
                 with st.container(border=True):
                     st.markdown("**AI summary**")
-                    st.write(decision["decision_reason"])
+                    st.write(summary_for_display(decision.get("decision_reason")))
                     for fact in decision.get("verified_facts", [])[:4]:
                         st.markdown(f"- {fact}")
                     st.markdown(f"**Recommended action:** {ACTION_LABEL.get(decision['action'], label_of(decision['action']))}")
                 with st.container(border=True):
                     st.markdown("**Decision**")
                     prio = decision["priority"]
-                    review_needed = bool(entry and entry["mailbox"] == "human_review")
+                    safety_alert = (entry.get("routing") or {}).get("safety_alert") if entry else None
+                    review_needed = bool(
+                        entry
+                        and (
+                            entry.get("mailbox") in {"human_review", "security_review"}
+                            or is_security_review_item(email)
+                            or (safety_alert and (safety_alert.get("active") or safety_alert.get("required")))
+                        )
+                    )
+                    in_review_queue = bool(
+                        entry and (
+                            entry.get("mailbox") in {"human_review", "security_review"}
+                            or is_security_review_item(email)
+                        )
+                    )
+                    if in_review_queue:
+                        destination = entry.get("proposed_department") or "Not assigned"
+                    else:
+                        destination = decision["department"]
                     tiles = [
-                        ("Department", f"{CATEGORY_ICON.get(decision['department'], '')} {decision['department']}"),
+                        ("Proposed department" if in_review_queue else "Department",
+                         f"{CATEGORY_ICON.get(destination, '')} {destination}"),
                         ("Priority", f"{PRIORITY_ICON.get(prio, '')} {prio}"),
                         ("Confidence", confidence_badge(decision.get("confidence"))),
                         ("Review needed", "⚠ Yes" if review_needed else "✓ No"),
                     ]
                     for col, (label, value) in zip(st.columns(4), tiles):
-                        col.markdown(f'<div class="tile"><div class="lbl">{label}</div><div class="val">{value}</div></div>',
+                        safe_value = value if label == "Confidence" else html.escape(str(value))
+                        col.markdown(f'<div class="tile"><div class="lbl">{html.escape(label)}</div>'
+                                     f'<div class="val">{safe_value}</div></div>',
                                      unsafe_allow_html=True)
                     st.caption(f"🟢 ≥{HIGH_CONFIDENCE:.0%} high · 🟡 {threshold:.0%}–{HIGH_CONFIDENCE:.0%} medium · "
                                f"🔴 <{threshold:.0%} a human must review")
                     if review_needed:
                         why = ", ".join(REASON_LABEL.get(r, label_of(r)) for r in entry.get("reasons", []))
                         risk = risk_of.get(email["message_id"])
-                        st.markdown(f"**Why review:** {why or 'not specified'}")
+                        why_label = "Security review reason" if is_security_review_item(email) else "Why review"
+                        st.markdown(f"**{why_label}:** {html.escape(why or 'not specified')}")
                         if risk:
-                            st.markdown(f"**Risk:** {RISK[risk['tier']][0]} {RISK[risk['tier']][1]} — {risk['why']}")
+                            st.markdown(f"**Risk:** {RISK[risk['tier']][0]} {RISK[risk['tier']][1]} — "
+                                        f"{html.escape(str(risk['why']))}")
                 with st.container(border=True):
                     st.markdown("**Evidence used**")
                     st.markdown("".join(
@@ -423,31 +617,11 @@ with tab_work:
         if entry and entry["mailbox"] == "human_review":
             with st.container(border=True):
                 st.markdown("### 🧑‍💼 Human review actions")
-                detail_resp = api("GET", f"/queue/{entry['message_id']}")
-                info = detail_resp.json() if detail_resp.ok else {}
-                ctx = info.get("review_context") or {}
+                info = detail_info or {}
                 dec = info.get("decision") or {}
-                identity = ctx.get("identity") or {}
-                customer = ctx.get("customer")
                 gap = dec.get("gap_analysis") or {}
-                ids = {"Customer ID": identity.get("customer_id") or dec.get("customer_id"),
-                       "Case ID": dec.get("case_id"), "Order ID": dec.get("order_id"),
-                       "Proposed department": entry.get("proposed_department")}
-                st.markdown("".join(f'<div class="kv"><span>{k}</span><b>{v or "—"}</b></div>' for k, v in ids.items()),
-                            unsafe_allow_html=True)
                 if gap.get("missing_information"):
                     st.markdown("**Missing information:** " + ", ".join(gap["missing_information"]))
-                if customer:
-                    st.markdown(f"**Customer:** {customer.get('name', '')} · {customer.get('email', '')} · "
-                                f"{customer.get('phone', 'no phone')}")
-                else:
-                    st.caption("Sender identity is not verified: no customer data shown.")
-                if ctx.get("order"):
-                    with st.expander("Order history"):
-                        st.json(ctx["order"])
-                if ctx.get("cases"):
-                    with st.expander(f"Case history ({len(ctx['cases'])})"):
-                        st.json(ctx["cases"])
 
                 key = entry["message_id"]
                 c1, c2 = st.columns(2)

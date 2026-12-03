@@ -20,6 +20,7 @@ load_dotenv()
 setup_tracing()
 
 app = FastAPI(title="Email Operations Mock Tools API")
+app.state.safety_evaluator = None
 
 
 class ReviewBody(BaseModel):
@@ -57,7 +58,12 @@ def process(test_id: str, reset: bool = False):
         raise HTTPException(503, detail=str(error))
     if reset:
         (RUNTIME_DIR / "prototype_maf.db").unlink(missing_ok=True)
-    return process_email(case, client, default_storage())
+    return process_email(
+        case,
+        client,
+        default_storage(),
+        safety_evaluator=getattr(app.state, "safety_evaluator", None),
+    )
 
 
 @app.get("/runs/{run_id}")

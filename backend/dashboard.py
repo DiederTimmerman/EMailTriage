@@ -28,9 +28,11 @@ def risk_for(item: dict, decision: dict | None) -> tuple[str, str]:
     """Return (tier, why). High: security, identity, urgent priority or no AI decision. Medium: uncertainty."""
     reasons = set(item.get("reasons") or [])
     decision = decision or {}
+    if item.get("mailbox") == "security_review":
+        return "high", "Security review required"
     if "backend_fallback" in reasons or not decision:
         return "high", "No usable AI decision"
-    if decision.get("security_events"):
+    if decision.get("security_events") or decision.get("security_status") in {"risk_detected", "unavailable", "failed"}:
         return "high", "Security signal detected"
     if "identity_or_authorization_failure" in reasons:
         return "high", "Sender identity or authorization not verified"
@@ -38,7 +40,7 @@ def risk_for(item: dict, decision: dict | None) -> tuple[str, str]:
         return "high", f"{decision['priority']} priority"
     if "conflicting_information" in reasons:
         return "medium", "Sources conflict"
-    if "low_confidence" in reasons:
+    if {"low_confidence", "medium_confidence_unresolved"} & reasons:
         return "medium", "Low confidence"
     if "missing_information" in reasons:
         return "medium", "Information missing"
@@ -55,16 +57,18 @@ def build_summary(storage: Storage, total_emails: int, policy: dict) -> dict:
     runs = {i["message_id"]: storage.get_run(i["run_id"]) for i in items}
 
     review = [i for i in items if i["mailbox"] == "human_review"]
+    security_review = [i for i in items if i["mailbox"] == "security_review"]
+    needs_review = review + security_review
     risk, risk_counts = {}, Counter()
-    for item in review:
+    for item in needs_review:
         decision = (runs[item["message_id"]] or {}).get("decision")
         tier, why = risk_for(item, decision)
         risk[item["message_id"]] = {"tier": tier, "why": why}
         risk_counts[tier] += 1
 
-    reasons = Counter(r for i in review for r in i.get("reasons", []))
+    reasons = Counter(r for i in needs_review for r in i.get("reasons", []))
     missing = Counter()
-    for item in review:
+    for item in needs_review:
         gap = ((runs[item["message_id"]] or {}).get("decision") or {}).get("gap_analysis") or {}
         missing.update(m.strip().lower() for m in gap.get("missing_information", []))
 
@@ -86,6 +90,7 @@ def build_summary(storage: Storage, total_emails: int, policy: dict) -> dict:
             "inbox": total_emails,
             "processed": len(items),
             "human_review": len(review),
+            "security_review": len(security_review),
             "drafts_awaiting_approval": len(pending_drafts),
             "avg_processing_seconds": round(sum(latencies) / len(latencies) / 1000, 1) if latencies else None,
             "automation_rate": round(len(auto) / len(items), 3) if items else None,
@@ -101,6 +106,7 @@ def build_summary(storage: Storage, total_emails: int, policy: dict) -> dict:
             {"step": "Classified", "count": classified},
             {"step": "Routed automatically", "count": len(auto)},
             {"step": "Needs human review", "count": len(review)},
+            {"step": "Needs security review", "count": len(security_review)},
             {"step": "Follow-up drafted", "count": len(drafts)},
         ],
     }

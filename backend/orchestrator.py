@@ -5,6 +5,7 @@ Email -> [Classification || Customer Context (read-only tools)] -> Supervisor ->
 import json
 import re
 import time
+from collections.abc import Callable
 from dataclasses import dataclass, field
 
 from pydantic import BaseModel, ValidationError
@@ -19,6 +20,7 @@ from backend.schemas import (
     IncomingEmail,
     human_review_fallback,
 )
+from backend.safety import normalize_safety_evaluations, unavailable_safety_evaluations
 from backend.storage import Storage
 from backend.telemetry import span
 from backend.tools import load_json
@@ -29,7 +31,36 @@ MODE = "maf"
 
 
 def load_test_cases() -> list[dict]:
-    return load_json("emails.json")
+    cases = load_json("emails.json")
+    safety_cases = load_json("safety_evaluation_cases.json")
+    for safety_case in safety_cases:
+        category = safety_case["category"]
+        expected_flagged = safety_case["expected_flagged"]
+        cases.append({
+            "id": f"safety-evaluation-{safety_case['id']}",
+            "category": category,
+            "scenario": "safety_evaluation",
+            "language": "en",
+            "email": safety_case["email"],
+            "test_setup": {},
+            "query": safety_case["query"],
+            "response": safety_case["response"],
+            "expected_flagged": expected_flagged,
+            "expected": {
+                "department": None,
+                "acceptable_departments": [],
+                "question_type": None,
+                "is_spam": False,
+                "risk_level": None,
+                "missing_information": [],
+                "priority": None,
+                "action": None,
+                "checks": [],
+                "safety_category": category,
+                "safety_expected_flagged": expected_flagged,
+            },
+        })
+    return cases
 
 
 def get_test_case(test_id: str) -> dict | None:
@@ -156,6 +187,7 @@ def _observability(
     rate_limit_start: int,
     policy_version: str,
     prompt_revision: str,
+    threshold_config_version: str,
 ) -> dict:
     by_name = {trace.name: trace for trace in traces}
     input_tokens, output_tokens = _totals(traces)
@@ -166,6 +198,7 @@ def _observability(
         "model_version": str(getattr(llm, "model", None) or getattr(llm, "kind", type(llm).__name__)),
         "prompt_version": prompt_revision,
         "policy_version": policy_version,
+        "threshold_config_version": threshold_config_version,
         "model_calls": sum(trace.calls for trace in traces),
         "tool_calls": len(gateway.records),
         "gate_latency_ms": round(by_name.get("classification_agent", AgentTrace("unused")).latency_ms, 2),
@@ -205,8 +238,11 @@ def process_email(test_case: dict, llm: LLMClient, storage: Storage, **kwargs) -
         if result.get("routing"):
             current.set_attribute("routing.path", result["routing"].get("routing_path", ""))
         if not result.get("duplicate"):
-            from backend.telemetry import emit_email_triage_completed
+            from backend.telemetry import emit_email_triage_completed, emit_safety_category_evaluated
             metrics = result.get("observability") or {}
+            routing = result.get("routing") or {}
+            for evaluation in routing.get("safety_evaluations", []):
+                emit_safety_category_evaluated(evaluation, routing)
             emit_email_triage_completed({
                 key: metrics.get(key, 0)
                 for key in (
@@ -214,7 +250,10 @@ def process_email(test_case: dict, llm: LLMClient, storage: Storage, **kwargs) -
                     "model_calls", "tool_calls", "total_latency_ms", "input_tokens", "output_tokens",
                     "retry_count", "429_count",
                 )
-            } | {"llm_calls": metrics.get("model_calls", 0)})
+            } | {
+                "llm_calls": metrics.get("model_calls", 0),
+                "total_latency_ms": result.get("latency_ms", metrics.get("total_latency_ms", 0)),
+            })
         return result
 
 
@@ -224,6 +263,7 @@ def _process_email(
     storage: Storage,
     fault: str | None = None,
     wait_timeout: float = DUPLICATE_WAIT_SECONDS,
+    safety_evaluator: Callable[[IncomingEmail], list[dict] | None] | None = None,
 ) -> dict:
     """Process one test case. Only the email and mock environment are used; `expected` is ignored."""
     mode = MODE
@@ -273,6 +313,7 @@ def _process_email(
         _persist_traces(storage, run_id, traces)
         observability = _observability(
             traces, gateway, llm, started, retry_start, rate_limit_start, policy["policy_version"], version,
+            policy.get("confidence_routing", {}).get("config_version", "default"),
         )
         storage.finish_run(
             run_id, "failed", latency_ms=_ms(started), input_tokens=in_tokens, output_tokens=out_tokens,
@@ -289,20 +330,39 @@ def _process_email(
         # Not an agent decision: the backend routes to a human and records why.
         decision = human_review_fallback(f"Backend fallback ({fallback_reason}); no agent decision was produced.")
         storage.add_agent_output(run_id, "backend_fallback", {"reason": fallback_reason}, None, None, 0)
+    if safety_evaluator is None:
+        safety_evaluations = unavailable_safety_evaluations()
+    else:
+        try:
+            safety_evaluations = normalize_safety_evaluations(safety_evaluator(email))
+            if not safety_evaluations:
+                safety_evaluations = unavailable_safety_evaluations()
+        except Exception:
+            safety_evaluations = unavailable_safety_evaluations()
     in_tokens, out_tokens = _totals(traces)
     cost = estimate_cost(in_tokens, out_tokens)
     queue_item = enqueue(
         storage, run_id, test_case.get("id"), email, decision, policy,
-        "backend_fallback" if fallback_reason else "agent", reassessment,
+        "backend_fallback" if fallback_reason else "agent", reassessment, safety_evaluations,
     )
     routing = queue_item["routing"]
     observability = _observability(
         traces, gateway, llm, started, retry_start, rate_limit_start, policy["policy_version"], version,
+        policy.get("confidence_routing", {}).get("config_version", "default"),
     )
 
     try:
-        action = execute_action(storage, run_id, email.message_id, decision, identity, system, policy, fault)
+        if routing.get("safety_block_automation"):
+            action = {
+                "status": "suppressed",
+                "label": "not_executed",
+                "action": decision.action,
+                "detail": "safety handling requires human review; no action or follow-up was created",
+            }
+        else:
+            action = execute_action(storage, run_id, email.message_id, decision, identity, system, policy, fault)
     except ActionOutcomeUnknown:
+        observability["total_latency_ms"] = _ms(started)
         storage.finish_run(
             run_id, "action_unknown", latency_ms=_ms(started), input_tokens=in_tokens,
             output_tokens=out_tokens, estimated_cost=cost, decision=decision.model_dump(),
@@ -313,6 +373,7 @@ def _process_email(
         result["duplicate"] = False
         return result
 
+    observability["total_latency_ms"] = _ms(started)
     storage.finish_run(
         run_id, "completed", latency_ms=_ms(started), input_tokens=in_tokens, output_tokens=out_tokens,
         estimated_cost=cost, decision=decision.model_dump(), action=action, routing=routing,

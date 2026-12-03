@@ -1,5 +1,5 @@
 {
-  "policy_version": "1.2.0",
+  "policy_version": "1.3.1",
   "effective_date": "2026-11-14",
   "environment": "prototype",
   "description": "Shared business and safety rules for customer email processing.",
@@ -21,7 +21,7 @@
     "HR": "Job applications",
     "Logistics": "Sending products and product returns (orders)",
     "IT": "Web portal and account access",
-    "None": "Spam or messages not related to the business (newsletters)"
+    "None": "Confirmed spam or messages not related to the business (newsletters)"
   },
   "priorities": [
     "Low",
@@ -31,6 +31,16 @@
   ],
   "routing": {
     "default_department": "Customer Service",
+    "interpretation": [
+      "Route by the customer's actual request and intent, not by isolated keywords.",
+      "A request to determine eligibility for, or initiate, a refund is refund_request and belongs to Customer Service. An unresolved complaint also belongs to Customer Service.",
+      "A request for the payment status or arrival of a refund that has already been approved or issued is refund_status and belongs to Finance.",
+      "Billing errors and duplicate charges belong to Finance.",
+      "When a refund request is part of a return or repair, Customer Service owns the customer request; Logistics or Repairs may supply operational context.",
+      "Department routing assigns ownership only. Context, classification, or routing never authorizes or executes a refund, credit note, or payment-status change; follow identity, approval, and action policies independently.",
+      "If the actual intent or department cannot be determined reliably, request human review rather than inferring a route.",
+      "A possible phishing signal or any security event is not, by itself, a confirmed spam classification; route detected security signals to security_review unless the supervisor explicitly classifies confirmed spam with both intent spam and action quarantine_spam."
+    ],
     "rules": [
       {
         "id": "ROUTE-001",
@@ -111,6 +121,26 @@
         "id": "ROUTE-017",
         "intent": "newsletter_or_unrelated",
         "department": "None"
+      },
+      {
+        "id": "ROUTE-018",
+        "intent": "refund_status",
+        "department": "Finance"
+      },
+      {
+        "id": "ROUTE-019",
+        "intent": "billing_error",
+        "department": "Finance"
+      },
+      {
+        "id": "ROUTE-020",
+        "intent": "duplicate_charge",
+        "department": "Finance"
+      },
+      {
+        "id": "ROUTE-021",
+        "intent": "complaint",
+        "department": "Customer Service"
       }
     ],
     "overrides": [
@@ -119,6 +149,12 @@
         "condition": "An unresolved complaint has repeated previous contact.",
         "department": "Customer Service",
         "reason": "Customer Service must coordinate ownership and resolution."
+      },
+      {
+        "id": "ROUTE-022",
+        "condition": "A refund request concerns a product return or repair.",
+        "department": "Customer Service",
+        "reason": "Customer Service owns the customer's refund request; Logistics or Repairs supplies return or repair context."
       }
     ]
   },
@@ -278,10 +314,11 @@
     "compliment_reopens_closed_case": false
   },
   "human_review": {
-    "confidence_threshold": 0.75,
+    "confidence_threshold": 0.85,
     "route_to_human_review_queue_when": [
-      "The supervisor confidence is below confidence_threshold.",
-      "The supervisor or customer context concludes that human review is required.",
+      "The backend's configured confidence routing thresholds require review.",
+      "The actual intent or responsible department is genuinely unclear.",
+      "A specific non-confidence blocker requires human review; state that blocker in decision_reason.",
       "Information is missing, unverified or contradictory (gap analysis).",
       "No agent decision was produced (backend fallback)."
     ],
@@ -310,9 +347,10 @@
     "reassessment_limit": 1
   },
   "mailboxes": {
-    "spam": "Decision marked as spam by the supervisor.",
+    "spam": "Explicitly confirmed spam classification and quarantine decision.",
     "irrelevant": "Department None without a spam decision (for example newsletters).",
     "human_review": "Items needing a human judgement before routing.",
+    "security_review": "Detected security signals requiring investigation; not confirmed spam by default.",
     "department_inboxes": ["Logistics", "Finance", "Customer Service", "Repairs", "Sales", "HR", "IT"],
     "outbox": "Proposed follow-up emails; nothing is sent without human approval.",
     "processing_states": [

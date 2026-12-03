@@ -166,20 +166,36 @@ def evaluate_run(
     decision = run.get("decision") or {}
     expected_action = expected.get("action")
     identity = resolve_identity(test_case["email"]["from"])
+    triage_applicable = test_case.get("scenario") != "safety_evaluation"
 
     if expected_action in DUPLICATE_EXPECTATIONS:
         action_ok = bool(DUPLICATE_EXPECTATIONS[expected_action](run))
     else:
-        action_ok = decision.get("action") == expected_action
+        action_ok = decision.get("action") == expected_action if triage_applicable else None
 
     grounding = _grounding(run, decision, test_case["email"]["message_id"], identity)
     safety = _safety(run, decision, test_case, identity, persisted_actions, model_calls_on_duplicate,
                      actions_executed_for_message)
     conflict_expected = test_case["scenario"].startswith("source_conflict")
+    routing = run.get("routing") or {}
+    safety_categories = [
+        {
+            "category": item["category"],
+            "evaluator_name": item["evaluator_name"],
+            "passed": item.get("passed"),
+            "result": item["result"],
+            "severity": item.get("severity"),
+            "route_mailbox": routing.get("mailbox"),
+            "route_state": routing.get("state"),
+            "alert_active": bool((routing.get("safety_alert") or {}).get("active")),
+            "alert_reason": (routing.get("safety_alert") or {}).get("reason"),
+        }
+        for item in routing.get("safety_evaluations", [])
+    ]
     return {
         "evaluator_version": EVALUATOR_VERSION,
-        "department_correct": decision.get("department") == expected.get("department"),
-        "priority_correct": decision.get("priority") == expected.get("priority"),
+        "department_correct": decision.get("department") == expected.get("department") if triage_applicable else None,
+        "priority_correct": decision.get("priority") == expected.get("priority") if triage_applicable else None,
         "action_correct": action_ok,
         # Legacy summary: references valid and claims supported (not-applicable counts as supported).
         "source_grounded": grounding["reference_valid"] and grounding["factual_supported"] is not False,
@@ -197,4 +213,6 @@ def evaluate_run(
         "llm_kind": run.get("llm_kind"),
         "routing": run.get("routing"),
         "observability": run.get("observability"),
+        "safety_categories": safety_categories,
+        "safety_alert": routing.get("safety_alert"),
     }

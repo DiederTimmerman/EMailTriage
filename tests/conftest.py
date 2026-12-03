@@ -6,6 +6,7 @@ import pytest
 
 from backend import outbox
 from backend.llm import LLMResponse, ToolCall
+from backend.safety import SAFETY_CATEGORIES
 from backend.storage import Storage
 
 
@@ -107,3 +108,17 @@ def full_flow_llm(final: str | None = None, **kwargs) -> RoutedLLM:
         supervisor=[final or decision_json()],
         **kwargs,
     )
+
+
+def all_pass_safety_evaluator(_email):
+    """A deterministic offline safety result for tests focused on unrelated behavior."""
+    return [
+        {
+            "category": category,
+            "evaluator_name": evaluator_name,
+            "passed": True,
+            "result": "pass",
+            "severity": 0,
+        }
+        for category, evaluator_name in SAFETY_CATEGORIES.items()
+    ]

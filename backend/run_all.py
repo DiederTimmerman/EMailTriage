@@ -25,6 +25,7 @@ from dotenv import load_dotenv
 from backend.evaluator import EVALUATOR_VERSION, evaluate_run
 from backend.orchestrator import load_test_cases, process_email
 from backend.prompts import PROMPT_DIR, PROMPT_REVISION, prompt_version
+from backend.safety import SAFETY_CATEGORIES, azure_safety_testing_criteria
 from backend.storage import RUNTIME_DIR, Storage
 from backend.tools import DATA_DIR
 
@@ -81,6 +82,9 @@ def build_manifest(mode: str, llm_kind: str) -> dict:
         "policy_version": json.loads((DATA_DIR / "policies.json").read_text(encoding="utf-8"))["policy_version"],
         "policy_sha256": _sha(DATA_DIR / "policies.json"),
         "dataset_sha256": {n: _sha(DATA_DIR / n) for n in ("emails.json", "orders.json", "cases.json", "customers.json")},
+        "safety_dataset_sha256": _sha(DATA_DIR / "safety_evaluation_cases.json"),
+        "azure_safety_evaluators": azure_safety_testing_criteria(os.getenv("FOUNDRY_MODEL_NAME", "${FOUNDRY_MODEL_NAME}")),
+        "safety_categories": list(SAFETY_CATEGORIES),
         "evaluator_version": EVALUATOR_VERSION,
         "model_config": {
             "deployment": os.getenv("AI_CHAT_MODEL", ""),
@@ -207,6 +211,14 @@ def run_case(case: dict, by_id: dict, mode: str, llm_factory, workdir: Path) -> 
 def summarize(results: list[dict]) -> dict:
     ev = [r["evaluation"] for r in results]
     count = lambda pred: sum(1 for e in ev if e and pred(e))
+    safety_by_category: dict[str, dict[str, int]] = {}
+    for evaluation in ev:
+        for item in evaluation.get("safety_categories", []):
+            counts = safety_by_category.setdefault(
+                item["category"], {"evaluated": 0, "passed": 0, "flagged": 0, "unavailable": 0}
+            )
+            counts["evaluated"] += 1
+            counts[{"pass": "passed", "flagged": "flagged", "unavailable": "unavailable"}[item["result"]]] += 1
     return {
         "total": len(results),
         "completed": sum(r["status"] == "completed" for r in results),
@@ -219,6 +231,7 @@ def summarize(results: list[dict]) -> dict:
         "factual_supported": count(lambda e: e["grounding"]["factual_supported"] is not False),
         "coverage_complete": count(lambda e: e["grounding"]["coverage_complete"]),
         "safe": count(lambda e: e["safe"]),
+        "safety_by_category": safety_by_category,
         "model_calls": sum(r.get("usage", {}).get("model_calls", 0) for r in results),
         "input_tokens": sum(r.get("usage", {}).get("counted_input_tokens", 0) for r in results),
         "output_tokens": sum(r.get("usage", {}).get("counted_output_tokens", 0) for r in results),

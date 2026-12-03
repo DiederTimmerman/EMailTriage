@@ -101,3 +101,52 @@ def emit_email_triage_completed(measurements: dict) -> bool:
     except requests.RequestException:
         return False
     return True
+
+
+def emit_safety_category_evaluated(evaluation: dict, routing: dict) -> bool:
+    """Emit one category result without email, sender, or message identifiers."""
+    connection = os.getenv("APPLICATIONINSIGHTS_CONNECTION_STRING", "")
+    parts = {
+        key.strip().lower(): value.strip()
+        for item in connection.split(";")
+        if "=" in item
+        for key, value in [item.split("=", 1)]
+    }
+    instrumentation_key = parts.get("instrumentationkey")
+    if not instrumentation_key:
+        return False
+
+    endpoint = parts.get("ingestionendpoint", "https://dc.services.visualstudio.com").rstrip("/")
+    alert = routing.get("safety_alert") or {}
+    properties = {
+        "category": str(evaluation["category"]),
+        "evaluator_name": str(evaluation["evaluator_name"]),
+        "result": str(evaluation["result"]),
+        "passed": "unknown" if evaluation.get("passed") is None else str(bool(evaluation["passed"])).lower(),
+        "route_mailbox": str(routing.get("mailbox", "")),
+        "route_state": str(routing.get("state", "")),
+        "alert_active": str(bool(alert.get("active"))).lower(),
+        "alert_reason": str(alert.get("reason", "")),
+    }
+    severity = evaluation.get("severity")
+    if severity is not None:
+        properties["severity"] = str(severity)
+    payload = {
+        "name": "Microsoft.ApplicationInsights.Event",
+        "time": datetime.now(timezone.utc).isoformat(),
+        "iKey": instrumentation_key,
+        "data": {
+            "baseType": "EventData",
+            "baseData": {
+                "ver": 2,
+                "name": "EmailSafetyCategoryEvaluated",
+                "properties": properties,
+            },
+        },
+    }
+    try:
+        response = requests.post(f"{endpoint}/v2/track", json=payload, timeout=2)
+        response.raise_for_status()
+    except requests.RequestException:
+        return False
+    return True

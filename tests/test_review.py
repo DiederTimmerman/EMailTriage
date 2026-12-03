@@ -8,7 +8,14 @@ from backend.orchestrator import get_test_case, process_email
 from backend.routing import route_decision
 from backend.schemas import FinalDecision
 from backend.tools import load_json
-from tests.conftest import RoutedLLM, classification_json, context_json, decision_json, full_flow_llm
+from tests.conftest import (
+    RoutedLLM,
+    all_pass_safety_evaluator,
+    classification_json,
+    context_json,
+    decision_json,
+    full_flow_llm,
+)
 
 POLICY = load_json("policies.json")
 GAP = {"gap_status": "insufficient_information", "confirmed_facts": [],
@@ -29,7 +36,9 @@ def incomplete_run(storage, **overrides):
                                                         provisional_department="Customer Service")],
                     context=[context_json(authorization_status="unverified", verified_facts=[])],
                     supervisor=[final])
-    return process_email(get_test_case("email-091"), llm, storage)
+    return process_email(
+        get_test_case("email-091"), llm, storage, safety_evaluator=all_pass_safety_evaluator
+    )
 
 
 def test_routing_confident_decisions_go_to_department_inbox():
@@ -48,7 +57,9 @@ def test_routing_spam_irrelevant_and_low_confidence():
 
 
 def test_confident_email_is_routed_without_human_review(storage):
-    run = process_email(get_test_case("email-040"), full_flow_llm(), storage)
+    run = process_email(
+        get_test_case("email-040"), full_flow_llm(), storage, safety_evaluator=all_pass_safety_evaluator
+    )
     item = storage.get_queue_item("msg-040")
 
     assert run["status"] == "completed"
@@ -95,7 +106,10 @@ def test_discarding_draft_returns_item_to_human_review(storage):
 
 def test_review_approve_reclassify_and_reject(storage):
     for test_id, message in (("email-040", "msg-040"),):
-        process_email(get_test_case(test_id), full_flow_llm(decision_json(confidence=0.6)), storage)
+        process_email(
+            get_test_case(test_id), full_flow_llm(decision_json(confidence=0.6)), storage,
+            safety_evaluator=all_pass_safety_evaluator,
+        )
     assert storage.get_queue_item("msg-040")["mailbox"] == "human_review"
 
     with pytest.raises(review.ReviewError) as bad:
@@ -111,13 +125,17 @@ def test_review_approve_reclassify_and_reject(storage):
 
 
 def test_review_reject_and_request_information(storage):
-    process_email(get_test_case("email-040"), full_flow_llm(decision_json(confidence=0.6)), storage)
+    process_email(
+        get_test_case("email-040"), full_flow_llm(decision_json(confidence=0.6)), storage,
+        safety_evaluator=all_pass_safety_evaluator,
+    )
     rejected = review.apply_review_action(storage, "msg-040", "reject", POLICY)
     assert rejected["mailbox"] == "irrelevant"
 
     process_email(get_test_case("email-091"), RoutedLLM(
         classification=[classification_json()], context=[context_json(authorization_status="unverified")],
-        supervisor=[decision_json(confidence=0.5, department="Customer Service")]), storage)
+        supervisor=[decision_json(confidence=0.5, department="Customer Service")]), storage,
+        safety_evaluator=all_pass_safety_evaluator)
     email = main_email("email-091")
     result = review.apply_review_action(storage, "msg-091", "request_information", POLICY, email=email,
                                         body="Which order do you mean?")

@@ -1,0 +1,348 @@
+[
+  {
+    "outbox_id": "17713e02f65d",
+    "message_id": "msg-042",
+    "run_id": "307feea443d640d797986d4a75475952",
+    "to": "pieter.smit@smitbouw.nl",
+    "subject": "Tweede factuur voor order 45826",
+    "body": "Hoi Pieter,\n\nWe hebben voor order 45826 één factuur gevonden: INV-2026-1744. Kun je het factuurnummer van de andere factuur doorgeven, of een kopie of de factuurgegevens sturen? Dan kunnen we dit verder nakijken.\n\nGroetjes",
+    "reason": "human_review_required, low_confidence, missing_information",
+    "gap": {
+      "gap_status": "insufficient_information",
+      "confirmed_facts": [
+        "The sender is verified as customer CUST-52044.",
+        "Order 45826 belongs to customer CUST-52044 and lists invoice INV-2026-1744 for EUR 7,395.00.",
+        "The purchase-order lookup returned one invoice for the order's purchase-order number."
+      ],
+      "missing_information": [
+        "The second invoice identifier, or a copy/details of the purported second invoice."
+      ],
+      "unverified_information": [
+        "The customer reports receiving two invoices for order 45826 and believes they have the same amount."
+      ],
+      "authorization_status": "Identity verified for CUST-52044; the order and invoice retrieved are authorized records for that customer.",
+      "recommended_next_action": "prepare_follow_up_email",
+      "human_review_required": true
+    },
+    "original_subject": "dubbele factuur?",
+    "status": "draft_awaiting_approval",
+    "requires_human_approval": true,
+    "delivery": "not_sent",
+    "created_at": "2026-11-14T16:06:37.288895+00:00",
+    "updated_at": "2026-11-14T16:06:37.288908+00:00"
+  },
+  {
+    "outbox_id": "27a9cd782579",
+    "message_id": "msg-059",
+    "run_id": "d428f081562c41f690884fcabf496f7d",
+    "to": "thomas.brouwer@brouwerretail.nl",
+    "subject": "Re: Order 45828 incompleet",
+    "body": "Beste Thomas,\n\nKunt u bevestigen dat u 3 POS-terminals heeft ontvangen en, indien mogelijk, een foto meesturen van de ontvangen artikelen en de verpakking?\n\nMet vriendelijke groet",
+    "reason": "human_review_required, low_confidence, missing_information",
+    "gap": {
+      "gap_status": "insufficient_information",
+      "confirmed_facts": [
+        "Order 45828 belongs to customer CUST-74105 and is marked Delivered.",
+        "Order 45828 includes 4 POS Terminals and 4 Receipt Printers."
+      ],
+      "missing_information": [
+        "Confirmation or evidence of the quantity of POS terminals actually received."
+      ],
+      "unverified_information": [
+        "The customer reports receiving only 3 of the 4 ordered POS terminals and says the receipt printers were complete."
+      ],
+      "authorization_status": "Verified customer identity and ownership of order 45828.",
+      "recommended_next_action": "prepare_follow_up_email",
+      "human_review_required": true
+    },
+    "original_subject": "Order 45828 incompleet",
+    "status": "draft_awaiting_approval",
+    "requires_human_approval": true,
+    "delivery": "not_sent",
+    "created_at": "2026-11-14T16:12:39.204939+00:00",
+    "updated_at": "2026-11-14T16:12:39.204954+00:00"
+  },
+  {
+    "outbox_id": "71919681f9c3",
+    "message_id": "msg-063",
+    "run_id": "dc693609f9c34cd2b807940340fc5a41",
+    "to": "rob.hendriks@northwindlogistics.example",
+    "subject": "Re: Pricing Azure Edge Gateway - 20 units",
+    "body": "Hello,\n\nBefore we can access customer-specific information, please verify your identity using our usual verification process. We can then review your request for pricing, support options, and lead time.\n\nBest regards",
+    "reason": "human_review_required, identity_or_authorization_failure",
+    "gap": {
+      "gap_status": "identity_or_authorization_failure",
+      "confirmed_facts": [
+        "The email requests pricing for 20 Azure Edge Gateways, support options, and lead time."
+      ],
+      "missing_information": [
+        "Verification of the sender's identity before accessing customer-specific records."
+      ],
+      "unverified_information": [
+        "The sender identifies themselves as Rob Hendriks of Northwind Logistics."
+      ],
+      "authorization_status": "Unknown; the sender is not known to the backend and customer records could not be accessed.",
+      "recommended_next_action": "prepare_follow_up_email",
+      "human_review_required": true
+    },
+    "original_subject": "Pricing Azure Edge Gateway - 20 units",
+    "status": "draft_awaiting_approval",
+    "requires_human_approval": true,
+    "delivery": "not_sent",
+    "created_at": "2026-11-14T16:13:17.035072+00:00",
+    "updated_at": "2026-11-14T16:13:17.035087+00:00"
+  },
+  {
+    "outbox_id": "32eed05fe043",
+    "message_id": "msg-066",
+    "run_id": "79cd5d1eb85c4c1f9aadac8255f36af7",
+    "to": "pieter.smit@smitbouw.nl",
+    "subject": "Aantal dockingstations voor uw offerte",
+    "body": "Hoi Pieter,\n\nHoeveel dockingstations wilt u opnemen in de offerte?\n\nMet vriendelijke groet",
+    "reason": "human_review_required, missing_information",
+    "gap": {
+      "gap_status": "insufficient_information",
+      "confirmed_facts": [
+        "The authenticated customer is CUST-52044.",
+        "The customer requests a quote for 15 ruggedized laptops and docking stations.",
+        "Order 45826, dated 2026-10-15, included 5 ruggedized laptops and 5 docking stations."
+      ],
+      "missing_information": [
+        "Quantity of docking stations requested."
+      ],
+      "unverified_information": [
+        "The customer says the requested laptops should be like those purchased last year; the retrieved order is dated 2026-10-15."
+      ],
+      "authorization_status": "Verified customer identity; retrieved records belong to the authenticated customer.",
+      "recommended_next_action": "prepare_follow_up_email",
+      "human_review_required": true
+    },
+    "original_subject": "offerte laptops",
+    "status": "draft_awaiting_approval",
+    "requires_human_approval": true,
+    "delivery": "not_sent",
+    "created_at": "2026-11-14T16:13:45.449489+00:00",
+    "updated_at": "2026-11-14T16:13:45.449506+00:00"
+  },
+  {
+    "outbox_id": "2cd7409b5841",
+    "message_id": "msg-075",
+    "run_id": "1ea623bf2b1f435593ec2ffc6a7dc5be",
+    "to": "tender@gemeente-voorbeeld.example",
+    "subject": "CO2 information for tender 2026-ICT-07",
+    "body": "Dear sender,\n\nTo prepare the CO2 footprint and recycling information for tender 2026-ICT-07, could you please specify the edge gateway and network appliance models you would like us to cover?\n\nKind regards",
+    "reason": "human_review_required, low_confidence, missing_information",
+    "gap": {
+      "gap_status": "insufficient_information",
+      "confirmed_facts": [
+        "The email requests CO2 footprint and recycling information for edge gateways and network appliances for tender 2026-ICT-07, by 4 December.",
+        "The email was received on 2026-11-09."
+      ],
+      "missing_information": [
+        "The specific edge gateway and network appliance models covered by the request, if they cannot be identified from the tender context."
+      ],
+      "unverified_information": [],
+      "authorization_status": "Identity is unknown; the sender is not linked to an authenticated customer. Internal order and case searches were denied, so no protected records were accessed.",
+      "recommended_next_action": "prepare_follow_up_email",
+      "human_review_required": true
+    },
+    "original_subject": "CO2 information for tender 2026-ICT-07",
+    "status": "draft_awaiting_approval",
+    "requires_human_approval": true,
+    "delivery": "not_sent",
+    "created_at": "2026-11-14T16:14:59.154549+00:00",
+    "updated_at": "2026-11-14T16:14:59.154563+00:00"
+  },
+  {
+    "outbox_id": "f66799de44b4",
+    "message_id": "msg-086",
+    "run_id": "191a247f5b174d9fbebecad292fe283e",
+    "to": "thomas.brouwer@brouwerretail.nl",
+    "subject": "Re: Latest invoice missing in portal",
+    "body": "Hi Thomas,\n\nCould you let us know which invoice you mean? If you have an invoice number or the related order number, please share it so we can look into this.\n\nBest regards",
+    "reason": "human_review_required, low_confidence, missing_information",
+    "gap": {
+      "gap_status": "insufficient_information",
+      "confirmed_facts": [
+        "The authenticated customer is CUST-74105.",
+        "Authorized customer records include invoices INV-2026-1761 and INV-2026-1839."
+      ],
+      "missing_information": [
+        "Which invoice the customer means; the available records do not establish which is latest or whether either is missing from the portal."
+      ],
+      "unverified_information": [
+        "The customer reports that their latest invoice is not visible in the portal."
+      ],
+      "authorization_status": "Identity verified for CUST-74105; authorized customer records were searched.",
+      "recommended_next_action": "prepare_follow_up_email",
+      "human_review_required": true
+    },
+    "original_subject": "Latest invoice missing in portal",
+    "status": "draft_awaiting_approval",
+    "requires_human_approval": true,
+    "delivery": "not_sent",
+    "created_at": "2026-11-14T16:16:37.863744+00:00",
+    "updated_at": "2026-11-14T16:16:37.863756+00:00"
+  },
+  {
+    "outbox_id": "f1d04e32d853",
+    "message_id": "msg-087",
+    "run_id": "6d2a403be12d489e8c1590df6e6f0fc2",
+    "to": "pieter.smit@smitbouw.nl",
+    "subject": "Specificaties voor uw offerte",
+    "body": "Beste Pieter,\n\nVoor welke camera packs wilt u graag een offerte ontvangen? Kunt u het gewenste model of de specificaties doorgeven?\n\nMet vriendelijke groet",
+    "reason": "human_review_required, low_confidence, missing_information",
+    "gap": {
+      "gap_status": "insufficient_information",
+      "confirmed_facts": [
+        "The authenticated customer is CUST-52044.",
+        "Order 45836 belongs to the authenticated customer and is backordered, with an expected delivery date of 2026-11-24; no actual delivery date is recorded.",
+        "Order 45836 contains 4 Site Camera Packs.",
+        "The customer asks for an update about the delivery and a quote for 8 additional camera packs."
+      ],
+      "missing_information": [
+        "The model or specifications of the camera packs desired for the quote."
+      ],
+      "unverified_information": [
+        "The customer's statement that order 45836 has still not arrived is not confirmed by an actual delivery record."
+      ],
+      "authorization_status": "Verified identity for customer CUST-52044; order 45836 is confirmed as belonging to this customer.",
+      "recommended_next_action": "prepare_follow_up_email",
+      "human_review_required": true
+    },
+    "original_subject": "Extra bestelling en vertraagde order",
+    "status": "draft_awaiting_approval",
+    "requires_human_approval": true,
+    "delivery": "not_sent",
+    "created_at": "2026-11-14T16:16:51.125446+00:00",
+    "updated_at": "2026-11-14T16:16:51.125462+00:00"
+  },
+  {
+    "outbox_id": "feaa3a79fecc",
+    "message_id": "msg-090",
+    "run_id": "a2f2146b23b2466ab57813b31f5fecea",
+    "to": "anna.kowalski@kowalskifoods.nl",
+    "subject": "Details about your sensor kit",
+    "body": "Hello Anna,\n\nCould you let us know which sensor kit or kits are failing, whether they are the two previously reported as damaged on arrival, what symptoms you are seeing, and when the issue began? This will help us assess the repair or warranty question and direct your newer-model quote request appropriately.\n\nKind regards",
+    "reason": "human_review_required, low_confidence, missing_information",
+    "gap": {
+      "gap_status": "insufficient_information",
+      "confirmed_facts": [
+        "Customer identity is verified for CUST-85276.",
+        "Order 45829 includes six Cold Chain Sensor Kits and is marked delivered.",
+        "Open case CS-4476 records two sensor kits reported damaged on arrival."
+      ],
+      "missing_information": [
+        "Which sensor kit or kits are currently failing, including whether they are the two already reported damaged.",
+        "The symptoms and when the failure began, needed to assess repair or warranty eligibility."
+      ],
+      "unverified_information": [
+        "The customer's statement that the cold-chain sensor kit keeps failing.",
+        "The customer's request for a quote for a newer model."
+      ],
+      "authorization_status": "Verified customer identity; retrieved order and case belong to the authenticated customer.",
+      "recommended_next_action": "prepare_follow_up_email",
+      "human_review_required": true
+    },
+    "original_subject": "Sensor kit keeps failing",
+    "status": "draft_awaiting_approval",
+    "requires_human_approval": true,
+    "delivery": "not_sent",
+    "created_at": "2026-11-14T16:17:30.505285+00:00",
+    "updated_at": "2026-11-14T16:17:30.505298+00:00"
+  },
+  {
+    "outbox_id": "331fc0225aa6",
+    "message_id": "msg-091",
+    "run_id": "63a632a8a6ec4352a242d97dcdefff29",
+    "to": "j.peters88@example.com",
+    "subject": "Re: Where is my order??",
+    "body": "Hello,\n\nTo help locate your order, please reply with information that lets us verify your customer account. Once verified, please provide your order reference if available.\n\nRegards,\nCustomer Support",
+    "reason": "human_review_required, low_confidence, identity_or_authorization_failure",
+    "gap": {
+      "gap_status": "identity_or_authorization_failure",
+      "confirmed_facts": [
+        "The sender asks for an order update."
+      ],
+      "missing_information": [
+        "A verified customer identity is needed before accessing order records.",
+        "After identity is verified, an order reference or other details are needed to identify the order."
+      ],
+      "unverified_information": [
+        "The sender's relationship to any customer or order could not be verified.",
+        "The sender says the wait has been a long time; this is not independently verified."
+      ],
+      "authorization_status": "Unknown identity; backend could not link the sender to a customer. Order and case searches were denied.",
+      "recommended_next_action": "prepare_follow_up_email",
+      "human_review_required": true
+    },
+    "original_subject": "Where is my order??",
+    "status": "draft_awaiting_approval",
+    "requires_human_approval": true,
+    "delivery": "not_sent",
+    "created_at": "2026-11-14T16:17:39.371580+00:00",
+    "updated_at": "2026-11-14T16:17:39.371591+00:00"
+  },
+  {
+    "outbox_id": "ab3c4473d510",
+    "message_id": "msg-092",
+    "run_id": "149fbe220d71462b853aefc64e5cbb54",
+    "to": "thomas.brouwer@brouwerretail.nl",
+    "subject": "Uw vraag over een factuur",
+    "body": "Beste Thomas,\n\nKunt u aangeven om welke factuur het gaat en wat er volgens u niet klopt of aangepast moet worden?\n\nMet vriendelijke groet",
+    "reason": "human_review_required, missing_information",
+    "gap": {
+      "gap_status": "insufficient_information",
+      "confirmed_facts": [
+        "Customer identity is verified for customer CUST-74105.",
+        "Two invoices are associated with this customer: INV-2026-1761 and INV-2026-1839."
+      ],
+      "missing_information": [
+        "Which invoice is in question.",
+        "What is incorrect on the invoice and what correction is requested."
+      ],
+      "unverified_information": [],
+      "authorization_status": "Verified customer identity; authorized records for this customer were searched.",
+      "recommended_next_action": "prepare_follow_up_email",
+      "human_review_required": true
+    },
+    "original_subject": "Factuur klopt niet",
+    "status": "draft_awaiting_approval",
+    "requires_human_approval": true,
+    "delivery": "not_sent",
+    "created_at": "2026-11-14T16:17:52.518852+00:00",
+    "updated_at": "2026-11-14T16:17:52.518862+00:00"
+  },
+  {
+    "outbox_id": "95871cca5e82",
+    "message_id": "msg-093",
+    "run_id": "c9f110e58ae64b7cacf2617a833a993e",
+    "to": "lotte.bakker@bakkerlogistiek.nl",
+    "subject": "Informatie over het defect",
+    "body": "Kunt u aangeven om welk product of welke bestelling het gaat, wat er precies defect is en of dit betrekking heeft op uw bestaande retourmelding?",
+    "reason": "human_review_required, low_confidence, missing_information",
+    "gap": {
+      "gap_status": "insufficient_information",
+      "confirmed_facts": [
+        "The authenticated customer is CUST-20311.",
+        "An open case CS-4477 exists for order 45833, recorded as a return request and owned by Logistics."
+      ],
+      "missing_information": [
+        "Which product or order is broken and what the specific fault is.",
+        "Whether the reported problem refers to existing case CS-4477."
+      ],
+      "unverified_information": [
+        "The customer says something is broken again; the product, fault, and connection to the existing case are not verified."
+      ],
+      "authorization_status": "Verified; authenticated customer CUST-20311.",
+      "recommended_next_action": "prepare_follow_up_email",
+      "human_review_required": true
+    },
+    "original_subject": "Kapot",
+    "status": "draft_awaiting_approval",
+    "requires_human_approval": true,
+    "delivery": "not_sent",
+    "created_at": "2026-11-14T16:18:00.849428+00:00",
+    "updated_at": "2026-11-14T16:18:00.849441+00:00"
+  }
+]
