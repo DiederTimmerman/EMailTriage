@@ -74,6 +74,13 @@ CONTEXT_POLICY_SECTIONS = (
 def _policy_block(policy: dict, sections: tuple | None = None) -> str:
     if sections and _compact():
         policy = {k: policy[k] for k in sections if k in policy}
+    else:
+        # Confidence routing thresholds are an application contract, not model instructions.
+        policy = {k: v for k, v in policy.items() if k != "confidence_routing"}
+        if "human_review" in policy:
+            policy["human_review"] = {
+                k: v for k, v in policy["human_review"].items() if k != "confidence_threshold"
+            }
     return "Approved business and safety policy (JSON):\n" + _dump(policy)
 
 
@@ -112,6 +119,9 @@ def build_supervisor_prompt(policy: dict) -> str:
             SOURCE_FORMAT + " Use only sources cited by the context result, the email and the trusted identity.",
             "Start decision_reason with 'Context changed the provisional recommendation: yes' or '... no'.",
             "Set `confidence` (0.0-1.0) to how sure you are that the department and action are correct.",
+            "Set `security_status` to `passed` only after safety checks found no risk; use `risk_detected` "
+            "when a security risk is present and `unavailable` or `failed` when checks cannot complete. "
+            "A non-passed security status always requires restricted handling and human review.",
             _policy_block(policy),
             _schema_block("Final decision JSON schema:", FinalDecision),
         ]

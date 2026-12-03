@@ -43,7 +43,7 @@ def test_routing_spam_irrelevant_and_low_confidence():
     spam = decision(department="None", action="quarantine_spam", intent="spam")
     assert route_decision(spam, POLICY)["mailbox"] == "spam"
     assert route_decision(decision(department="None", action="forward_compliment"), POLICY)["mailbox"] == "irrelevant"
-    low = route_decision(decision(confidence=0.72), POLICY)
+    low = route_decision(decision(confidence=0.59), POLICY)
     assert low["mailbox"] == "human_review" and "low_confidence" in low["reasons"]
 
 

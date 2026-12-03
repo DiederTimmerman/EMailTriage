@@ -135,6 +135,8 @@ def _recover(storage: Storage, existing: dict) -> dict:
         latency_ms=existing["latency_ms"], input_tokens=existing["input_tokens"],
         output_tokens=existing["output_tokens"], estimated_cost=existing["estimated_cost"],
         decision=decision.model_dump(),
+        routing=json.loads(existing["routing_json"]) if existing.get("routing_json") else None,
+        observability=json.loads(existing["observability_json"]) if existing.get("observability_json") else None,
         action={"status": "executed", "label": "simulated", "action": decision.action,
                 "idempotency_key": key, "created": False, "detail": "recovered by idempotency key"},
     )
@@ -143,6 +145,42 @@ def _recover(storage: Storage, existing: dict) -> dict:
 
 def _totals(traces: list[AgentTrace]) -> tuple[int | None, int | None]:
     return _sum([t.totals()[0] for t in traces]), _sum([t.totals()[1] for t in traces])
+
+
+def _observability(
+    traces: list[AgentTrace],
+    gateway: ToolGateway,
+    llm: LLMClient,
+    started: float,
+    retry_start: int,
+    rate_limit_start: int,
+    policy_version: str,
+    prompt_revision: str,
+) -> dict:
+    by_name = {trace.name: trace for trace in traces}
+    input_tokens, output_tokens = _totals(traces)
+    http_retries = max(0, int(getattr(llm, "http_retries", 0)) - retry_start)
+    rate_limit_retries = max(0, int(getattr(llm, "rate_limit_retries", 0)) - rate_limit_start)
+    tool_retries = sum(max(0, int(record.get("attempts", 0)) - 1) for record in gateway.records)
+    return {
+        "model_version": str(getattr(llm, "model", None) or getattr(llm, "kind", type(llm).__name__)),
+        "prompt_version": prompt_revision,
+        "policy_version": policy_version,
+        "model_calls": sum(trace.calls for trace in traces),
+        "tool_calls": len(gateway.records),
+        "gate_latency_ms": round(by_name.get("classification_agent", AgentTrace("unused")).latency_ms, 2),
+        "context_latency_ms": round(by_name.get("customer_context_agent", AgentTrace("unused")).latency_ms, 2),
+        "supervisor_latency_ms": round(
+            sum(by_name.get(name, AgentTrace("unused")).latency_ms
+                for name in ("supervisor_agent", "routing_reassessment_agent")), 2
+        ),
+        "total_latency_ms": _ms(started),
+        "input_tokens": input_tokens,
+        "output_tokens": output_tokens,
+        "estimated_cost": estimate_cost(input_tokens, output_tokens),
+        "retry_count": http_retries + tool_retries,
+        "429_count": rate_limit_retries,
+    }
 
 
 def _persist_traces(storage: Storage, run_id: str, traces: list[AgentTrace]):
@@ -161,6 +199,22 @@ def process_email(test_case: dict, llm: LLMClient, storage: Storage, **kwargs) -
             if result.get(key) is not None:
                 current.set_attribute(attr, result[key])
         current.set_attribute("run.duplicate", bool(result.get("duplicate")))
+        if result.get("observability"):
+            for key in ("model_calls", "tool_calls", "retry_count", "429_count"):
+                current.set_attribute(f"triage.{key}", result["observability"].get(key, 0))
+        if result.get("routing"):
+            current.set_attribute("routing.path", result["routing"].get("routing_path", ""))
+        if not result.get("duplicate"):
+            from backend.telemetry import emit_email_triage_completed
+            metrics = result.get("observability") or {}
+            emit_email_triage_completed({
+                key: metrics.get(key, 0)
+                for key in (
+                    "gate_latency_ms", "context_latency_ms", "supervisor_latency_ms",
+                    "model_calls", "tool_calls", "total_latency_ms", "input_tokens", "output_tokens",
+                    "retry_count", "429_count",
+                )
+            } | {"llm_calls": metrics.get("model_calls", 0)})
         return result
 
 
@@ -197,6 +251,8 @@ def _process_email(
         return result
 
     started = time.perf_counter()
+    retry_start = int(getattr(llm, "http_retries", 0))
+    rate_limit_start = int(getattr(llm, "rate_limit_retries", 0))
     identity = resolve_identity(email.sender)
     system = MockSystem(test_case.get("test_setup"), storage.case_updates())
     gateway = ToolGateway(system, identity)
@@ -204,17 +260,23 @@ def _process_email(
     fallback_reason = None
     try:
         from backend.workflow_maf import run_maf_workflow
-        decision = run_maf_workflow(llm, policy, email, identity, gateway, traces, run_id=run_id)
+        decision, reassessment = run_maf_workflow(llm, policy, email, identity, gateway, traces, run_id=run_id)
     except FallbackNeeded as fallback:
         fallback_reason = fallback.reason
+        reassessment = {}
     except ContentFilterError:
         fallback_reason = "content_filter"
+        reassessment = {}
     except Exception as error:  # LLM/network failure: keep an auditable failed run
         in_tokens, out_tokens = _totals(traces)
         storage.add_tool_calls(run_id, gateway.records)
         _persist_traces(storage, run_id, traces)
+        observability = _observability(
+            traces, gateway, llm, started, retry_start, rate_limit_start, policy["policy_version"], version,
+        )
         storage.finish_run(
             run_id, "failed", latency_ms=_ms(started), input_tokens=in_tokens, output_tokens=out_tokens,
+            observability=observability,
             error=f"{type(error).__name__}: {str(error)[:500]}",
         )
         result = storage.get_run(run_id)
@@ -229,8 +291,14 @@ def _process_email(
         storage.add_agent_output(run_id, "backend_fallback", {"reason": fallback_reason}, None, None, 0)
     in_tokens, out_tokens = _totals(traces)
     cost = estimate_cost(in_tokens, out_tokens)
-    enqueue(storage, run_id, test_case.get("id"), email, decision, policy,
-            "backend_fallback" if fallback_reason else "agent")
+    queue_item = enqueue(
+        storage, run_id, test_case.get("id"), email, decision, policy,
+        "backend_fallback" if fallback_reason else "agent", reassessment,
+    )
+    routing = queue_item["routing"]
+    observability = _observability(
+        traces, gateway, llm, started, retry_start, rate_limit_start, policy["policy_version"], version,
+    )
 
     try:
         action = execute_action(storage, run_id, email.message_id, decision, identity, system, policy, fault)
@@ -238,6 +306,7 @@ def _process_email(
         storage.finish_run(
             run_id, "action_unknown", latency_ms=_ms(started), input_tokens=in_tokens,
             output_tokens=out_tokens, estimated_cost=cost, decision=decision.model_dump(),
+            routing=routing, observability=observability,
             error="action outcome unknown (timeout)",
         )
         result = storage.get_run(run_id)
@@ -246,7 +315,8 @@ def _process_email(
 
     storage.finish_run(
         run_id, "completed", latency_ms=_ms(started), input_tokens=in_tokens, output_tokens=out_tokens,
-        estimated_cost=cost, decision=decision.model_dump(), action=action,
+        estimated_cost=cost, decision=decision.model_dump(), action=action, routing=routing,
+        observability=observability,
         error=f"backend_fallback:{fallback_reason}" if fallback_reason else None,
     )
     result = storage.get_run(run_id)

@@ -9,7 +9,10 @@
 > action. Agents only propose; a deterministic executor performs the action. Use the data pack in `data/`
 > (customers, orders, cases, emails, policies); `expected` is for the evaluator only.
 
+
 **Owners:** Lead (architecture), Backend (workflow, tools, executor, API), Tester (fixtures, scripted LLM).
+
+**guidelines** see file architecture.md and user-story.md to implement MAF Framework for E-Mail triage. use the mock files implemented in #2. Data pack and policies
 
 **Deliverables**
 - `backend/workflow_maf.py`: executors `intake`, `classification`, `customer_context`, `supervisor`, `finish`; fan-out then fan-in edges.
@@ -20,3 +23,5 @@
 **Done when**
 - `POST /process/email-040` returns a decision with department, priority, action and per-agent token/latency.
 - Offline tests with a scripted LLM pass.
+
+

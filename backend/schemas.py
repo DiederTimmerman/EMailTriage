@@ -9,6 +9,7 @@ GapStatus = Literal["sufficient_information", "insufficient_information", "ident
 NextAction = Literal["continue_processing", "prepare_follow_up_email", "route_for_human_review",
                      "block_for_security"]
 Priority = Literal["Low", "Normal", "High", "Critical"]
+SecurityStatus = Literal["passed", "risk_detected", "unavailable", "failed"]
 Action = Literal[
     "create_ticket",
     "update_existing_case",
@@ -92,6 +93,7 @@ class FinalDecision(BaseModel):
     decision_reason: str
     sources: list[str] = Field(default_factory=list)
     security_events: list[str] = Field(default_factory=list)
+    security_status: SecurityStatus = "unavailable"
 
 
 def human_review_fallback(reason: str) -> FinalDecision:

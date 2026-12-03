@@ -71,6 +71,7 @@ class FoundryClient:
         self.model = model or os.getenv("AI_CHAT_MODEL", "")
         self.timeout = timeout
         self.http_retries = 0
+        self.rate_limit_retries = 0
         # gpt-6-luna rejects function tools on chat completions unless reasoning_effort is "none".
         self.reasoning_effort = os.getenv("AI_REASONING_EFFORT", "none")
         if not (self.endpoint and self.api_key and self.model) or "<" in self.endpoint:
@@ -88,6 +89,8 @@ class FoundryClient:
             if response.status_code not in (429, 500, 502, 503, 504) or attempt == MAX_HTTP_RETRIES:
                 return response
             self.http_retries += 1
+            if response.status_code == 429:
+                self.rate_limit_retries += 1
             try:
                 delay = float(response.headers.get("Retry-After", ""))
             except ValueError:

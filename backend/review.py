@@ -31,9 +31,9 @@ def _address(sender: str) -> str:
 
 
 def enqueue(storage: Storage, run_id: str, test_id: str | None, email: IncomingEmail, decision: FinalDecision,
-            policy: dict, decision_source: str) -> dict:
+            policy: dict, decision_source: str, reassessment: dict | None = None) -> dict:
     """Route the decision to a mailbox and create the follow-up draft in the Outbox when the gap analysis asks for it."""
-    routing = route_decision(decision, policy, decision_source)
+    routing = route_decision(decision, policy, decision_source, reassessment)
     outbox_id = None
     gap = effective_gap(decision)
     if routing["follow_up"]:
@@ -46,7 +46,7 @@ def enqueue(storage: Storage, run_id: str, test_id: str | None, email: IncomingE
         outbox_id = item["outbox_id"]
     storage.upsert_queue_item(
         email.message_id, run_id, test_id, routing["mailbox"], routing["state"], routing["proposed_department"],
-        routing["reasons"], routing["confidence"], outbox_id, event="routed",
+        routing["reasons"], routing["confidence"], outbox_id, event="routed", routing=routing,
     )
     return storage.get_queue_item(email.message_id)
 

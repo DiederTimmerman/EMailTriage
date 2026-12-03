@@ -74,6 +74,100 @@ def _model_name(state: FlowState) -> str:
     return str(getattr(state.llm, "kind", type(state.llm).__name__))
 
 
+def _routing_thresholds(policy: dict) -> tuple[float, float]:
+    routing = policy.get("confidence_routing", {})
+    return float(routing.get("medium_threshold", 0.60)), float(routing.get("fast_threshold", 0.85))
+
+
+def _context_resolves(state: FlowState, decision: FinalDecision) -> bool:
+    """Only trusted, high-confidence context for the same department can trigger one reassessment."""
+    context = state.context or {}
+    medium, fast = _routing_thresholds(state.policy)
+    if decision.confidence is None or not medium <= decision.confidence < fast:
+        return False
+    gap = decision.gap_analysis
+    if decision.security_status != "passed" or decision.security_events:
+        return False
+    if gap and (gap.human_review_required or gap.gap_status != "sufficient_information"):
+        return False
+    return bool(
+        context.get("authorization_status") == "verified"
+        and context.get("provisional_department") == decision.department
+        and (context.get("confidence") or 0) >= state.policy.get(
+            "confidence_routing", {}
+        ).get("context_resolution_threshold", fast)
+        and context.get("verified_facts")
+    )
+
+
+def _reassess_once(state: FlowState, original: FinalDecision) -> tuple[FinalDecision, dict]:
+    """Reassess a medium-confidence route once using only already-approved context; never fetch more data."""
+    details = {
+        "attempted": False,
+        "accepted": False,
+        "confidence_before_reassessment": original.confidence,
+        "confidence_after_reassessment": None,
+        "reason": None,
+    }
+    if not _context_resolves(state, original):
+        return original, details
+
+    details["attempted"] = True
+    agent = AgentTrace("routing_reassessment_agent")
+    state.traces.append(agent)
+    started = time.perf_counter()
+    span = _span(state, agent.name, agent, _model_name(state))
+    try:
+        agent.calls = 1
+        response = state.llm.chat(
+            [
+                {"role": "system", "content": build_supervisor_prompt(state.policy)},
+                {
+                    "role": "user",
+                    "content": build_supervisor_message(
+                        state.email, state.identity, state.classification, state.context
+                    ),
+                },
+            ],
+            [],
+        )
+        agent.input_tokens.append(response.input_tokens)
+        agent.output_tokens.append(response.output_tokens)
+        if response.tool_calls:
+            details["reason"] = "unexpected_tool_call"
+            agent.output = {"status": "rejected", "reason": details["reason"]}
+            return original, details
+
+        candidate = _parse(FinalDecision, response.content)
+        agent.output = candidate.model_dump()
+        details["confidence_after_reassessment"] = candidate.confidence
+        _, fast = _routing_thresholds(state.policy)
+        accepted = (
+            candidate.department == original.department
+            and candidate.confidence is not None
+            and candidate.confidence >= fast
+            and candidate.security_status == "passed"
+            and not candidate.security_events
+            and not candidate.human_review_required
+            and (
+                candidate.gap_analysis is None
+                or (
+                    candidate.gap_analysis.gap_status == "sufficient_information"
+                    and not candidate.gap_analysis.human_review_required
+                )
+            )
+        )
+        details["accepted"] = accepted
+        details["reason"] = "context_resolved" if accepted else "context_did_not_resolve_uncertainty"
+        return (candidate if accepted else original), details
+    except Exception as error:  # The initial decision remains reviewable if the single reassessment fails.
+        details["reason"] = f"reassessment_unavailable:{type(error).__name__}"
+        agent.output = {"status": "unavailable", "reason": details["reason"]}
+        return original, details
+    finally:
+        _end(span, agent, started)
+
+
 def _agent_step(name: str, state: FlowState, run):
     """Run one agent executor body, recording failures on the state instead of raising through the graph."""
     agent = AgentTrace(name)
@@ -158,7 +252,7 @@ def build_workflow():
 AGENT_ORDER = ("classification_agent", "customer_context_agent", "supervisor_agent")
 
 
-def run_maf_workflow(llm, policy, email, identity, gateway, traces: list, run_id: str = "") -> FinalDecision:
+def run_maf_workflow(llm, policy, email, identity, gateway, traces: list, run_id: str = ""):
     state = FlowState(llm=llm, policy=policy, email=email, identity=identity, gateway=gateway, traces=traces,
                       run_id=run_id)
     result = asyncio.run(build_workflow().run(state))
@@ -171,4 +265,5 @@ def run_maf_workflow(llm, policy, email, identity, gateway, traces: list, run_id
         raise FallbackNeeded(final.fallback_reason)
     if final.decision is None:
         raise FallbackNeeded("no_output")
-    return final.decision
+    decision, reassessment = _reassess_once(final, final.decision)
+    return decision, reassessment

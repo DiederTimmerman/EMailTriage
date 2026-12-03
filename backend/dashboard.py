@@ -12,6 +12,9 @@ from backend.storage import Storage
 REASON_LABELS = {
     "missing_information": "Missing information",
     "low_confidence": "Low confidence classification",
+    "medium_confidence_unresolved": "Context did not resolve routing uncertainty",
+    "security_risk_detected": "Security risk detected",
+    "security_check_unavailable": "Security check unavailable",
     "identity_or_authorization_failure": "Identity not verified",
     "human_review_required": "Flagged for review by the supervisor or policy",
     "conflicting_information": "Conflicting information",
@@ -87,7 +90,7 @@ def build_summary(storage: Storage, total_emails: int, policy: dict) -> dict:
             "avg_processing_seconds": round(sum(latencies) / len(latencies) / 1000, 1) if latencies else None,
             "automation_rate": round(len(auto) / len(items), 3) if items else None,
         },
-        "confidence_threshold": policy.get("human_review", {}).get("confidence_threshold", 0.75),
+        "confidence_threshold": policy.get("confidence_routing", {}).get("fast_threshold", 0.85),
         "risk_counts": {tier: risk_counts.get(tier, 0) for tier in ("high", "medium", "low")},
         "risk": risk,
         "exceptions": [{"reason": r, "label": REASON_LABELS.get(r, r), "count": n} for r, n in reasons.most_common()],

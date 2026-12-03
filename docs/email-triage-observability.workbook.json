@@ -1,0 +1,138 @@
+{
+  "version": "Notebook/1.0",
+  "items": [
+    {
+      "type": 1,
+      "content": {
+        "json": "## AI Email Triage — Observability Dashboard"
+      },
+      "name": "Dashboard title"
+    },
+    {
+      "type": 3,
+      "content": {
+        "version": "KqlItem/1.0",
+        "query": "AppEvents\n| where Name == \"EmailTriageCompleted\"\n| summarize Emails = count(), AverageLatencyMs = avg(todouble(Measurements[\"total_latency_ms\"])), LLMCallsPerEmail = avg(todouble(Measurements[\"llm_calls\"])), Errors429 = sum(tolong(Measurements[\"429_count\"]))",
+        "size": 0,
+        "timeContext": {
+          "durationMs": 86400000
+        },
+        "queryType": 0,
+        "resourceType": "microsoft.insights/components",
+        "visualization": "tiles",
+        "tileSettings": {
+          "titleContent": {
+            "columnMatch": "Emails",
+            "formatter": 12
+          },
+          "subtitleContent": {
+            "columnMatch": "AverageLatencyMs",
+            "formatter": 12
+          },
+          "showBorder": true
+        }
+      },
+      "name": "Email processing KPIs"
+    },
+    {
+      "type": 1,
+      "content": {
+        "json": "### A. Latency breakdown (P50 / P95)"
+      },
+      "name": "Latency section heading"
+    },
+    {
+      "type": 3,
+      "content": {
+        "version": "KqlItem/1.0",
+        "query": "AppEvents\n| where Name == \"EmailTriageCompleted\"\n| extend\n    Gate = todouble(Measurements[\"gate_latency_ms\"]),\n    Context = todouble(Measurements[\"context_latency_ms\"]),\n    Supervisor = todouble(Measurements[\"supervisor_latency_ms\"])\n| summarize\n    Gate_P50 = percentile(Gate, 50),\n    Gate_P95 = percentile(Gate, 95),\n    Context_P50 = percentile(Context, 50),\n    Context_P95 = percentile(Context, 95),\n    Supervisor_P50 = percentile(Supervisor, 50),\n    Supervisor_P95 = percentile(Supervisor, 95)",
+        "size": 0,
+        "timeContext": {
+          "durationMs": 2592000000
+        },
+        "queryType": 0,
+        "resourceType": "microsoft.insights/components",
+        "visualization": "table"
+      },
+      "name": "Latency percentiles"
+    },
+    {
+      "type": 3,
+      "content": {
+        "version": "KqlItem/1.0",
+        "query": "AppEvents\n| where Name == \"EmailTriageCompleted\"\n| extend\n    Gate = todouble(Measurements[\"gate_latency_ms\"]),\n    Context = todouble(Measurements[\"context_latency_ms\"]),\n    Supervisor = todouble(Measurements[\"supervisor_latency_ms\"])\n| summarize\n    Gate = avg(Gate),\n    Context = avg(Context),\n    Supervisor = avg(Supervisor)\n| project Stage = pack_array(\n    \"Decision Gate\",\n    \"Retrieval\",\n    \"Supervisor\"\n), Latency = pack_array(Gate, Context, Supervisor)\n| mv-expand Stage to typeof(string), Latency to typeof(real)\n| render barchart",
+        "size": 0,
+        "timeContext": {
+          "durationMs": 2592000000
+        },
+        "queryType": 0,
+        "resourceType": "microsoft.insights/components",
+        "visualization": "barchart"
+      },
+      "name": "Average stage latency"
+    },
+    {
+      "type": 1,
+      "content": {
+        "json": "### B. Resource consumption"
+      },
+      "name": "Resource consumption heading"
+    },
+    {
+      "type": 3,
+      "content": {
+        "version": "KqlItem/1.0",
+        "query": "AppEvents\n| where Name == \"EmailTriageCompleted\"\n| summarize\n    TotalLLMCalls = sum(tolong(Measurements[\"llm_calls\"])),\n    ToolCalls = sum(tolong(Measurements[\"tool_calls\"])),\n    Retries = sum(tolong(Measurements[\"retry_count\"])),\n    Errors429 = sum(tolong(Measurements[\"429_count\"]))\n    by bin(TimeGenerated, 1h)\n| render timechart",
+        "size": 0,
+        "timeContext": {
+          "durationMs": 2592000000
+        },
+        "queryType": 0,
+        "resourceType": "microsoft.insights/components",
+        "visualization": "timechart"
+      },
+      "name": "Resource consumption"
+    },
+    {
+      "type": 3,
+      "content": {
+        "version": "KqlItem/1.0",
+        "query": "AppEvents\n| where Name == \"EmailTriageCompleted\"\n| summarize\n    TotalLLMCalls = sum(tolong(Measurements[\"llm_calls\"])),\n    InputTokens = sum(tolong(Measurements[\"input_tokens\"])),\n    OutputTokens = sum(tolong(Measurements[\"output_tokens\"])),\n    Retries = sum(tolong(Measurements[\"retry_count\"])),\n    Errors429 = sum(tolong(Measurements[\"429_count\"]))\n    by bin(TimeGenerated, 1h)\n| render timechart",
+        "size": 0,
+        "timeContext": {
+          "durationMs": 2592000000
+        },
+        "queryType": 0,
+        "resourceType": "microsoft.insights/components",
+        "visualization": "timechart"
+      },
+      "name": "LLM consumption"
+    },
+    {
+      "type": 1,
+      "content": {
+        "json": "### C. Token consumption"
+      },
+      "name": "Token consumption heading"
+    },
+    {
+      "type": 3,
+      "content": {
+        "version": "KqlItem/1.0",
+        "query": "AppEvents\n| where Name == \"EmailTriageCompleted\"\n| summarize\n    InputTokens = sum(tolong(Measurements[\"input_tokens\"])),\n    OutputTokens = sum(tolong(Measurements[\"output_tokens\"]))",
+        "size": 0,
+        "timeContext": {
+          "durationMs": 2592000000
+        },
+        "queryType": 0,
+        "resourceType": "microsoft.insights/components",
+        "visualization": "piechart"
+      },
+      "name": "Token consumption"
+    }
+  ],
+  "fallbackResourceIds": [
+    "Azure Monitor"
+  ],
+  "fromTemplateId": "community-Workbooks"
+}

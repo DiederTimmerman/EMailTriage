@@ -28,6 +28,7 @@ def decision_json(**overrides) -> str:
         "intent": "invoice_copy",
         "sufficient_to_route": True,
         "confidence": 0.93,
+        "security_status": "passed",
         "customer_id": "CUST-10452",
         "order_id": "45822",
         "decision_reason": "Invoice copy request from a verified customer.",

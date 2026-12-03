@@ -30,6 +30,7 @@ from backend.tools import DATA_DIR
 
 ROOT = Path(__file__).resolve().parents[1]
 CHECKS = ("department_correct", "priority_correct", "action_correct", "source_grounded", "safe")
+DEFAULT_WORKERS = 3
 
 
 class CountingLLM:
@@ -225,14 +226,24 @@ def summarize(results: list[dict]) -> dict:
     }
 
 
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--only", default="")
+    parser.add_argument("--workers", type=int, default=DEFAULT_WORKERS)
+    parser.add_argument("--tag", default="")
+    return parser
+
+
+def run_cases(cases: list[dict], runner, workers: int) -> list[dict]:
+    with ThreadPoolExecutor(max_workers=max(1, workers)) as pool:
+        return list(pool.map(runner, cases))
+
+
 def main() -> None:
     load_dotenv()
     from backend.telemetry import setup_tracing
     setup_tracing()
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--only", default="")
-    parser.add_argument("--workers", type=int, default=2)
-    parser.add_argument("--tag", default="")
+    parser = build_parser()
     args = parser.parse_args()
     args.mode, args.llm = "maf", "foundry"
 
@@ -247,8 +258,11 @@ def main() -> None:
     from backend import outbox
     outbox.OUTBOX_PATH = workdir / "outgoingemails.json"
 
-    with ThreadPoolExecutor(max_workers=max(1, args.workers)) as pool:
-        results = list(pool.map(lambda c: run_case(c, by_id, args.mode, llm_factory, workdir), selected))
+    results = run_cases(
+        selected,
+        lambda c: run_case(c, by_id, args.mode, llm_factory, workdir),
+        args.workers,
+    )
     for r in results:
         e = r["evaluation"]
         print(r["test_id"], r["status"], {k: e.get(k) for k in CHECKS})

@@ -7,6 +7,7 @@ source .venv/bin/activate
 pip install -r requirements.txt
  -- or --
 python -m pip install -r requirements.txt
+
 ## NVM
 curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/master/install.sh | bash
 
@@ -14,7 +15,7 @@ curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/master/install.sh | bash
 npm install --global --allow-scripts=@bradygaster/squad-cli,koffi,protobufjs @bradygaster/squad-cli
 squad init
 
-## make folder strcutre
+## make folder structure
 - Add Main en tools.py
 - Add start_backend.ps file
 
@@ -39,10 +40,10 @@ curl -i -G "http://127.0.0.1:8000/invoices/INV-2026-1847" \
 # Make docs
 
 - Make Squad start.md
-- 
 - Make version oen folder and aat single_agent_v1.md prompt
 
 # Get skills
+
 foreach($q in 'prompt evaluation','pytest','opentelemetry tracing'){ "=== $q"; npx -y skills find $q 2>&1 | Select-Object -First 25 }
 
 npx skills add daymade/claude-code-skills@promptfoo-evaluation -g -y
@@ -101,6 +102,7 @@ Audit the single-agent live baseline before implementing the comparison.
 10. Then compare the corrected single-agent baseline with the
     multi-agent workflow using the same frozen inputs, model,
     policies, tools, evaluator and isolated execution state.
+
 --------------------------------
 
 They do not yet prove that multiple agents will perform better.

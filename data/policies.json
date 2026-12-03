@@ -1,5 +1,5 @@
 {
-  "policy_version": "1.1.0",
+  "policy_version": "1.2.0",
   "effective_date": "2026-11-14",
   "environment": "prototype",
   "description": "Shared business and safety rules for customer email processing.",
@@ -301,6 +301,13 @@
         "wording that implies the customer is at fault"
       ]
     }
+  },
+  "confidence_routing": {
+    "config_version": "confidence-routing-v1",
+    "fast_threshold": 0.85,
+    "medium_threshold": 0.6,
+    "context_resolution_threshold": 0.85,
+    "reassessment_limit": 1
   },
   "mailboxes": {
     "spam": "Decision marked as spam by the supervisor.",

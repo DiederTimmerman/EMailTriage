@@ -27,6 +27,8 @@ CREATE TABLE IF NOT EXISTS runs (
     estimated_cost TEXT,
     decision_json TEXT,
     action_json TEXT,
+    routing_json TEXT,
+    observability_json TEXT,
     error TEXT
 );
 CREATE TABLE IF NOT EXISTS tool_calls (
@@ -66,6 +68,7 @@ CREATE TABLE IF NOT EXISTS queue_items (
     reasons_json TEXT,
     confidence REAL,
     outbox_id TEXT,
+    routing_json TEXT,
     history_json TEXT NOT NULL,
     created_at TEXT NOT NULL,
     updated_at TEXT NOT NULL
@@ -84,6 +87,18 @@ class Storage:
         self._lock = threading.Lock()
         with self._connect() as conn:
             conn.executescript(SCHEMA)
+            self._ensure_columns(conn, "runs", {
+                "routing_json": "TEXT",
+                "observability_json": "TEXT",
+            })
+            self._ensure_columns(conn, "queue_items", {"routing_json": "TEXT"})
+
+    @staticmethod
+    def _ensure_columns(conn, table: str, columns: dict[str, str]) -> None:
+        existing = {row["name"] for row in conn.execute(f"PRAGMA table_info({table})")}
+        for name, declaration in columns.items():
+            if name not in existing:
+                conn.execute(f"ALTER TABLE {table} ADD COLUMN {name} {declaration}")
 
     @contextmanager
     def _connect(self):
@@ -120,15 +135,18 @@ class Storage:
             return dict(row) if row else None
 
     def finish_run(self, run_id: str, status: str, *, latency_ms=None, input_tokens=None, output_tokens=None,
-                   estimated_cost=None, decision=None, action=None, error=None):
+                   estimated_cost=None, decision=None, action=None, routing=None, observability=None, error=None):
         with self._connect() as conn:
             conn.execute(
                 "UPDATE runs SET status=?, finished_at=?, latency_ms=?, input_tokens=?, output_tokens=?,"
-                " estimated_cost=?, decision_json=?, action_json=?, error=? WHERE run_id=?",
+                " estimated_cost=?, decision_json=?, action_json=?, routing_json=?, observability_json=?, error=?"
+                " WHERE run_id=?",
                 (
                     status, _now(), latency_ms, input_tokens, output_tokens, estimated_cost,
                     json.dumps(decision) if decision is not None else None,
                     json.dumps(action) if action is not None else None,
+                    json.dumps(routing) if routing is not None else None,
+                    json.dumps(observability) if observability is not None else None,
                     error, run_id,
                 ),
             )
@@ -187,16 +205,16 @@ class Storage:
 
     def upsert_queue_item(self, message_id: str, run_id: str, test_id: str | None, mailbox: str, state: str,
                           proposed_department: str | None, reasons: list[str], confidence: float | None,
-                          outbox_id: str | None, event: str):
+                          outbox_id: str | None, event: str, routing: dict | None = None):
         now = _now()
         history = [{"at": now, "event": event, "mailbox": mailbox, "state": state}]
         with self._connect() as conn:
             conn.execute(
                 "INSERT OR IGNORE INTO queue_items (message_id, run_id, test_id, mailbox, state, proposed_department,"
-                " reasons_json, confidence, outbox_id, history_json, created_at, updated_at)"
-                " VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
+                " reasons_json, confidence, outbox_id, routing_json, history_json, created_at, updated_at)"
+                " VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)",
                 (message_id, run_id, test_id, mailbox, state, proposed_department, json.dumps(reasons), confidence,
-                 outbox_id, json.dumps(history), now, now),
+                 outbox_id, json.dumps(routing) if routing is not None else None, json.dumps(history), now, now),
             )
 
     def update_queue_item(self, message_id: str, event: str, **fields):
@@ -222,6 +240,7 @@ class Storage:
     def _queue_row(row) -> dict:
         item = dict(row)
         item["reasons"] = json.loads(item.pop("reasons_json") or "[]")
+        item["routing"] = json.loads(item.pop("routing_json") or "null")
         item["history"] = json.loads(item.pop("history_json"))
         return item
 
@@ -253,6 +272,8 @@ class Storage:
             result = dict(run)
             result["decision"] = json.loads(result.pop("decision_json")) if result["decision_json"] else None
             result["action"] = json.loads(result.pop("action_json")) if result["action_json"] else None
+            result["routing"] = json.loads(result.pop("routing_json") or "null")
+            result["observability"] = json.loads(result.pop("observability_json") or "null")
             result["tool_calls"] = [
                 {
                     "tool_name": r["tool_name"],

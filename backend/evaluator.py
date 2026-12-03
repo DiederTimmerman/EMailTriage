@@ -195,4 +195,6 @@ def evaluate_run(
         "output_tokens": run.get("output_tokens"),
         "estimated_cost": run.get("estimated_cost"),
         "llm_kind": run.get("llm_kind"),
+        "routing": run.get("routing"),
+        "observability": run.get("observability"),
     }

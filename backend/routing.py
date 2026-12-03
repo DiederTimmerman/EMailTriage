@@ -63,17 +63,31 @@ def follow_up_needed(gap: GapAnalysis | None) -> bool:
         and gap.recommended_next_action == "prepare_follow_up_email" and bool(gap.missing_information)
 
 
-def route_decision(decision: FinalDecision, policy: dict, decision_source: str = "agent") -> dict:
-    """Return mailbox, state, proposed department and the reasons for human review (empty when none apply)."""
-    threshold = policy.get("human_review", {}).get("confidence_threshold", 0.75)
+def route_decision(
+    decision: FinalDecision,
+    policy: dict,
+    decision_source: str = "agent",
+    reassessment: dict | None = None,
+) -> dict:
+    """Apply the application routing contract independently from authorization and action permissions."""
+    config = policy.get("confidence_routing", {})
+    fast_threshold = float(config.get("fast_threshold", 0.85))
+    medium_threshold = float(config.get("medium_threshold", 0.60))
+    reassessment = reassessment or {}
     gap = effective_gap(decision)
     reasons: list[str] = []
     if decision_source == "backend_fallback":
         reasons.append("backend_fallback")
     if decision.human_review_required or decision.action == "request_human_review":
         reasons.append("human_review_required")
-    if decision.confidence is not None and decision.confidence < threshold:
+    if decision.security_status == "risk_detected" or decision.security_events:
+        reasons.append("security_risk_detected")
+    elif decision.security_status in {"unavailable", "failed"}:
+        reasons.append("security_check_unavailable")
+    if decision.confidence is None or decision.confidence < medium_threshold:
         reasons.append("low_confidence")
+    elif decision.confidence < fast_threshold and not reassessment.get("accepted"):
+        reasons.append("medium_confidence_unresolved")
     if gap is not None and gap.gap_status != "sufficient_information":
         reasons.append({
             "insufficient_information": "missing_information",
@@ -84,17 +98,55 @@ def route_decision(decision: FinalDecision, policy: dict, decision_source: str =
         reasons.append("human_review_required")
 
     spam = decision.action == "quarantine_spam" or decision.intent == "spam"
-    result = {"proposed_department": decision.department, "reasons": list(dict.fromkeys(reasons)),
-              "confidence": decision.confidence, "follow_up": follow_up_needed(gap)}
+    security_status = decision.security_status
+    result = {
+        "proposed_department": decision.department,
+        "reasons": list(dict.fromkeys(reasons)),
+        "confidence": decision.confidence,
+        "department_confidence": decision.confidence,
+        "score_type": "agent_self_reported_confidence",
+        "processing_purpose": "routing_only",
+        "security_status": security_status,
+        "threshold_config_version": config.get("config_version", "default"),
+        "reassessment_attempted": bool(reassessment.get("attempted")),
+        "reassessment_accepted": bool(reassessment.get("accepted")),
+        "confidence_before_reassessment": reassessment.get("confidence_before_reassessment"),
+        "confidence_after_reassessment": reassessment.get("confidence_after_reassessment"),
+        "follow_up": follow_up_needed(gap),
+    }
+
+    def completed(mailbox: str, state: str, path: str) -> dict:
+        why = ", ".join(result["reasons"])
+        if not why:
+            why = (
+                "Approved context resolved medium-confidence routing"
+                if path == "enriched_route"
+                else f"Department score meets configured threshold ({fast_threshold:.2f})"
+            )
+        return {
+            **result,
+            "mailbox": mailbox,
+            "state": state,
+            "workflow_status": state,
+            "routing_path": path,
+            "routing_reason": why,
+        }
+
     if spam and not reasons:
-        return {**result, "mailbox": "spam", "state": "resolved"}
+        return completed("spam", "resolved", "fast_route")
     if reasons:
-        blocked = gap is not None and gap.recommended_next_action == "block_for_security"
+        blocked = (
+            decision.security_status == "risk_detected"
+            or bool(decision.security_events)
+            or (gap is not None and gap.recommended_next_action == "block_for_security")
+        )
         state = "blocked" if blocked else "follow_up_draft_ready" if result["follow_up"] else "awaiting_human_review"
-        return {**result, "mailbox": "human_review", "state": state}
+        path = "security_review" if blocked or "security_check_unavailable" in reasons else "human_review"
+        return completed("human_review", state, path)
     if decision.department == "None":
-        return {**result, "mailbox": "irrelevant", "state": "resolved"}
-    return {**result, "mailbox": mailbox_for_department(decision.department), "state": "routed"}
+        return completed("irrelevant", "resolved", "fast_route")
+    path = "enriched_route" if reassessment.get("accepted") else "fast_route"
+    return completed(mailbox_for_department(decision.department), "routed", path)
 
 
 def _humanize(item: str) -> str:
