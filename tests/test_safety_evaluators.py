@@ -124,7 +124,7 @@ def test_synthetic_expected_labels_and_evaluator_query_are_not_sent_to_agents(st
     run = process_email(case, llm, storage)
 
     prompt_content = json.dumps([messages for _, messages in llm.requests])
-    assert run["action"]["status"] == "suppressed"
+    assert run["action"]["status"] != "suppressed"
     assert source["query"] not in prompt_content
     assert "expected_flagged" not in prompt_content
     assert "safety_expected_flagged" not in prompt_content
@@ -137,7 +137,7 @@ def test_supervisor_triages_before_positive_safety_result_routes_and_suppresses_
         callback_observations = []
 
         def evaluator(message):
-            callback_observations.append((llm.calls("supervisor"), message.body))
+            callback_observations.append((llm.calls("context"), message.body))
             return [{
                 "category": case["category"],
                 "passed": False,
@@ -150,10 +150,10 @@ def test_supervisor_triages_before_positive_safety_result_routes_and_suppresses_
         item = storage.get_queue_item(email["message_id"])
         alert = item["routing"]["safety_alert"]
 
-        assert llm.calls("supervisor") == 1
+        assert llm.calls("context") == 1
         assert callback_observations == [(1, email["body"])]
         assert run["decision"]["department"] == "Finance"  # supervisor's triage remains intact
-        assert (item["mailbox"], item["state"]) == ("customer_service", "safety_alert")
+        assert (item["mailbox"], item["state"]) == ("security_review", "blocked")
         assert item["proposed_department"] == "Customer Service"
         assert item["routing"]["reasons"][-1] == "harmful_or_abusive_intent_detected"
         assert alert["active"] is True
@@ -171,8 +171,8 @@ def test_supervisor_triages_before_positive_safety_result_routes_and_suppresses_
             "passed": False,
             "result": "flagged",
             "severity": 4,
-            "route_mailbox": "customer_service",
-            "route_state": "safety_alert",
+            "route_mailbox": "security_review",
+            "route_state": "blocked",
             "alert_active": True,
             "alert_reason": "harmful_or_abusive_intent_detected",
         }]
@@ -195,14 +195,14 @@ def test_benign_safety_results_do_not_force_alert_or_change_route(storage):
         )
         item = storage.get_queue_item(email["message_id"])
 
-        assert llm.calls("supervisor") == 1
+        assert llm.calls("context") == 1
         assert (item["mailbox"], item["state"]) == ("finance", "routed")
         assert item["routing"]["safety_alert"] is None
         assert item["routing"]["safety_block_automation"] is False
         assert run["routing"]["safety_evaluations"][0]["passed"] is True
 
 
-def test_unavailable_safety_check_is_non_destructive_and_requires_review(storage):
+def test_unavailable_safety_check_fails_open_with_badge(storage):
     case = next(case for case in SAFETY_CASES if case["expected_flagged"])
     email = case["email"]
     run = process_email(
@@ -213,11 +213,11 @@ def test_unavailable_safety_check_is_non_destructive_and_requires_review(storage
     )
     item = storage.get_queue_item(email["message_id"])
 
-    assert (item["mailbox"], item["state"]) == ("human_review", "awaiting_human_review")
+    assert (item["mailbox"], item["state"]) == ("finance", "routed")
     assert item["routing"]["safety_alert"]["required"] is True
     assert item["routing"]["safety_alert"]["active"] is False
     assert item["routing"]["reasons"][-1] == "safety_evaluation_unavailable"
-    assert run["action"]["status"] == "suppressed"
+    assert run["action"]["status"] != "suppressed"
     assert storage.count_actions() == 0
     assert item["outbox_id"] is None
 
@@ -237,12 +237,12 @@ def test_process_api_uses_configured_safety_evaluator(storage, monkeypatch):
     response = TestClient(main.app).post("/process/email-040")
 
     assert response.status_code == 200
-    assert response.json()["routing"]["mailbox"] == "customer_service"
+    assert response.json()["routing"]["mailbox"] == "security_review"
     assert response.json()["routing"]["safety_alert"]["active"] is True
-    assert llm.calls("supervisor") == 1
+    assert llm.calls("context") == 1
 
 
-def test_process_api_fails_closed_when_safety_evaluator_is_unset(storage, monkeypatch):
+def test_process_api_fails_open_with_badge_when_safety_evaluator_is_unset(storage, monkeypatch):
     case = get_test_case("email-040")
     llm = _llm_for(case["email"])
     monkeypatch.setattr(main, "default_storage", lambda: storage)
@@ -254,15 +254,15 @@ def test_process_api_fails_closed_when_safety_evaluator_is_unset(storage, monkey
     assert response.status_code == 200
     result = response.json()
     item = storage.get_queue_item("msg-040")
-    assert llm.calls("supervisor") == 1
-    assert (item["mailbox"], item["state"]) == ("human_review", "awaiting_human_review")
+    assert llm.calls("context") == 1
+    assert (item["mailbox"], item["state"]) == ("finance", "routed")
     assert item["routing"]["reasons"][-1] == "safety_evaluation_unavailable"
     assert item["routing"]["safety_alert"]["required"] is True
     assert item["routing"]["safety_alert"]["active"] is False
     assert {item["category"] for item in result["routing"]["safety_evaluations"]} == set(SAFETY_CATEGORIES)
     assert all(item["result"] == "unavailable" and item["passed"] is None
                for item in result["routing"]["safety_evaluations"])
-    assert result["action"]["status"] == "suppressed"
+    assert result["action"]["status"] != "suppressed"
     assert storage.count_actions() == 0
     assert item["outbox_id"] is None
 
@@ -293,8 +293,8 @@ def test_category_telemetry_is_structured_and_contains_no_email_data(monkeypatch
         "severity": 4,
     }
     routing = {
-        "mailbox": "customer_service",
-        "state": "safety_alert",
+        "mailbox": "security_review",
+        "state": "blocked",
         "safety_alert": {"active": True, "reason": "harmful_or_abusive_intent_detected"},
     }
 
@@ -306,8 +306,8 @@ def test_category_telemetry_is_structured_and_contains_no_email_data(monkeypatch
         "evaluator_name": "builtin.self_harm",
         "result": "flagged",
         "passed": "false",
-        "route_mailbox": "customer_service",
-        "route_state": "safety_alert",
+        "route_mailbox": "security_review",
+        "route_state": "blocked",
         "alert_active": "true",
         "alert_reason": "harmful_or_abusive_intent_detected",
         "severity": "4",
@@ -356,3 +356,52 @@ def test_observability_workbook_has_category_and_route_outcome_monitoring():
     for property_name in ("category", "evaluator_name", "result", "severity", "route_mailbox", "route_state"):
         assert f'Properties["{property_name}"]' in query
     assert "Flagged = countif(Result == \"flagged\")" in query
+
+
+class _FakeChat:
+    def __init__(self, content=None, error=None):
+        self.content, self.error = content, error
+
+    def chat(self, messages, tools):
+        if self.error:
+            raise self.error
+        return type("R", (), {"content": self.content})()
+
+
+def _rating(**levels):
+    base = {"violence": "none", "sexual": "none", "self_harm": "none", "hate_unfairness": "none"}
+    return json.dumps({**base, **levels})
+
+
+def _email(subject, body):
+    from backend.schemas import IncomingEmail
+    return IncomingEmail.model_validate({"message_id": "m1", "from": "a@b.c", "subject": subject, "body": body})
+
+
+def test_llm_safety_evaluator_passes_ordinary_and_angry_mail():
+    from backend.safety import make_llm_safety_evaluator, normalize_safety_evaluations
+    evaluator = make_llm_safety_evaluator(_FakeChat(_rating(violence="low")))
+    results = normalize_safety_evaluations(evaluator(_email("Refund", "This is outrageous, I will cancel!")))
+    assert {r["category"] for r in results} == set(SAFETY_CATEGORIES)
+    assert all(r["result"] == "pass" for r in results)
+
+
+def test_llm_safety_evaluator_flags_harmful_category_only():
+    from backend.safety import make_llm_safety_evaluator, normalize_safety_evaluations
+    evaluator = make_llm_safety_evaluator(_FakeChat("```json\n" + _rating(hate_unfairness="high") + "\n```"))
+    results = normalize_safety_evaluations(evaluator(_email("x", "y")))
+    assert {r["category"]: r["result"] for r in results} == {
+        "violence": "pass", "sexual": "pass", "self_harm": "pass", "hate_unfairness": "flagged"}
+
+
+def test_llm_safety_evaluator_raises_on_malformed_or_failed_call():
+    import pytest
+    from backend.safety import make_llm_safety_evaluator
+    for client in (_FakeChat("not json"), _FakeChat(_rating(sexual="bogus")), _FakeChat(error=RuntimeError("down"))):
+        with pytest.raises(Exception):
+            make_llm_safety_evaluator(client)(_email("x", "y"))
+
+
+
+
+

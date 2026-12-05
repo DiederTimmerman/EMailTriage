@@ -3,7 +3,7 @@ from pathlib import Path
 
 from backend import outbox
 from backend.orchestrator import get_test_case, process_email
-from backend.prompts import build_supervisor_prompt
+from backend.prompts import build_context_prompt, build_supervisor_prompt
 from backend.routing import route_decision
 from backend.schemas import FinalDecision
 from backend.tools import load_json
@@ -34,6 +34,38 @@ def test_configured_threshold_boundaries_choose_the_expected_path():
     supervisor_prompt = build_supervisor_prompt(POLICY)
     assert "confidence_routing" not in supervisor_prompt
     assert '"confidence_threshold": 0.75' not in supervisor_prompt
+
+
+def test_high_confidence_routes_even_when_agent_sets_human_review_flag():
+    routed = route_decision(
+        decision(
+            department="Finance",
+            action="request_human_review",
+            sufficient_to_route=True,
+            confidence=0.95,
+            human_review_required=True,
+            gap_analysis={
+                "gap_status": "sufficient_information",
+                "missing_information": [],
+                "recommended_next_action": "continue_processing",
+                "human_review_required": True,
+            },
+        ),
+        POLICY,
+    )
+
+    assert (routed["mailbox"], routed["state"]) == ("finance", "routed")
+    assert "human_review_required" not in routed["reasons"]
+
+
+def test_prompts_separate_missing_information_and_unrelated_mail_from_review():
+    context_prompt = build_context_prompt(POLICY)
+    supervisor_prompt = build_supervisor_prompt(POLICY)
+
+    assert "Do not request human review solely because" in context_prompt
+    assert "routes that draft to the Outbox" in supervisor_prompt
+    assert "Classify clear phishing/scam solicitations" in supervisor_prompt
+    assert "news/weather bulletins" in supervisor_prompt
 
 
 def test_refund_and_billing_policy_routes_by_intent():
@@ -92,7 +124,7 @@ def test_email_044_refund_status_routes_to_finance_without_payment_gap(storage):
     assert run["routing"]["state"] == "routed"
     assert run["routing"]["follow_up"] is False
     assert run["decision"]["applied_policy_rules"] == ["ROUTE-018"]
-    supervisor_prompt = next(messages[0]["content"] for role, messages in llm.requests if role == "supervisor")
+    supervisor_prompt = next(messages[0]["content"] for role, messages in llm.requests if role == "context")
     assert '"intent":"refund_status","department":"Finance"' in supervisor_prompt
     assert "Keep decision_reason concise" in supervisor_prompt
     assert "Context changed the provisional recommendation:" not in supervisor_prompt
@@ -113,12 +145,12 @@ def test_medium_confidence_uses_one_approved_context_reassessment(storage):
 
     run = process_email(get_test_case("email-040"), llm, storage, safety_evaluator=all_pass_safety_evaluator)
 
-    assert llm.calls("supervisor") == 2
+    assert llm.calls("supervisor") == 1
     assert run["routing"]["routing_path"] == "enriched_route"
     assert run["routing"]["reassessment_attempted"] is True
     assert run["routing"]["reassessment_accepted"] is True
     assert run["decision"]["confidence"] == 0.91
-    assert run["observability"]["model_calls"] == 4
+    assert run["observability"]["model_calls"] == 3
     assert storage.get_queue_item("msg-040")["routing"]["workflow_status"] == "routed"
 
 
@@ -135,7 +167,7 @@ def test_medium_reassessment_that_does_not_resolve_uncertainty_stays_in_review(s
 
     run = process_email(get_test_case("email-040"), llm, storage, safety_evaluator=all_pass_safety_evaluator)
 
-    assert llm.calls("supervisor") == 2
+    assert llm.calls("supervisor") == 1
     assert run["routing"]["reassessment_attempted"] is True
     assert run["routing"]["reassessment_accepted"] is False
     assert run["routing"]["routing_path"] == "human_review"
@@ -144,14 +176,14 @@ def test_medium_reassessment_that_does_not_resolve_uncertainty_stays_in_review(s
 
 def test_unapproved_or_unhelpful_context_skips_reassessment(storage):
     llm = RoutedLLM(
-        classification=[classification_json()],
+        classification=[classification_json(processing_purpose="routing_only")],
         context=[context_json(authorization_status="unverified", verified_facts=[])],
         supervisor=[decision_json(confidence=0.72), decision_json(confidence=0.99)],
     )
 
     run = process_email(get_test_case("email-040"), llm, storage, safety_evaluator=all_pass_safety_evaluator)
 
-    assert llm.calls("supervisor") == 1
+    assert llm.calls("supervisor") == 0
     assert run["routing"]["reassessment_attempted"] is False
     assert run["routing"]["routing_path"] == "human_review"
 
@@ -180,10 +212,11 @@ def test_security_risk_and_unavailable_checks_override_confident_fast_routing():
     assert risk["follow_up"] is False
     assert risk["safety_block_automation"] is True
 
+    # The agent has no security tool, so a self-reported "unavailable" must not force review.
     unavailable = route_decision(decision(confidence=0.99, security_status="unavailable"), POLICY)
-    assert unavailable["routing_path"] == "security_review"
-    assert unavailable["mailbox"] == "human_review"
-    assert "security_check_unavailable" in unavailable["reasons"]
+    assert unavailable["routing_path"] == "fast_route"
+    assert unavailable["mailbox"] != "human_review"
+    assert "security_check_unavailable" not in unavailable["reasons"]
 
 
 def test_sufficient_high_confidence_case_ignores_contradictory_review_flag(storage):
@@ -288,7 +321,7 @@ def test_run_and_queue_expose_routing_and_per_email_observability(storage, monke
     assert run["observability"]["prompt_version"] == run["prompt_version"]
     assert run["observability"]["policy_version"] == run["policy_version"]
     assert run["observability"]["threshold_config_version"] == POLICY["confidence_routing"]["config_version"]
-    assert run["observability"]["model_calls"] == 4
+    assert run["observability"]["model_calls"] == 2
     assert run["observability"]["tool_calls"] == 1
     assert run["observability"]["total_latency_ms"] >= 0
     queue_response = TestClient(main.app).get("/queue/msg-040").json()
@@ -372,3 +405,18 @@ def test_workbook_is_valid_and_contains_the_required_queries():
     assert 'Errors429 = sum(tolong(Measurements["429_count"]))' in all_queries
     assert '| render barchart' in all_queries
     assert "InputTokens = sum(tolong(Measurements[\"input_tokens\"]))" in all_queries
+
+
+def test_ordinary_mail_never_lands_in_security_review_but_flagged_safety_does():
+    clean = [{'category': 'hate_unfairness', 'passed': True, 'result': 'passed', 'severity': 0}]
+    flagged = [{'category': 'violence', 'passed': False, 'result': 'flagged', 'severity': 4}]
+    unavailable = [{'category': 'violence', 'passed': None, 'result': 'unavailable', 'severity': None}]
+    ok = decision(department='Finance', confidence=0.95, security_status='passed')
+
+    assert route_decision(ok, POLICY, safety_evaluations=clean)['mailbox'] == 'finance'
+    assert route_decision(ok, POLICY, safety_evaluations=unavailable)['mailbox'] == 'finance'  # fails open with a badge
+    assert route_decision(ok, POLICY, safety_evaluations=flagged)['mailbox'] == 'security_review'
+
+
+
+

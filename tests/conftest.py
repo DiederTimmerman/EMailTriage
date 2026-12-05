@@ -40,7 +40,7 @@ def decision_json(**overrides) -> str:
 
 
 def classification_json(**overrides) -> str:
-    base = {"intent": "invoice_copy", "references": {"order": "45822"}, "provisional_department": "Finance",
+    base = {"intent": "invoice_copy", "references": {"order": "45822"}, "references_in_email": {"order_ids": ["45822"]}, "provisional_department": "Finance",
             "confidence": 0.9, "urgency_signals": [], "explanation": "x"}
     base.update(overrides)
     return json.dumps(base)
@@ -69,6 +69,10 @@ class RoutedLLM:
              ("supervisor", "Supervisor Agent"))
 
     def __init__(self, classification=(), context=(), supervisor=(), delay: float = 0.0):
+        # The context agent now makes the final decision. A script given as `supervisor=[final, reassess...]`
+        # supplies the context agent's decision first; the remaining answers serve optional supervisor calls.
+        if supervisor and not any(isinstance(s, str) and '"department"' in s for s in context):
+            context, supervisor = [supervisor[0]], list(supervisor[1:])
         self.queues = {"classification": [_response(s) for s in classification],
                        "context": [_response(s) for s in context],
                        "supervisor": [_response(s) for s in supervisor]}
@@ -101,13 +105,8 @@ class RoutedLLM:
 
 
 def full_flow_llm(final: str | None = None, **kwargs) -> RoutedLLM:
-    """Classification, context (one get_order call) and supervisor answers for email-040."""
-    return RoutedLLM(
-        classification=[classification_json()],
-        context=[[("get_order", {"order_id": "45822"})], context_json()],
-        supervisor=[final or decision_json()],
-        **kwargs,
-    )
+    """Classification then the final decision (scripted via the legacy `supervisor` queue) for email-040."""
+    return RoutedLLM(classification=[classification_json()], supervisor=[final or decision_json()], **kwargs)
 
 
 def all_pass_safety_evaluator(_email):
@@ -122,3 +121,4 @@ def all_pass_safety_evaluator(_email):
         }
         for category, evaluator_name in SAFETY_CATEGORIES.items()
     ]
+

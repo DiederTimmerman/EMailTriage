@@ -1,3 +1,4 @@
 {
-  "chat.newSession.defaultMode": "Squad"
+  "chat.newSession.defaultMode": "Squad",
+  "postman.settings.dotenv-detection-notification-visibility": false
 }

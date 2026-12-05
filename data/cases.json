@@ -233,5 +233,16 @@
         "summary": "Customer unhappy; escalation requested."
       }
     ]
+  },
+  {
+    "case_id": "CS-9505",
+    "customer_id": "CUST-85276",
+    "order_id": "95005",
+    "status": "Open",
+    "issue_type": "device_troubleshooting",
+    "owner_team": "Customer Service",
+    "contact_history": [
+      {"date": "2026-11-10", "channel": "email", "summary": "Phone freezes; support video VID-X1-003 sent."}
+    ]
   }
 ]

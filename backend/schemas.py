@@ -70,8 +70,22 @@ class GapAnalysis(BaseModel):
     human_review_required: bool = False
 
 
+class SupportAnswer(BaseModel):
+    """Product-support video found by the support tool (mock data) for a product the customer ordered."""
+
+    video_id: str
+    title: str = ""
+    url: str = ""
+    summary: str = ""
+    product_name: str = ""
+    mock: bool = True
+
+
+UnresolvedIssue = Literal["classification_conflict", "multi_intent_ownership", "fallback_requires_reasoning"]
+
+
 class FinalDecision(BaseModel):
-    """Final decision schema produced by the supervisor agent."""
+    """Final decision schema produced by the context agent (and, for unresolved issues only, the supervisor)."""
 
     department: Department
     priority: Priority
@@ -82,6 +96,8 @@ class FinalDecision(BaseModel):
     confidence: Optional[float] = Field(default=None, ge=0.0, le=1.0)
     gap_analysis: Optional[GapAnalysis] = None
     follow_up_email: Optional[FollowUpDraft] = None
+    support_answer: Optional[SupportAnswer] = None
+    unresolved_issue: Optional[UnresolvedIssue] = None
     customer_id: Optional[str] = None
     order_id: Optional[str] = None
     case_id: Optional[str] = None
@@ -118,6 +134,11 @@ class ClassificationResult(BaseModel):
     confidence: Optional[float] = Field(default=None, ge=0.0, le=1.0)
     urgency_signals: list[str] = Field(default_factory=list)
     explanation: str = ""
+    # Provisional structured hints for the retrieval planner. Mentioned in the email, never verified.
+    processing_purpose: Literal["routing_only", "case_handling"] = "case_handling"
+    references_in_email: dict[str, list[str]] = Field(default_factory=dict)
+    product_in_email: Optional[str] = None
+    information_needs: list[str] = Field(default_factory=list)
 
 
 class VerifiedFact(BaseModel):

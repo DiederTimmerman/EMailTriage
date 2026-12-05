@@ -13,48 +13,53 @@ from tests.conftest import (
 )
 
 
-def test_pipeline_runs_three_agents_and_one_executor(storage):
+def test_pipeline_runs_sequentially_with_planner_and_no_supervisor(storage):
     llm = full_flow_llm()
     run = process_email(get_test_case("email-040"), llm, storage, safety_evaluator=all_pass_safety_evaluator)
 
     assert run["status"] == "completed" and run["mode"] == "maf"
     assert [o["agent_name"] for o in run["agent_outputs"]] == [
-        "classification_agent", "customer_context_agent", "supervisor_agent"]
+        "classification_agent", "retrieval_planner", "customer_context_agent"]
     assert run["action"]["action"] == "create_ticket"
-    assert run["input_tokens"] == 100 + 50 + 100 + 100
+    assert run["input_tokens"] == 100 + 100  # the supervisor is an exception resolver and was not called
     assert [c["tool_name"] for c in run["tool_calls"]] == ["get_order"]
+    trace = next(o for o in run["agent_outputs"] if o["agent_name"] == "retrieval_planner")["output"]
+    assert trace["calls"][0]["tool"] == "get_order" and trace["calls"][0]["reason"]
+    assert llm.calls("supervisor") == 0
 
 
-def test_classification_and_context_run_in_parallel_before_supervisor(storage):
-    llm = full_flow_llm(delay=0.3)
-    process_email(get_test_case("email-040"), llm, storage, safety_evaluator=all_pass_safety_evaluator)
-
-    cls_start, cls_end = llm.intervals["classification"]
-    ctx_start, ctx_end = llm.intervals["context"]
-    assert ctx_start < cls_end and cls_start < ctx_end  # time ranges overlap: true parallelism
-    assert llm.requests[-1][0] == "supervisor"  # supervisor only starts after both branches finished
-    assert llm.calls("context") == 2
-
-
-def test_agents_do_not_see_each_others_output_but_supervisor_sees_both(storage):
-    llm = RoutedLLM(
-        classification=[classification_json(explanation="CLS-MARK")],
-        context=[[("get_order", {"order_id": "45822"})],
-                 context_json(verified_facts=[{"fact": "CTX-MARK", "source": "orders.json:45822"}])],
-        supervisor=[decision_json()],
-    )
+def test_context_agent_sees_classification_and_retrieval_but_not_expectations(storage):
+    llm = RoutedLLM(classification=[classification_json(explanation="CLS-MARK")], context=[decision_json()])
     process_email(get_test_case("email-040"), llm, storage, safety_evaluator=all_pass_safety_evaluator)
     user = {}
     for role, msgs in llm.requests:
-        user.setdefault(role, "")
-        user[role] += json.dumps(msgs[1:])
+        user[role] = user.get(role, "") + json.dumps(msgs[1:])
 
-    assert "CTX-MARK" not in user["classification"] and "CLS-MARK" not in user["context"]
-    assert "trusted_identity" not in user["classification"]
-    assert "CLS-MARK" in user["supervisor"] and "CTX-MARK" in user["supervisor"]
+    assert "CLS-MARK" not in user["classification"] and "trusted_identity" not in user["classification"]
+    assert "CLS-MARK" in user["context"] and "orders.json" in user["context"]
     for text in user.values():
         assert '"expected"' not in text and '"test_setup"' not in text
 
+
+def test_supervisor_runs_only_for_unresolved_issue(storage):
+    llm = RoutedLLM(
+        classification=[classification_json()],
+        context=[decision_json(unresolved_issue="multi_intent_ownership", confidence=0.7)],
+        supervisor=[decision_json(confidence=0.93)],
+    )
+    run = process_email(get_test_case("email-040"), llm, storage, safety_evaluator=all_pass_safety_evaluator)
+
+    assert llm.calls("supervisor") == 1
+    assert [o["agent_name"] for o in run["agent_outputs"]][-1] == "supervisor_agent"
+    assert run["decision"]["confidence"] == 0.93
+
+
+def test_routing_only_email_makes_zero_customer_context_calls(storage):
+    llm = RoutedLLM(classification=[classification_json(processing_purpose="routing_only")],
+                    context=[decision_json()])
+    run = process_email(get_test_case("email-040"), llm, storage, safety_evaluator=all_pass_safety_evaluator)
+
+    assert run["tool_calls"] == []
 
 def test_failed_branch_skips_supervisor_and_falls_back_to_human_review(storage):
     llm = RoutedLLM(classification=["not json"], context=[context_json()], supervisor=[decision_json()])
@@ -150,5 +155,6 @@ def test_process_email_span_has_ids_and_no_email_content(storage):
     top = spans["triage.process_email"].attributes
     assert top["run.status"] == "completed" and top["run.id"] and "triage.mode" not in top
     names = {s.attributes["executor.name"] for s in exporter.get_finished_spans() if "executor.name" in s.attributes}
-    assert names == {"classification_agent", "customer_context_agent", "supervisor_agent"}
+    assert names == {"classification_agent", "retrieval_planner", "customer_context_agent"}
     assert case["email"]["body"][:30] not in json.dumps([dict(s.attributes) for s in spans.values()])
+

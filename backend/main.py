@@ -2,10 +2,11 @@ from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 
-from backend import dashboard, outbox, review
+from backend import dashboard, evaluation, outbox, review
 from backend.evaluator import evaluate_run
 from backend.llm import FoundryClient, FoundryConfigError
 from backend.orchestrator import get_test_case, load_test_cases, process_email
+from backend.safety import make_llm_safety_evaluator
 from backend.schemas import FinalDecision, IncomingEmail
 from backend.storage import RUNTIME_DIR, default_storage
 from backend.telemetry import setup_tracing
@@ -62,8 +63,55 @@ def process(test_id: str, reset: bool = False):
         case,
         client,
         default_storage(),
-        safety_evaluator=getattr(app.state, "safety_evaluator", None),
+        safety_evaluator=getattr(app.state, "safety_evaluator", None) or make_llm_safety_evaluator(client),
     )
+
+
+@app.post("/batch/run")
+def batch_run(workers: int = 4, reset: bool = True):
+    from backend import batch
+    return batch.start_batch(workers, reset)
+
+
+@app.post("/evaluation/run")
+def evaluation_run(split: str, workers: int = 4):
+    """Score a labelled split in an isolated subprocess (own dataset, database and outbox)."""
+    try:
+        return evaluation.start(split, workers)
+    except ValueError as error:
+        raise HTTPException(422, detail=str(error))
+    except evaluation.EvaluationBusy as error:
+        raise HTTPException(409, detail=str(error))
+
+
+@app.get("/evaluation/job/{job_id}")
+def evaluation_job(job_id: str):
+    status = evaluation.job_status(job_id)
+    if status is None:
+        raise HTTPException(404, detail="Unknown evaluation job")
+    return status
+
+
+@app.get("/evaluation/runs")
+def evaluation_runs(split: str | None = None):
+    return evaluation.list_runs(split)
+
+
+@app.get("/evaluation/runs/{name}")
+def evaluation_get(name: str):
+    run = evaluation.get_run(name)
+    if run is None:
+        raise HTTPException(404, detail="Evaluation run not found")
+    return run
+
+
+@app.get("/batch/{job_id}")
+def batch_status(job_id: str):
+    from backend import batch
+    job = batch.JOBS.get(job_id)
+    if job is None:
+        raise HTTPException(404, detail="Unknown batch job")
+    return batch.public(job)
 
 
 @app.get("/runs/{run_id}")

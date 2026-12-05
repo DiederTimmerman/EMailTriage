@@ -23,7 +23,7 @@ from backend.schemas import (
 from backend.safety import normalize_safety_evaluations, unavailable_safety_evaluations
 from backend.storage import Storage
 from backend.telemetry import span
-from backend.tools import load_json
+from backend.tools import active_dataset, load_json
 
 MAX_ROUNDS = 8
 DUPLICATE_WAIT_SECONDS = 30.0
@@ -32,7 +32,8 @@ MODE = "maf"
 
 def load_test_cases() -> list[dict]:
     cases = load_json("emails.json")
-    safety_cases = load_json("safety_evaluation_cases.json")
+    # Labelled evaluation splits are scored on triage fields only; the safety fixtures belong to the default set.
+    safety_cases = load_json("safety_evaluation_cases.json") if active_dataset() == "default" else []
     for safety_case in safety_cases:
         category = safety_case["category"]
         expected_flagged = safety_case["expected_flagged"]

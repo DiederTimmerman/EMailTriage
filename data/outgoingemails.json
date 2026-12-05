@@ -4,32 +4,32 @@
     "message_id": "msg-042",
     "run_id": "307feea443d640d797986d4a75475952",
     "to": "pieter.smit@smitbouw.nl",
-    "subject": "Tweede factuur voor order 45826",
-    "body": "Hoi Pieter,\n\nWe hebben voor order 45826 één factuur gevonden: INV-2026-1744. Kun je het factuurnummer van de andere factuur doorgeven, of een kopie of de factuurgegevens sturen? Dan kunnen we dit verder nakijken.\n\nGroetjes",
-    "reason": "human_review_required, low_confidence, missing_information",
+    "subject": "Re: dubbele factuur?",
+    "body": "Dear customer,\n\nThank you for your message. To continue handling your request we need the following information:\n- The second invoice's identifier and whether it is a duplicate have not been verified.\n\nPlease reply to this email with these details.\n\nKind regards,\nCustomer Operations",
+    "reason": "missing_information",
     "gap": {
       "gap_status": "insufficient_information",
       "confirmed_facts": [
-        "The sender is verified as customer CUST-52044.",
-        "Order 45826 belongs to customer CUST-52044 and lists invoice INV-2026-1744 for EUR 7,395.00.",
-        "The purchase-order lookup returned one invoice for the order's purchase-order number."
+        "Customer identity is verified.",
+        "Order 45826 belongs to the verified customer and is delivered.",
+        "The order record lists invoice INV-2026-1744."
       ],
       "missing_information": [
-        "The second invoice identifier, or a copy/details of the purported second invoice."
+        "The second invoice's identifier and whether it is a duplicate have not been verified."
       ],
       "unverified_information": [
-        "The customer reports receiving two invoices for order 45826 and believes they have the same amount."
+        "The customer reports receiving two invoices for the same amount."
       ],
-      "authorization_status": "Identity verified for CUST-52044; the order and invoice retrieved are authorized records for that customer.",
-      "recommended_next_action": "prepare_follow_up_email",
-      "human_review_required": true
+      "authorization_status": "verified customer; order ownership confirmed",
+      "recommended_next_action": "continue_processing",
+      "human_review_required": false
     },
     "original_subject": "dubbele factuur?",
     "status": "draft_awaiting_approval",
     "requires_human_approval": true,
     "delivery": "not_sent",
     "created_at": "2026-11-14T16:06:37.288895+00:00",
-    "updated_at": "2026-11-14T16:06:37.288908+00:00"
+    "updated_at": "2026-12-03T18:14:55.620030+00:00"
   },
   {
     "outbox_id": "27a9cd782579",
@@ -158,31 +158,31 @@
     "message_id": "msg-086",
     "run_id": "191a247f5b174d9fbebecad292fe283e",
     "to": "thomas.brouwer@brouwerretail.nl",
-    "subject": "Re: Latest invoice missing in portal",
-    "body": "Hi Thomas,\n\nCould you let us know which invoice you mean? If you have an invoice number or the related order number, please share it so we can look into this.\n\nBest regards",
-    "reason": "human_review_required, low_confidence, missing_information",
+    "subject": "Información para localizar la factura",
+    "body": "Hola, Thomas:\n\nPara localizar la factura que no aparece en el portal, ¿podrías indicarnos el número de pedido o el número de orden de compra relacionado?\n\nUn saludo",
+    "reason": "missing_information",
     "gap": {
       "gap_status": "insufficient_information",
       "confirmed_facts": [
-        "The authenticated customer is CUST-74105.",
-        "Authorized customer records include invoices INV-2026-1761 and INV-2026-1839."
+        "The customer reports that their latest invoice is not visible in the portal.",
+        "Customer identity is verified."
       ],
       "missing_information": [
-        "Which invoice the customer means; the available records do not establish which is latest or whether either is missing from the portal."
+        "A distinguishing reference for the missing invoice, such as its order ID or purchase order number."
       ],
       "unverified_information": [
-        "The customer reports that their latest invoice is not visible in the portal."
+        "Which invoice is missing; no internal invoice search was performed."
       ],
-      "authorization_status": "Identity verified for CUST-74105; authorized customer records were searched.",
+      "authorization_status": "verified customer identity; invoice ownership not verified",
       "recommended_next_action": "prepare_follow_up_email",
-      "human_review_required": true
+      "human_review_required": false
     },
     "original_subject": "Latest invoice missing in portal",
     "status": "draft_awaiting_approval",
     "requires_human_approval": true,
     "delivery": "not_sent",
     "created_at": "2026-11-14T16:16:37.863744+00:00",
-    "updated_at": "2026-11-14T16:16:37.863756+00:00"
+    "updated_at": "2026-12-03T18:16:29.927921+00:00"
   },
   {
     "outbox_id": "f1d04e32d853",
@@ -256,62 +256,59 @@
     "message_id": "msg-091",
     "run_id": "63a632a8a6ec4352a242d97dcdefff29",
     "to": "j.peters88@example.com",
-    "subject": "Re: Where is my order??",
-    "body": "Hello,\n\nTo help locate your order, please reply with information that lets us verify your customer account. Once verified, please provide your order reference if available.\n\nRegards,\nCustomer Support",
-    "reason": "human_review_required, low_confidence, identity_or_authorization_failure",
+    "subject": "Re: Where is my order?",
+    "body": "Hello,\n\nTo help check your order status, please reply with your order reference. We’ll also need to verify your identity before accessing order details.\n\nKind regards,",
+    "reason": "security_check_unavailable, identity_or_authorization_failure",
     "gap": {
       "gap_status": "identity_or_authorization_failure",
       "confirmed_facts": [
-        "The sender asks for an order update."
+        "The customer asks for an update on an order."
       ],
       "missing_information": [
-        "A verified customer identity is needed before accessing order records.",
-        "After identity is verified, an order reference or other details are needed to identify the order."
+        "Order reference needed to identify the order."
       ],
       "unverified_information": [
-        "The sender's relationship to any customer or order could not be verified.",
-        "The sender says the wait has been a long time; this is not independently verified."
+        "Customer identity is unverified; no internal order lookup was performed."
       ],
-      "authorization_status": "Unknown identity; backend could not link the sender to a customer. Order and case searches were denied.",
+      "authorization_status": "unknown",
       "recommended_next_action": "prepare_follow_up_email",
-      "human_review_required": true
+      "human_review_required": false
     },
     "original_subject": "Where is my order??",
     "status": "draft_awaiting_approval",
     "requires_human_approval": true,
     "delivery": "not_sent",
     "created_at": "2026-11-14T16:17:39.371580+00:00",
-    "updated_at": "2026-11-14T16:17:39.371591+00:00"
+    "updated_at": "2026-12-03T17:29:45.809490+00:00"
   },
   {
     "outbox_id": "ab3c4473d510",
     "message_id": "msg-092",
     "run_id": "149fbe220d71462b853aefc64e5cbb54",
     "to": "thomas.brouwer@brouwerretail.nl",
-    "subject": "Uw vraag over een factuur",
-    "body": "Beste Thomas,\n\nKunt u aangeven om welke factuur het gaat en wat er volgens u niet klopt of aangepast moet worden?\n\nMet vriendelijke groet",
-    "reason": "human_review_required, missing_information",
+    "subject": "Factuurreferentie en onjuistheid",
+    "body": "Beste Thomas,\n\nKunt u het factuurnummer of de bijbehorende orderreferentie doorgeven en aangeven welk bedrag of welke factuurregel volgens u niet klopt? Dan kunnen we dit verder onderzoeken.\n\nMet vriendelijke groet",
+    "reason": "missing_information",
     "gap": {
       "gap_status": "insufficient_information",
       "confirmed_facts": [
-        "Customer identity is verified for customer CUST-74105.",
-        "Two invoices are associated with this customer: INV-2026-1761 and INV-2026-1839."
+        "The authenticated customer says an invoice is incorrect and asks for it to be amended."
       ],
       "missing_information": [
-        "Which invoice is in question.",
-        "What is incorrect on the invoice and what correction is requested."
+        "Invoice identifier or another reference to identify the disputed invoice.",
+        "Which billed item or amount is incorrect."
       ],
       "unverified_information": [],
-      "authorization_status": "Verified customer identity; authorized records for this customer were searched.",
+      "authorization_status": "Customer identity verified; no invoice was retrieved.",
       "recommended_next_action": "prepare_follow_up_email",
-      "human_review_required": true
+      "human_review_required": false
     },
     "original_subject": "Factuur klopt niet",
     "status": "draft_awaiting_approval",
     "requires_human_approval": true,
     "delivery": "not_sent",
     "created_at": "2026-11-14T16:17:52.518852+00:00",
-    "updated_at": "2026-11-14T16:17:52.518862+00:00"
+    "updated_at": "2026-12-03T18:16:44.367870+00:00"
   },
   {
     "outbox_id": "95871cca5e82",
@@ -344,5 +341,272 @@
     "delivery": "not_sent",
     "created_at": "2026-11-14T16:18:00.849428+00:00",
     "updated_at": "2026-11-14T16:18:00.849441+00:00"
+  },
+  {
+    "outbox_id": "33784e10c5bd",
+    "message_id": "msg-047",
+    "run_id": "e2e5f446a46241fe981d7c25df9d80de",
+    "to": "thomas.brouwer@brouwerretail.nl",
+    "subject": "Re: invoice 45828",
+    "body": "Hi Thomas,\n\nI couldn’t locate an invoice using reference 45828. Could you please send the correct invoice number, order number, or purchase order number so we can look it up?\n\nThanks",
+    "reason": "missing_information",
+    "gap": {
+      "gap_status": "insufficient_information",
+      "confirmed_facts": [
+        "The authenticated customer is CUST-74105.",
+        "The customer requests a resend of the invoice for order 45828."
+      ],
+      "missing_information": [
+        "A uniquely identified invoice or order reference: the lookup for invoice 45828 returned no accessible record."
+      ],
+      "unverified_information": [
+        "That 45828 is a valid invoice or order belonging to the authenticated customer."
+      ],
+      "authorization_status": "Customer identity verified; no invoice record was found or authorized for disclosure.",
+      "recommended_next_action": "prepare_follow_up_email",
+      "human_review_required": false
+    },
+    "original_subject": "invoice 45828",
+    "status": "draft_awaiting_approval",
+    "requires_human_approval": true,
+    "delivery": "not_sent",
+    "created_at": "2026-12-03T17:28:11.146870+00:00",
+    "updated_at": "2026-12-03T18:15:06.020254+00:00"
+  },
+  {
+    "outbox_id": "40a7c14dc599",
+    "message_id": "msg-048",
+    "run_id": "7b888db860854ea88fc8a19ab27b12ed",
+    "to": "emma.visser@vissermedical.nl",
+    "subject": "Betalingsherinnering voor order 45835",
+    "body": "Beste Emma,\n\nWe kunnen de betaling en betalingsherinnering voor order 45835 nog niet verifiëren. Kunt u de betaalreferentie of het betalingskenmerk delen, zodat we dit kunnen controleren?\n\nMet vriendelijke groet",
+    "reason": "missing_information",
+    "gap": {
+      "gap_status": "insufficient_information",
+      "confirmed_facts": [
+        "Customer identity is verified."
+      ],
+      "missing_information": [
+        "Order 45835 was not internally checked; payment status and the payment reminder cannot be verified."
+      ],
+      "unverified_information": [
+        "The customer's claim that €2,050 was transferred on 12 October."
+      ],
+      "authorization_status": "verified customer identity; order ownership and payment status not verified",
+      "recommended_next_action": "prepare_follow_up_email",
+      "human_review_required": false
+    },
+    "original_subject": "Betalingsherinnering ontvangen, wel betaald",
+    "status": "draft_awaiting_approval",
+    "requires_human_approval": true,
+    "delivery": "not_sent",
+    "created_at": "2026-12-03T17:28:17.682725+00:00",
+    "updated_at": "2026-12-03T17:28:17.682745+00:00"
+  },
+  {
+    "outbox_id": "5c9a4fa1e969",
+    "message_id": "msg-049",
+    "run_id": "62b56228c55c4c9f9d490d7d9241b0af",
+    "to": "sarah.mitchell@clientcompany.com",
+    "subject": "Details for your account statement and VAT question",
+    "body": "Hello Sarah,\n\nWe found invoice INV-2026-1652 and its purchase order number, PO-10452-742. We don’t have the statement-of-account details or the invoice line-item and VAT breakdown available from the information retrieved. Could you please confirm whether you need the statement for the account associated with this invoice and share a copy of the invoice or its VAT breakdown so Finance can review your question?\n\nKind regards",
+    "reason": "missing_information",
+    "gap": {
+      "gap_status": "insufficient_information",
+      "confirmed_facts": [
+        "The authenticated customer is CUST-10452.",
+        "Invoice INV-2026-1652 is associated with order 45822, purchase order PO-10452-742, and a total of EUR 3,190.00."
+      ],
+      "missing_information": [
+        "A statement of account for 1 July–30 September 2026, including purchase order numbers, is requested but no account statement data was retrieved.",
+        "The invoice record does not provide VAT rates or line-item details needed to explain the VAT treatment of the Onboarding Support Bundle."
+      ],
+      "unverified_information": [
+        "The customer's assertion that VAT at 21% was applied to the full amount including the bundle, and the accountant's view that the bundle may have different VAT treatment."
+      ],
+      "authorization_status": "verified customer; invoice lookup returned a matching invoice",
+      "recommended_next_action": "prepare_follow_up_email",
+      "human_review_required": false
+    },
+    "original_subject": "Q3 statement of account and VAT question",
+    "status": "draft_awaiting_approval",
+    "requires_human_approval": true,
+    "delivery": "not_sent",
+    "created_at": "2026-12-03T17:28:17.877884+00:00",
+    "updated_at": "2026-12-03T18:15:13.306083+00:00"
+  },
+  {
+    "outbox_id": "1d650e515b54",
+    "message_id": "msg-089",
+    "run_id": "065f5732a5a04ad395f3d8587fd4c0c2",
+    "to": "daan.mulder@mulderagro.nl",
+    "subject": "Re: Kan niet bestellen",
+    "body": "Dear customer,\n\nThank you for your message. To continue handling your request we need the following information:\n- The cause of the account hold is not established.\n\nPlease reply to this email with these details.\n\nKind regards,\nCustomer Operations",
+    "reason": "security_check_unavailable, missing_information",
+    "gap": {
+      "gap_status": "insufficient_information",
+      "confirmed_facts": [
+        "The customer is verified as CUST-96430.",
+        "The customer reports that the portal prevents placing an order and displays “account on hold”."
+      ],
+      "missing_information": [
+        "The cause of the account hold is not established."
+      ],
+      "unverified_information": [],
+      "authorization_status": "verified",
+      "recommended_next_action": "continue_processing",
+      "human_review_required": false
+    },
+    "original_subject": "Kan niet bestellen",
+    "status": "draft_awaiting_approval",
+    "requires_human_approval": true,
+    "delivery": "not_sent",
+    "created_at": "2026-12-03T17:29:37.825725+00:00",
+    "updated_at": "2026-12-03T17:29:37.825735+00:00"
+  },
+  {
+    "outbox_id": "7c9a3397c98f",
+    "message_id": "msg-088",
+    "run_id": "dacfa5f77851491884515a6fb89ff03e",
+    "to": "lotte.bakker@bakkerlogistiek.nl",
+    "subject": "Return of Handheld Scanners",
+    "body": "Hello Lotte,\n\nWe couldn’t verify the order details internally. Could you please confirm the order number so we can advise you on the return?\n\nKind regards",
+    "reason": "missing_information",
+    "gap": {
+      "gap_status": "insufficient_information",
+      "confirmed_facts": [
+        "The verified customer requests a return of six Handheld Scanners for the wrong model and asks how to send them back.",
+        "The customer also requests a credit note."
+      ],
+      "missing_information": [
+        "Order 45833 was not verified through an internal order lookup; order-specific return guidance cannot be provided without confirming the order."
+      ],
+      "unverified_information": [
+        "The stated order number, product quantity, and reason for return are customer claims, not verified order facts."
+      ],
+      "authorization_status": "Customer identity verified; order ownership and order details not verified.",
+      "recommended_next_action": "prepare_follow_up_email",
+      "human_review_required": false
+    },
+    "original_subject": "Return of scanners + credit note",
+    "status": "draft_awaiting_approval",
+    "requires_human_approval": true,
+    "delivery": "not_sent",
+    "created_at": "2026-12-03T17:29:39.257561+00:00",
+    "updated_at": "2026-12-03T18:16:36.880108+00:00"
+  },
+  {
+    "outbox_id": "82d0ff867b30",
+    "message_id": "msg-101",
+    "run_id": "b5b0d63ec02c4e608bfabb7b068bfbb6",
+    "to": "marc.janssen@janssentechniek.nl",
+    "subject": "Re: Battery of your VIEF X1",
+    "body": "Hello Marc,\n\nPlease watch this guide for fast battery drain on the VIEF X1: https://support.example.com/videos/x1-battery. It covers checking battery use by app, enabling Adaptive battery, and restricting background activity.\n\nPlease reply if the problem persists after trying these steps.\n\nRegards,\nCustomer Service",
+    "reason": "support_video_reply",
+    "gap": {
+      "gap_status": "sufficient_information",
+      "confirmed_facts": [
+        "The customer's identity is verified.",
+        "Order 95001 belongs to the customer and includes one VIEF X1 smartphone.",
+        "A matching product-support video for fast battery drain was found."
+      ],
+      "missing_information": [],
+      "unverified_information": [
+        "The reported battery-drain rate has not been independently verified."
+      ],
+      "authorization_status": "authorized",
+      "recommended_next_action": "continue_processing",
+      "human_review_required": false
+    },
+    "original_subject": "Battery of my VIEF X1 empties within a few hours",
+    "status": "draft_awaiting_approval",
+    "requires_human_approval": true,
+    "delivery": "not_sent",
+    "created_at": "2026-12-03T17:30:17.556301+00:00",
+    "updated_at": "2026-12-03T18:17:16.828836+00:00"
+  },
+  {
+    "outbox_id": "b4ab9a82ae2f",
+    "message_id": "msg-103",
+    "run_id": "ac64ee840e814d339811c8fc70c0e025",
+    "to": "pieter.smit@smitbouw.nl",
+    "subject": "Ayuda con la pantalla congelada de su VIEF X1",
+    "body": "Hola, Pieter:\n\nHemos encontrado un vídeo de ayuda para la pantalla congelada del VIEF X1: https://support.example.com/videos/x1-freeze. Muestra cómo forzar el reinicio y qué hacer después si el problema continúa.\n\nPor favor, pruébelo y responda a este correo si el problema persiste.\n\nSaludos",
+    "reason": "support_video_reply",
+    "gap": {
+      "gap_status": "sufficient_information",
+      "confirmed_facts": [
+        "Identity is verified for customer CUST-52044.",
+        "Order 95003 belongs to CUST-52044 and includes one VIEF X1 smartphone.",
+        "A matching support video for the VIEF X1 frozen-screen problem was found."
+      ],
+      "missing_information": [],
+      "unverified_information": [],
+      "authorization_status": "verified",
+      "recommended_next_action": "continue_processing",
+      "human_review_required": false
+    },
+    "original_subject": "VIEF X1 screen is frozen",
+    "status": "draft_awaiting_approval",
+    "requires_human_approval": true,
+    "delivery": "not_sent",
+    "created_at": "2026-12-03T17:30:28.512265+00:00",
+    "updated_at": "2026-12-03T18:17:30.240136+00:00"
+  },
+  {
+    "outbox_id": "18094b333e39",
+    "message_id": "msg-102",
+    "run_id": "6aa9016b43e849e3bc200961a86c27a4",
+    "to": "emma.visser@vissermedical.nl",
+    "subject": "VIEF X1: Wi-Fi- en mobiele dataverbinding",
+    "body": "Goedemorgen Emma,\n\nWe hebben een video gevonden met stappen om de Wi-Fi- en mobiele dataverbinding van uw VIEF X1 opnieuw in te stellen: https://support.example.com/videos/x1-connectivity. Volg de stappen in de video. Werkt de verbinding daarna nog steeds niet? Laat het ons dan weten, dan helpen we u verder.\n\nMet vriendelijke groet",
+    "reason": "support_video_reply",
+    "gap": {
+      "gap_status": "sufficient_information",
+      "confirmed_facts": [
+        "Customer identity is verified as CUST-41920.",
+        "Order 95002 includes a VIEF X1 smartphone and is marked Delivered.",
+        "A matching connectivity support video was found."
+      ],
+      "missing_information": [],
+      "unverified_information": [],
+      "authorization_status": "verified",
+      "recommended_next_action": "continue_processing",
+      "human_review_required": false
+    },
+    "original_subject": "My new phone cannot connect to Wi-Fi or mobile data",
+    "status": "draft_awaiting_approval",
+    "requires_human_approval": true,
+    "delivery": "not_sent",
+    "created_at": "2026-12-03T17:30:29.826111+00:00",
+    "updated_at": "2026-12-03T18:17:26.043892+00:00"
+  },
+  {
+    "outbox_id": "303a8fd6562e",
+    "message_id": "msg-104",
+    "run_id": "b9daa5ef46ec4f4fbc67b610d6c4d0ee",
+    "to": "thomas.brouwer@brouwerretail.nl",
+    "subject": "Guía para configurar la eSIM y transferir contactos en tu VIEF X1",
+    "body": "Hola Thomas:\n\nPuedes ver esta guía para configurar la eSIM y transferir tus contactos en el VIEF X1: https://support.example.com/videos/x1-esim.\n\nSi el problema persiste después de seguir los pasos, responde a este correo y te ayudaremos.\n\nUn saludo,\nAtención al Cliente",
+    "reason": "support_video_reply",
+    "gap": {
+      "gap_status": "sufficient_information",
+      "confirmed_facts": [
+        "Trusted identity is verified for customer CUST-74105.",
+        "Order 95004 belongs to the verified customer and contains a VIEF X1 smartphone.",
+        "A matching support video covers eSIM setup and contact transfer."
+      ],
+      "missing_information": [],
+      "unverified_information": [],
+      "authorization_status": "verified",
+      "recommended_next_action": "continue_processing",
+      "human_review_required": false
+    },
+    "original_subject": "How do I set up the eSIM on my VIEF X1?",
+    "status": "draft_awaiting_approval",
+    "requires_human_approval": true,
+    "delivery": "not_sent",
+    "created_at": "2026-12-03T17:30:41.233821+00:00",
+    "updated_at": "2026-12-03T18:17:31.369997+00:00"
   }
 ]

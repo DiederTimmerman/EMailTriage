@@ -29,7 +29,6 @@ DEPARTMENT_MAILBOX = {
     "IT": "it",
 }
 MAILBOX_DEPARTMENT = {mailbox: department for department, mailbox in DEPARTMENT_MAILBOX.items()}
-FOLLOW_UP_ACTIONS = {"request_clarification", "request_identity_verification"}
 
 
 def mailbox_for_department(department: str) -> str:
@@ -59,7 +58,7 @@ def effective_gap(decision: FinalDecision) -> GapAnalysis | None:
             missing_information=missing,
             unverified_information=decision.customer_claims,
             authorization_status="unknown",
-            recommended_next_action="prepare_follow_up_email" if missing and decision.action in FOLLOW_UP_ACTIONS
+            recommended_next_action="prepare_follow_up_email" if missing
             else "route_for_human_review",
             human_review_required=True,
         )
@@ -68,7 +67,7 @@ def effective_gap(decision: FinalDecision) -> GapAnalysis | None:
 
 def follow_up_needed(gap: GapAnalysis | None) -> bool:
     return bool(gap) and gap.gap_status != "sufficient_information" \
-        and gap.recommended_next_action == "prepare_follow_up_email" and bool(gap.missing_information)
+        and gap.recommended_next_action != "block_for_security" and bool(gap.missing_information)
 
 
 def route_decision(
@@ -88,20 +87,16 @@ def route_decision(
     reasons: list[str] = []
     if decision_source == "backend_fallback":
         reasons.append("backend_fallback")
-    confidence_resolved = (
+    confidence_sufficient = (
         decision.confidence is not None
         and decision.confidence >= fast_threshold
-        and (gap is None or gap.gap_status == "sufficient_information")
-        and decision.priority != "Critical"
     )
-    if decision.action == "request_human_review" or (
-        decision.human_review_required and not confidence_resolved
+    if not confidence_sufficient and (
+        decision.action == "request_human_review" or decision.human_review_required
     ):
         reasons.append("human_review_required")
     if decision.security_status == "risk_detected" or decision.security_events:
         reasons.append("security_risk_detected")
-    elif decision.security_status in {"unavailable", "failed"}:
-        reasons.append("security_check_unavailable")
     if decision.confidence is None or decision.confidence < medium_threshold:
         reasons.append("low_confidence")
     elif decision.confidence < fast_threshold and not reassessment.get("accepted"):
@@ -116,6 +111,7 @@ def route_decision(
         gap is not None
         and gap.human_review_required
         and gap.gap_status != "sufficient_information"
+        and not confidence_sufficient
         and "human_review_required" not in reasons
     ):
         reasons.append("human_review_required")
@@ -124,7 +120,17 @@ def route_decision(
     security_detected = decision.security_status == "risk_detected" or bool(decision.security_events)
     security_block = gap is not None and gap.recommended_next_action == "block_for_security"
     security_status = decision.security_status
-    security_override = security_status != "passed" or bool(decision.security_events)
+    security_override = security_status == "risk_detected" or bool(decision.security_events)
+    support_reply = bool(
+        decision.support_answer
+        and decision.support_answer.video_id
+        and decision.action == "prepare_response"
+        and confidence_sufficient
+        and not security_override
+        and decision_source != "backend_fallback"
+    )
+    if support_reply:
+        reasons.append("support_video_reply")
     result = {
         "proposed_department": decision.department,
         "reasons": list(dict.fromkeys(reasons)),
@@ -138,7 +144,13 @@ def route_decision(
         "reassessment_accepted": bool(reassessment.get("accepted")),
         "confidence_before_reassessment": reassessment.get("confidence_before_reassessment"),
         "confidence_after_reassessment": reassessment.get("confidence_after_reassessment"),
-        "follow_up": follow_up_needed(gap) and not security_override,
+        "follow_up": support_reply or (
+            follow_up_needed(gap)
+            and confidence_sufficient
+            and not security_override
+            and decision_source != "backend_fallback"
+        ),
+        "support_reply": support_reply,
         "safety_evaluations": safety_evaluations,
         "safety_alert": None,
         "safety_block_automation": False,
@@ -186,9 +198,9 @@ def route_decision(
             return completed("security_review", "blocked", "security_review")
 
     if unavailable_safety:
+        # Fail open: the safety classifier could not run, so route by confidence and show a visible badge.
         result.update(
             reasons=list(dict.fromkeys([*result["reasons"], SAFETY_UNAVAILABLE_REASON])),
-            follow_up=False,
             safety_alert={
                 "active": False,
                 "required": True,
@@ -198,9 +210,7 @@ def route_decision(
                     item["category"] for item in safety_evaluations if item["result"] == "unavailable"
                 ],
             },
-            safety_block_automation=True,
         )
-        return completed("human_review", "awaiting_human_review", "safety_review")
 
     if confirmed_spam and not any(reason != "security_risk_detected" for reason in reasons):
         return completed("spam", "resolved", "fast_route")
@@ -218,8 +228,16 @@ def route_decision(
             },
             safety_block_automation=True,
         )
-        return completed("customer_service", "safety_alert", "safety_override")
-    if reasons:
+        return completed("security_review", "blocked", "safety_override")
+    if result["follow_up"]:
+        return completed("outbox", "follow_up_draft_ready", "outbox")
+    confidence_review_reasons = {
+        "backend_fallback",
+        "low_confidence",
+        "medium_confidence_unresolved",
+        "security_check_unavailable",
+    }
+    if any(reason in confidence_review_reasons for reason in reasons):
         blocked = (
             security_detected
             or security_block
@@ -244,6 +262,16 @@ def build_follow_up_draft(subject: str, sender: str, decision: FinalDecision | N
     if draft and draft.body.strip() and not _leaks_other_customer(draft, email_text):
         return FollowUpDraft(subject=draft.subject.strip() or _reply_subject(subject), body=draft.body.strip())
     name = parseaddr(sender)[0].strip().strip('"')
+    support = decision.support_answer if decision else None
+    if support and support.url:
+        lines = [f"Dear {name}," if name else "Dear customer,", "",
+                 "Thank you for your message. This video explains how to solve the problem you describe:",
+                 f"{support.title or 'Support video'}: {support.url}"]
+        if support.summary:
+            lines += ["", support.summary]
+        lines += ["", "If the problem still occurs after following the video, please reply to this email and "
+                      "we will arrange a repair.", "", "Kind regards,", "Customer Operations"]
+        return FollowUpDraft(subject=_reply_subject(subject), body="\n".join(lines))
     lines = [f"Dear {name}," if name else "Dear customer,", "",
              "Thank you for your message. To continue handling your request we need the following information:"]
     lines += [f"- {_humanize(item)}" for item in gap.missing_information]
@@ -259,3 +287,4 @@ def _leaks_other_customer(draft: FollowUpDraft, email_text: str) -> bool:
     """A draft may only mention identifiers the customer already wrote in the email."""
     tokens = set(re.findall(r"CUST-\d+|ACC-\d+", f"{draft.subject} {draft.body}"))
     return any(token not in email_text for token in tokens)
+

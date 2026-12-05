@@ -1,17 +1,29 @@
 # AI Email Operations Center
 
+## Goal
+
+Trustworthy, explainable routing of incoming customer email. The system must:
+
+- send each email to the **right department** (a payment question never ends in Customer Service),
+- **not** push everything to humans: only genuinely uncertain, unverified-and-risky or unsafe mail needs a person,
+- keep **routing, identity, actions and safety separate** so that one concern never silently decides another,
+- have a **single source of truth**: every run (single or batch) is stored in the same database the UI reads, and can
+  be compared with the `expected` department, priority and action in `data/emails.json`.
+
 Prototype that triages customer emails with an LLM, using read-only mock tools and a deterministic action executor.
-The only workflow is the **Microsoft Agent Framework (MAF)** graph: classification and customer context run in
-parallel, the supervisor combines both (with gap analysis and confidence), then routing, the human review queue and
-the follow-up Outbox take over. The single-agent and sequential multi-agent variants were removed.
+The only workflow is the **Microsoft Agent Framework (MAF)** graph, now **sequential**: classification → retrieval
+planner (deterministic tool selection) → context agent (final decision) → optional supervisor (exception resolver)
+→ backend routing policy, human review queue and follow-up Outbox.
 
 ## Implementation status
 
 | Area | Status |
 |------|--------|
-| MAF workflow: classification ∥ customer context → supervisor (`backend/workflow_maf.py`) | Implemented |
-| Departments Logistics, Finance, Customer Service, Repairs, Sales, HR, IT + routing policies ROUTE-011..017 (`data/policies.json` 1.1.0) | Implemented |
-| Gap analysis (FR-1..FR-10), confidence threshold 0.75, follow-up email drafts | Implemented |
+| MAF workflow: classification → retrieval planner → context agent → optional supervisor (`backend/workflow_maf.py`, `backend/planner.py`) | Implemented |
+| Departments Logistics, Finance, Customer Service, Repairs, Sales, HR, IT + routing policies (`data/policies.json`) | Implemented |
+| Gap analysis, confidence thresholds 0.85 / 0.60 (see below), follow-up email drafts | Implemented |
+| Product-support video tool (mock MCP-style tool) → reply via Outbox with advice to watch the video | Implemented |
+| Batch run with workers into the UI database (`POST /batch/run`, Inbox panel, xlsx/csv report) | Implemented |
 | Outbox persisted in `data/outgoingemails.json` (draft → edit → approve → *simulated* send, or discard) | Implemented |
 | Human review queue: Approve / Reclassify / Reject / Request information (`/queue`, `/review/...`, `/outbox/...`) | Implemented |
 | Dashboard menu: Inbox, Triage (Spam, Irrelevant, Human review, Follow-up), Departments, Outbox | Implemented |
@@ -21,7 +33,7 @@ the follow-up Outbox take over. The single-agent and sequential multi-agent vari
 | Foundry client | Implemented (`AI_CHAT_MODEL`, `AI_REASONING_EFFORT`, retry on 429/5xx) |
 | Automated tests with a scripted LLM (labelled `simulated`) | Implemented |
 | OpenTelemetry tracing (`backend/telemetry.py`): spans per email, LLM call and MAF executor; Application Insights when `APPLICATIONINSIGHTS_CONNECTION_STRING` is set in `.env`, else console; no email content in spans | Implemented |
-| Decision gate (Microsoft-Decision-1 fast path) | Removed: every email now always runs classification ∥ context → supervisor |
+| Decision gate (Microsoft-Decision-1 fast path) | Removed |
 | CI workflow | Planned |
 
 Foundry approach: explicitly named prompt-based agent calls (`maf_agents_v1`), not Foundry Agent Service.
@@ -31,42 +43,104 @@ labelled `proposed`. Follow-up emails are never really sent: approving a draft m
 ## How the MAF workflow works
 
 The [Microsoft Agent Framework](https://learn.microsoft.com/agent-framework/) models the triage as a **graph of
-executors** connected by edges (`backend/workflow_maf.py`, `build_workflow()`). There is no gate or fast path: every
-email takes the same route.
+executors** connected by edges (`backend/workflow_maf.py`, `build_workflow()`). Every email takes the same route;
+only the last step (supervisor) is conditional.
 
 ```
-                 ┌─► classification   (no tools, email only)          ─┐
- email ► intake ─┤                                                     ├─► supervisor ─► finish
-                 └─► customer_context (read-only tools via gateway)   ─┘     (fan-in: waits for both)
-                                                                                    │
-                          routing policy ► review queue / outbox ► deterministic executor (Python, only writer)
+ email ► intake ► classification ► retrieval_planner ► customer_context ► [supervisor] ► finish
+                  (no tools)       (rules, parallel     (final decision,    only if the     │
+                                    tool calls)          no tools)          decision has    ▼
+                                                                            unresolved_  routing policy (backend,
+                                                                            issue        mandatory for every email)
+                                                                                         ► mailbox / outbox ► executor
 ```
+
+| Step | Role |
+|------|------|
+| `classification` (LLM) | Provisional result: department, intent, `processing_purpose`, references *mentioned* in the email (not verified), product mentioned, information needs. No tools. |
+| `retrieval_planner` (deterministic, `backend/planner.py`) | Chooses which read-only tools are needed from intent and information needs, validates them against the trusted identity, runs independent calls in parallel (`asyncio.gather`), plans dependent follow-ups (e.g. orders → product → support-video search). Every call is traced with tool, reason, redacted arguments, duration and status. Routing-only emails and unverified identities make **zero** customer-record calls. |
+| `customer_context` (LLM, no tools) | Sees email, classification, trusted identity and the retrieved evidence and produces the final `FinalDecision` (department, priority, action, gap analysis, confidence). Evidence may overrule the classifier. |
+| `supervisor` (LLM, optional) | Exception resolver only. Runs when the decision carries an `unresolved_issue`: `classification_conflict`, `multi_intent_ownership` or `fallback_requires_reasoning`. It cannot authenticate a customer, approve a refund or replace human review. |
+| Routing policy (`backend/routing.py`) | Mandatory for every email: thresholds, identity/gap reasons, security and safety, mailbox choice. |
+| Executor | Deterministic Python; the only writer. Agents only propose. |
 
 | MAF concept | Used here |
 |-------------|-----------|
-| `@executor` | One async function per node: `intake`, `classification`, `customer_context`, `supervisor`, `finish`. Agent work runs in `asyncio.to_thread`, so the two branches really run concurrently. |
-| `add_fan_out_edges(intake, [classification, customer_context])` | Both agents start at the same time from the same email; neither sees the other's output. |
-| `add_fan_in_edges([...], supervisor)` | The supervisor starts only after both finished and receives the combined state. |
+| `@executor` | One async function per node: `intake`, `classification`, `retrieval`, `customer_context`, `supervisor`, `finish`. |
+| Edges | Sequential chain; the supervisor node is skipped unless `needs_supervisor` is true. |
 | `yield_output` in `finish` | The final `FlowState` is the workflow result (`get_outputs()`). |
-| Shared `FlowState` | One dataclass carries email, trusted identity, tool gateway, traces and each agent's output (`__deepcopy__` returns `self` so both branches share it). |
+| Shared `FlowState` | One dataclass carries email, trusted identity, tool gateway, retrieval plan, traces and each agent's output. |
 
-Agents only *propose* (`ClassificationResult`, `ContextResult`, `FinalDecision`). A failed or invalid executor is
-recorded on the state; the supervisor is skipped and the orchestrator substitutes a human-review decision
-(`backend_fallback`). Only the deterministic executor after the graph writes anything. Each executor emits an
-OpenTelemetry span (ids, counts and timings only).
+A failed or invalid executor is recorded on the state and the orchestrator substitutes a human-review decision
+(`backend_fallback`). Each executor emits an OpenTelemetry span (ids, counts and timings only).
+
+## Identity check
+
+Identity is resolved by the **backend** from the sender address (`backend/mock_system.py::resolve_identity`), never
+by a model and never from order numbers or text in the email. Three checks must all pass: the sender is a known and
+unique contact, the account is active, and the sender domain is registered for that customer. Result:
+
+| Status | Meaning | Effect |
+|--------|---------|--------|
+| `verified` | All three checks passed | Customer-record tools are allowed and scoped to that customer ID. |
+| `ambiguous` | Several customers match the sender | No protected retrieval. The system asks for identity verification (Outbox draft); it does not guess. |
+| `unknown` | Sender not found, inactive account or unregistered domain | No protected retrieval; verification request draft. |
+
+Identity is separate from routing: an unverified sender can still be routed confidently to the right department.
+Identity problems produce an Outbox draft that a human approves, not a forced human routing review. Every tool also
+enforces ownership itself, so the planner's check is not the only protection.
+
+## Routing thresholds and human review
+
+Thresholds live in `data/policies.json` → `confidence_routing` (`confidence-routing-v1`) and are applied by
+`route_decision()` in `backend/routing.py`. The confidence is the agent's self-reported department confidence.
+
+| Confidence | Result |
+|------------|--------|
+| ≥ `fast_threshold` **0.85** | Routed straight to the department inbox (`fast_route`). A stray "human review" flag from the model is ignored when confidence is sufficient. |
+| `medium_threshold` **0.60** to < 0.85 | One reassessment with the retrieved evidence (`reassessment_limit` 1). Accepted at ≥ `context_resolution_threshold` 0.85 (`enriched_route`), otherwise human review (`medium_confidence_unresolved`). |
+| < 0.60 or missing | Human review (`low_confidence`). |
+
+Mailbox decision, in order:
+
+1. **Security review**: only when the agent or safety evaluators flag a real risk (phishing, violence, sexual
+   coercion, self-harm, abuse). Confirmed spam goes to **Spam**; no department (newsletters) goes to **Irrelevant**.
+2. **Outbox**: a follow-up draft is needed (missing information, identity verification) or a product-support video
+   answers the customer's problem (`support_video_reply`). Drafts are approved by a human before sending.
+3. **Human review**: low or unresolved medium confidence, or `backend_fallback` (no usable AI decision).
+4. Otherwise the **department inbox**.
+
+Human review items can be Approved, Reclassified, Rejected or sent a request for information. These stay separate:
+the supervisor (another AI step), human routing review (confidence), identity verification (access), human action
+approval (refunds and other consequential actions) and security review (risk signals). Safety evaluators that are
+unavailable fail open: the email routes by confidence and shows a visible "safety check unavailable" badge instead
+of going to review. The agent's own `security_status` of "unavailable" is not a review reason.
+
+## Batch runs
+
+`POST /batch/run?workers=4&reset=true` (Inbox → "Run full set (batch)") processes every email with worker threads
+into the same database the UI reads, shows live progress, and writes `runtime/results/batch_<stamp>.xlsx/.csv`
+with expected vs actual department, priority and action, deviations and failure categories. `python -m backend.run_all
+--workers 4` does the same from the command line. Use 4 workers or fewer on a single Foundry deployment (more causes
+429/timeouts).
 
 ## What we accomplished
 
-- Single-agent and sequential variants replaced by one MAF graph (classification ∥ customer context → supervisor).
-- Seven departments with routing policies ROUTE-011..017, gap analysis, confidence threshold 0.75, follow-up drafts.
+- One MAF graph: classification → deterministic retrieval planner → context agent → optional supervisor.
+- Seven departments with routing policies, gap analysis, thresholds 0.85/0.60, follow-up drafts, support-video replies.
 - Human review queue, Outbox (draft → edit → approve → simulated send), Streamlit dashboard.
 - Trusted identity + tool gateway (authorization-scoped read-only tools), idempotent executor, duplicate and
-  timeout recovery, SQLite storage, evaluator that compares to `expected` without ever exposing it to agents.
-- Tracing to Application Insights, 22 offline tests with a scripted LLM, live evaluation harness (`backend.run_all`).
-- The Decision-1.1 gate was built, measured (it only helped on 1-2 of 30 emails and was weaker than the full flow on
-  department/priority) and then removed in favour of always running the full parallel flow.
+  timeout recovery, SQLite storage, evaluator that compares to `expected` (honouring `acceptable_departments`)
+  without ever exposing it to agents.
+- Tracing to Application Insights, offline tests with a scripted LLM, batch service with report.
 
-## Model evaluation vs expected outcomes
+### Latest batch (74 cases, 4 workers, 0 crashes)
+
+Department 53 of 59 labelled emails, priority 48, action 39 (actions are compared through a mapping from the
+`expected` vocabulary to the agent's actions). Results vary between runs. Remaining gaps are priority calibration and a
+few vague emails (e.g. 070, 093).
+
+## Model evaluation vs expected outcomes (earlier parallel-flow run, kept for reference)
 
 Live run `maf_foundry_final_20261114T163434Z.json`: `gpt-6-luna`, reasoning effort none, prompts `maf_agents_v1+r4`,
 61 emails (`data/emails.json`), 4 workers.
@@ -168,12 +242,10 @@ fields are in `backend.safety.azure_safety_testing_criteria()`; the configured m
 `${FOUNDRY_MODEL_NAME}`. Tests use scripted results and do not call Azure.
 
 The triage pipeline accepts a `safety_evaluator(email)` provider, called only after the supervisor has made its
-ordinary decision. It returns category records such as
+ordinary decision (context agent, or supervisor when it ran). It returns category records such as
 `{"category": "violence", "passed": false, "result": "flagged", "severity": 4}`. The API reads this callable from
-`app.state.safety_evaluator` when configured. A positive result keeps the original email and supervisor decision
-available, routes the item to Customer Service with a concise alert, and suppresses automatic actions and follow-up
-drafts. An evaluator failure instead stops automation and requires human review. The Azure evaluation criteria are
-configuration for the project's evaluation workflow; live evaluator integration is not configured by default. When
-`app.state.safety_evaluator` is unset, all four categories are recorded as unavailable and processing fails closed
-to human review with actions and follow-up suppressed. Safety telemetry records only evaluator category/result/severity
-and routing/alert state, never message or sender content.
+`app.state.safety_evaluator` when configured. A positive result keeps the original email and decision
+available, routes the item to Security review with a concise alert, and suppresses automatic actions and follow-up
+drafts. When no evaluator is configured or it fails, all four categories are recorded as unavailable and the email
+fails open: it routes by confidence with a visible "safety check unavailable" badge (no forced review). Safety
+telemetry records only evaluator category/result/severity and routing/alert state, never message or sender content.

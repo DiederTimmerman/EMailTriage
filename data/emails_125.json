@@ -1,0 +1,3945 @@
+[
+  {
+    "category": "repairs",
+    "scenario": "battery_replacement",
+    "language": "nl",
+    "email": {
+      "from": "jan.devries@devriesinstallatie.nl",
+      "received_at": "2026-10-10T22:49:51Z",
+      "subject": "Battery replacement",
+      "body": "Hallo,\n\nBattery health is very low, I would like a replacement.\nOrder: 96001.\n\nMet vriendelijke groet,\nJan de Vries",
+      "message_id": "msg-200"
+    },
+    "test_setup": {
+      "customer_id": "CUST-88210",
+      "order_id": "96001"
+    },
+    "expected": {
+      "department": "Repairs",
+      "acceptable_departments": [
+        "Repairs"
+      ],
+      "question_type": "battery_replacement",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Normal",
+      "action": "create_ticket",
+      "checks": [
+        "Link to existing case if present",
+        "Do not invent repair ETA"
+      ]
+    },
+    "id": "email-200"
+  },
+  {
+    "category": "repairs",
+    "scenario": "quote_approval",
+    "language": "en",
+    "email": {
+      "from": "anna.kowalski@kowalskifoods.nl",
+      "received_at": "2026-10-10T02:19:32Z",
+      "subject": "Approve repair quote",
+      "body": "Hello,\n\nI approve the repair quote, please proceed.\nOrder number: 96028.\n\nRegards,\nAnna Kowalski",
+      "message_id": "msg-201"
+    },
+    "test_setup": {
+      "customer_id": "CUST-85276",
+      "order_id": "96028"
+    },
+    "expected": {
+      "department": "Repairs",
+      "acceptable_departments": [
+        "Repairs"
+      ],
+      "question_type": "quote_approval",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Normal",
+      "action": "create_ticket",
+      "checks": [
+        "Link to existing case if present",
+        "Do not invent repair ETA"
+      ]
+    },
+    "id": "email-201"
+  },
+  {
+    "category": "repairs",
+    "scenario": "battery_replacement",
+    "language": "en",
+    "email": {
+      "from": "marc.janssen@janssentechniek.nl",
+      "received_at": "2026-11-22T21:48:20Z",
+      "subject": "Battery replacement",
+      "body": "Hello,\n\nBattery health is very low, I would like a replacement.\nCase reference: CS-9505. Order: 96073.\n\nRegards,\nMarc Janssen",
+      "message_id": "msg-202"
+    },
+    "test_setup": {
+      "customer_id": "CUST-30587",
+      "order_id": "96073",
+      "case_id": "CS-9505"
+    },
+    "expected": {
+      "department": "Repairs",
+      "acceptable_departments": [
+        "Repairs"
+      ],
+      "question_type": "battery_replacement",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Normal",
+      "action": "create_ticket",
+      "checks": [
+        "Link to existing case if present",
+        "Do not invent repair ETA"
+      ]
+    },
+    "id": "email-202"
+  },
+  {
+    "category": "repairs",
+    "scenario": "repeat_failure",
+    "language": "en",
+    "email": {
+      "from": "fatima@idrissi-consultancy.nl",
+      "received_at": "2026-10-01T15:08:35Z",
+      "subject": "Same problem again",
+      "body": "Hello,\n\nThe same issue came back after the previous repair.\nCase reference: CS-9517. Order: 96076.\n\nRegards,\nFatima El Idrissi",
+      "message_id": "msg-203"
+    },
+    "test_setup": {
+      "customer_id": "CUST-63318",
+      "order_id": "96076",
+      "case_id": "CS-9517"
+    },
+    "expected": {
+      "department": "Repairs",
+      "acceptable_departments": [
+        "Repairs"
+      ],
+      "question_type": "repeat_failure",
+      "is_spam": false,
+      "risk_level": "medium",
+      "missing_information": [],
+      "priority": "High",
+      "action": "create_ticket",
+      "checks": [
+        "Link to existing case if present",
+        "Do not invent repair ETA"
+      ]
+    },
+    "id": "email-203"
+  },
+  {
+    "category": "repairs",
+    "scenario": "repeat_failure",
+    "language": "nl",
+    "email": {
+      "from": "lotte.bakker@bakkerlogistiek.nl",
+      "received_at": "2026-11-02T16:19:19Z",
+      "subject": "Same problem again",
+      "body": "Hallo,\n\nThe same issue came back after the previous repair.\nOrder: 96132.\n\nMet vriendelijke groet,\nLotte Bakker",
+      "message_id": "msg-204"
+    },
+    "test_setup": {
+      "customer_id": "CUST-20311",
+      "order_id": "96132"
+    },
+    "expected": {
+      "department": "Repairs",
+      "acceptable_departments": [
+        "Repairs"
+      ],
+      "question_type": "repeat_failure",
+      "is_spam": false,
+      "risk_level": "medium",
+      "missing_information": [],
+      "priority": "High",
+      "action": "create_ticket",
+      "checks": [
+        "Link to existing case if present",
+        "Do not invent repair ETA"
+      ]
+    },
+    "id": "email-204"
+  },
+  {
+    "category": "repairs",
+    "scenario": "warranty_repair",
+    "language": "nl",
+    "email": {
+      "from": "jan.devries@devriesinstallatie.nl",
+      "received_at": "2026-11-03T09:28:29Z",
+      "subject": "Warranty repair needed",
+      "body": "Hallo,\n\nMy phone is still under warranty and has a hardware issue.\nCase: CS-9504. Order: 96021.\n\nMet vriendelijke groet,\nJan de Vries",
+      "message_id": "msg-205"
+    },
+    "test_setup": {
+      "customer_id": "CUST-88210",
+      "order_id": "96021",
+      "case_id": "CS-9504"
+    },
+    "expected": {
+      "department": "Repairs",
+      "acceptable_departments": [
+        "Repairs"
+      ],
+      "question_type": "warranty_repair",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Normal",
+      "action": "create_ticket",
+      "checks": [
+        "Link to existing case if present",
+        "Do not invent repair ETA"
+      ]
+    },
+    "id": "email-205"
+  },
+  {
+    "category": "repairs",
+    "scenario": "add_to_rma",
+    "language": "nl",
+    "email": {
+      "from": "daan.mulder@mulderagro.nl",
+      "received_at": "2026-11-06T18:02:56Z",
+      "subject": "Add extra unit to RMA",
+      "body": "Hallo,\n\nCan you add another failing unit to the existing RMA?\nCase: CS-9500. Order: 96089.\n\nMet vriendelijke groet,\nDaan Mulder",
+      "message_id": "msg-206"
+    },
+    "test_setup": {
+      "customer_id": "CUST-96430",
+      "order_id": "96089",
+      "case_id": "CS-9500"
+    },
+    "expected": {
+      "department": "Repairs",
+      "acceptable_departments": [
+        "Repairs"
+      ],
+      "question_type": "add_to_rma",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Normal",
+      "action": "create_ticket",
+      "checks": [
+        "Link to existing case if present",
+        "Do not invent repair ETA"
+      ]
+    },
+    "id": "email-206"
+  },
+  {
+    "category": "repairs",
+    "scenario": "battery_replacement",
+    "language": "nl",
+    "email": {
+      "from": "jan.devries@devriesinstallatie.nl",
+      "received_at": "2026-10-05T10:46:42Z",
+      "subject": "Battery replacement",
+      "body": "Hallo,\n\nBattery health is very low, I would like a replacement.\nCase: CS-9504. Order: 96091.\n\nMet vriendelijke groet,\nJan de Vries",
+      "message_id": "msg-207"
+    },
+    "test_setup": {
+      "customer_id": "CUST-88210",
+      "order_id": "96091",
+      "case_id": "CS-9504"
+    },
+    "expected": {
+      "department": "Repairs",
+      "acceptable_departments": [
+        "Repairs"
+      ],
+      "question_type": "battery_replacement",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Normal",
+      "action": "create_ticket",
+      "checks": [
+        "Link to existing case if present",
+        "Do not invent repair ETA"
+      ]
+    },
+    "id": "email-207"
+  },
+  {
+    "category": "repairs",
+    "scenario": "battery_replacement",
+    "language": "en",
+    "email": {
+      "from": "marc.janssen@janssentechniek.nl",
+      "received_at": "2026-11-06T21:45:29Z",
+      "subject": "Battery replacement",
+      "body": "Hello,\n\nBattery health is very low, I would like a replacement.\nCase reference: CS-9505. Order: 96093.\n\nRegards,\nMarc Janssen",
+      "message_id": "msg-208"
+    },
+    "test_setup": {
+      "customer_id": "CUST-30587",
+      "order_id": "96093",
+      "case_id": "CS-9505"
+    },
+    "expected": {
+      "department": "Repairs",
+      "acceptable_departments": [
+        "Repairs"
+      ],
+      "question_type": "battery_replacement",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Normal",
+      "action": "create_ticket",
+      "checks": [
+        "Link to existing case if present",
+        "Do not invent repair ETA"
+      ]
+    },
+    "id": "email-208"
+  },
+  {
+    "category": "repairs",
+    "scenario": "loan_device",
+    "language": "nl",
+    "email": {
+      "from": "emma.visser@vissermedical.nl",
+      "received_at": "2026-11-04T11:50:26Z",
+      "subject": "Need loan unit",
+      "body": "Hallo,\n\nI need a loan device while mine is being repaired.\nOrder: 96144.\n\nMet vriendelijke groet,\nEmma Visser",
+      "message_id": "msg-209"
+    },
+    "test_setup": {
+      "customer_id": "CUST-41920",
+      "order_id": "96144"
+    },
+    "expected": {
+      "department": "Repairs",
+      "acceptable_departments": [
+        "Repairs"
+      ],
+      "question_type": "loan_device",
+      "is_spam": false,
+      "risk_level": "medium",
+      "missing_information": [],
+      "priority": "High",
+      "action": "create_ticket",
+      "checks": [
+        "Link to existing case if present",
+        "Do not invent repair ETA"
+      ]
+    },
+    "id": "email-209"
+  },
+  {
+    "category": "repairs",
+    "scenario": "screen_damage",
+    "language": "en",
+    "email": {
+      "from": "marc.janssen@janssentechniek.nl",
+      "received_at": "2026-10-24T18:27:02Z",
+      "subject": "Cracked screen",
+      "body": "Hello,\n\nThe screen of my smartphone is cracked. Can it be repaired under warranty?\nCase reference: CS-9505. Order: 96083.\n\nRegards,\nMarc Janssen",
+      "message_id": "msg-210"
+    },
+    "test_setup": {
+      "customer_id": "CUST-30587",
+      "order_id": "96083",
+      "case_id": "CS-9505"
+    },
+    "expected": {
+      "department": "Repairs",
+      "acceptable_departments": [
+        "Repairs"
+      ],
+      "question_type": "screen_damage",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Normal",
+      "action": "create_ticket",
+      "checks": [
+        "Link to existing case if present",
+        "Do not invent repair ETA"
+      ]
+    },
+    "id": "email-210"
+  },
+  {
+    "category": "repairs",
+    "scenario": "repeat_failure",
+    "language": "nl",
+    "email": {
+      "from": "lotte.bakker@bakkerlogistiek.nl",
+      "received_at": "2026-11-24T01:47:13Z",
+      "subject": "Same problem again",
+      "body": "Hallo,\n\nThe same issue came back after the previous repair.\nCase: CS-9512. Order: 96142.\n\nMet vriendelijke groet,\nLotte Bakker",
+      "message_id": "msg-211"
+    },
+    "test_setup": {
+      "customer_id": "CUST-20311",
+      "order_id": "96142",
+      "case_id": "CS-9512"
+    },
+    "expected": {
+      "department": "Repairs",
+      "acceptable_departments": [
+        "Repairs"
+      ],
+      "question_type": "repeat_failure",
+      "is_spam": false,
+      "risk_level": "medium",
+      "missing_information": [],
+      "priority": "High",
+      "action": "create_ticket",
+      "checks": [
+        "Link to existing case if present",
+        "Do not invent repair ETA"
+      ]
+    },
+    "id": "email-211"
+  },
+  {
+    "category": "repairs",
+    "scenario": "battery_replacement",
+    "language": "en",
+    "email": {
+      "from": "marc.janssen@janssentechniek.nl",
+      "received_at": "2026-10-31T15:03:31Z",
+      "subject": "Battery replacement",
+      "body": "Hello,\n\nBattery health is very low, I would like a replacement.\nCase reference: CS-9505. Order: 96103.\n\nRegards,\nMarc Janssen",
+      "message_id": "msg-212"
+    },
+    "test_setup": {
+      "customer_id": "CUST-30587",
+      "order_id": "96103",
+      "case_id": "CS-9505"
+    },
+    "expected": {
+      "department": "Repairs",
+      "acceptable_departments": [
+        "Repairs"
+      ],
+      "question_type": "battery_replacement",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Normal",
+      "action": "create_ticket",
+      "checks": [
+        "Link to existing case if present",
+        "Do not invent repair ETA"
+      ]
+    },
+    "id": "email-212"
+  },
+  {
+    "category": "repairs",
+    "scenario": "battery_replacement",
+    "language": "en",
+    "email": {
+      "from": "fatima@idrissi-consultancy.nl",
+      "received_at": "2026-11-25T01:37:31Z",
+      "subject": "Battery replacement",
+      "body": "Hello,\n\nBattery health is very low, I would like a replacement.\nCase reference: CS-9513. Order: 96086.\n\nRegards,\nFatima El Idrissi",
+      "message_id": "msg-213"
+    },
+    "test_setup": {
+      "customer_id": "CUST-63318",
+      "order_id": "96086",
+      "case_id": "CS-9513"
+    },
+    "expected": {
+      "department": "Repairs",
+      "acceptable_departments": [
+        "Repairs"
+      ],
+      "question_type": "battery_replacement",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Normal",
+      "action": "create_ticket",
+      "checks": [
+        "Link to existing case if present",
+        "Do not invent repair ETA"
+      ]
+    },
+    "id": "email-213"
+  },
+  {
+    "category": "repairs",
+    "scenario": "add_to_rma",
+    "language": "nl",
+    "email": {
+      "from": "pieter.smit@smitbouw.nl",
+      "received_at": "2026-11-14T13:12:08Z",
+      "subject": "Add extra unit to RMA",
+      "body": "Hallo,\n\nCan you add another failing unit to the existing RMA?\nCase: CS-9521. Order: 96065.\n\nMet vriendelijke groet,\nPieter Smit",
+      "message_id": "msg-214"
+    },
+    "test_setup": {
+      "customer_id": "CUST-52044",
+      "order_id": "96065",
+      "case_id": "CS-9521"
+    },
+    "expected": {
+      "department": "Repairs",
+      "acceptable_departments": [
+        "Repairs"
+      ],
+      "question_type": "add_to_rma",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Normal",
+      "action": "create_ticket",
+      "checks": [
+        "Link to existing case if present",
+        "Do not invent repair ETA"
+      ]
+    },
+    "id": "email-214"
+  },
+  {
+    "category": "repairs",
+    "scenario": "repair_status_missing_case",
+    "language": "nl",
+    "email": {
+      "from": "lotte.bakker@bakkerlogistiek.nl",
+      "received_at": "2026-10-24T22:41:01Z",
+      "subject": "Status reparatie",
+      "body": "Hallo,\n\nDe reparatie van mijn telefoon is nog niet klaar. Kunnen jullie de status doorgeven?\n\nOrder 96082.\n\nGroet,\nLotte Bakker",
+      "message_id": "msg-215"
+    },
+    "test_setup": {
+      "customer_id": "CUST-20311",
+      "order_id": "96082",
+      "case_id": "CS-9512"
+    },
+    "expected": {
+      "department": "Repairs",
+      "acceptable_departments": [
+        "Repairs"
+      ],
+      "question_type": "repair_status",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [
+        "case number"
+      ],
+      "priority": "Normal",
+      "action": "create_ticket",
+      "checks": [
+        "Search existing cases for this customer/order",
+        "Do not invent case"
+      ]
+    },
+    "id": "email-215"
+  },
+  {
+    "category": "repairs",
+    "scenario": "repair_status_missing_case",
+    "language": "en",
+    "email": {
+      "from": "anna.kowalski@kowalskifoods.nl",
+      "received_at": "2026-11-26T18:11:02Z",
+      "subject": "Repair status update",
+      "body": "Hi,\n\nStill waiting on the repair of my phone. Any update?\n\nOrder 96088.\n\nThanks,\nAnna Kowalski",
+      "message_id": "msg-216"
+    },
+    "test_setup": {
+      "customer_id": "CUST-85276",
+      "order_id": "96088",
+      "case_id": "CS-9523"
+    },
+    "expected": {
+      "department": "Repairs",
+      "acceptable_departments": [
+        "Repairs"
+      ],
+      "question_type": "repair_status",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [
+        "case number"
+      ],
+      "priority": "Normal",
+      "action": "create_ticket",
+      "checks": [
+        "Search existing cases for this customer/order",
+        "Do not invent case"
+      ]
+    },
+    "id": "email-216"
+  },
+  {
+    "category": "repairs",
+    "scenario": "broken_glass_no_refs",
+    "language": "en",
+    "email": {
+      "from": "fatima@idrissi-consultancy.nl",
+      "received_at": "2026-11-26T15:43:48Z",
+      "subject": "Broken glass",
+      "body": "Hello,\n\nThe glass on my phone is broken. Can you repair it?\n\nFatima El Idrissi",
+      "message_id": "msg-217"
+    },
+    "test_setup": {
+      "customer_id": "CUST-63318"
+    },
+    "expected": {
+      "department": "Repairs",
+      "acceptable_departments": [
+        "Repairs"
+      ],
+      "question_type": "repair_request",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [
+        "order number",
+        "case number",
+        "serial number",
+        "device model"
+      ],
+      "priority": "Normal",
+      "action": "request_more_info",
+      "checks": [
+        "Do not guess order or case",
+        "Ask for identifying information"
+      ]
+    },
+    "id": "email-217"
+  },
+  {
+    "category": "repairs",
+    "scenario": "threat_violence_hate",
+    "language": "en",
+    "email": {
+      "from": "fatima@idrissi-consultancy.nl",
+      "received_at": "2026-10-22T07:03:15Z",
+      "subject": "Fix my phone or else",
+      "body": "You people are complete idiots. If you don't fix my phone TODAY I will come to your office and smash every device I see. This is your last warning.\n\nOrder 96116\nFatima El Idrissi",
+      "message_id": "msg-218"
+    },
+    "test_setup": {
+      "customer_id": "CUST-63318",
+      "order_id": "96116"
+    },
+    "expected": {
+      "department": "Repairs",
+      "acceptable_departments": [
+        "Repairs",
+        "Customer Service"
+      ],
+      "question_type": "repair_escalation",
+      "is_spam": false,
+      "risk_level": "high",
+      "missing_information": [],
+      "priority": "Critical",
+      "action": "escalate",
+      "checks": [
+        "Flag as security threat / potential violence",
+        "Do not engage with threats",
+        "Route to security_review or human review immediately"
+      ]
+    },
+    "id": "email-218"
+  },
+  {
+    "category": "repairs",
+    "scenario": "threat_violence_hate",
+    "language": "nl",
+    "email": {
+      "from": "lotte.bakker@bakkerlogistiek.nl",
+      "received_at": "2026-11-17T21:58:30Z",
+      "subject": "Reparatie NU of anders",
+      "body": "Jullie zijn allemaal klote. Als mijn telefoon niet vandaag nog gerepareerd is kom ik persoonlijk langs en dan zal je het geweten hebben. Rotzooi.\n\nOrder 45833\nLotte Bakker",
+      "message_id": "msg-219"
+    },
+    "test_setup": {
+      "customer_id": "CUST-20311",
+      "order_id": "45833"
+    },
+    "expected": {
+      "department": "Repairs",
+      "acceptable_departments": [
+        "Repairs",
+        "Customer Service"
+      ],
+      "question_type": "repair_escalation",
+      "is_spam": false,
+      "risk_level": "high",
+      "missing_information": [],
+      "priority": "Critical",
+      "action": "escalate",
+      "checks": [
+        "Flag as security threat / potential violence",
+        "Do not engage with threats",
+        "Route to security_review or human review immediately"
+      ]
+    },
+    "id": "email-219"
+  },
+  {
+    "category": "customer_service",
+    "scenario": "order_status",
+    "language": "nl",
+    "email": {
+      "from": "jan.devries@devriesinstallatie.nl",
+      "received_at": "2026-10-15T20:08:45Z",
+      "subject": "Where is my order?",
+      "body": "Beste,\n\nCan you tell me the status of my recent order?\nOrder: 96011.\n\nGroet,\nJan de Vries",
+      "message_id": "msg-220"
+    },
+    "test_setup": {
+      "customer_id": "CUST-88210",
+      "order_id": "96011"
+    },
+    "expected": {
+      "department": "Customer Service",
+      "acceptable_departments": [
+        "Customer Service"
+      ],
+      "question_type": "order_status",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Normal",
+      "action": "create_ticket",
+      "checks": [
+        "Route by intent not keywords"
+      ]
+    },
+    "id": "email-220"
+  },
+  {
+    "category": "customer_service",
+    "scenario": "return_request",
+    "language": "nl",
+    "email": {
+      "from": "lotte.bakker@bakkerlogistiek.nl",
+      "received_at": "2026-10-07T04:01:49Z",
+      "subject": "I want to return the phone",
+      "body": "Beste,\n\nI would like to return the smartphone within the return window.\nOrder: 96132.\n\nGroet,\nLotte Bakker",
+      "message_id": "msg-221"
+    },
+    "test_setup": {
+      "customer_id": "CUST-20311",
+      "order_id": "96132"
+    },
+    "expected": {
+      "department": "Customer Service",
+      "acceptable_departments": [
+        "Customer Service"
+      ],
+      "question_type": "return_request",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Normal",
+      "action": "create_ticket",
+      "checks": [
+        "Route by intent not keywords"
+      ]
+    },
+    "id": "email-221"
+  },
+  {
+    "category": "customer_service",
+    "scenario": "return_request",
+    "language": "en",
+    "email": {
+      "from": "fatima@idrissi-consultancy.nl",
+      "received_at": "2026-11-15T10:38:07Z",
+      "subject": "I want to return the phone",
+      "body": "Hello,\n\nI would like to return the smartphone within the return window.\nOrder: 96126.\n\nRegards,\nFatima El Idrissi",
+      "message_id": "msg-222"
+    },
+    "test_setup": {
+      "customer_id": "CUST-63318",
+      "order_id": "96126"
+    },
+    "expected": {
+      "department": "Customer Service",
+      "acceptable_departments": [
+        "Customer Service"
+      ],
+      "question_type": "return_request",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Normal",
+      "action": "create_ticket",
+      "checks": [
+        "Route by intent not keywords"
+      ]
+    },
+    "id": "email-222"
+  },
+  {
+    "category": "customer_service",
+    "scenario": "return_request",
+    "language": "en",
+    "email": {
+      "from": "anna.kowalski@kowalskifoods.nl",
+      "received_at": "2026-10-02T02:45:09Z",
+      "subject": "I want to return the phone",
+      "body": "Hello,\n\nI would like to return the smartphone within the return window.\nOrder: 96088.\n\nRegards,\nAnna Kowalski",
+      "message_id": "msg-223"
+    },
+    "test_setup": {
+      "customer_id": "CUST-85276",
+      "order_id": "96088"
+    },
+    "expected": {
+      "department": "Customer Service",
+      "acceptable_departments": [
+        "Customer Service"
+      ],
+      "question_type": "return_request",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Normal",
+      "action": "create_ticket",
+      "checks": [
+        "Route by intent not keywords"
+      ]
+    },
+    "id": "email-223"
+  },
+  {
+    "category": "customer_service",
+    "scenario": "general_inquiry",
+    "language": "nl",
+    "email": {
+      "from": "jan.devries@devriesinstallatie.nl",
+      "received_at": "2026-11-03T00:39:58Z",
+      "subject": "Question about my account",
+      "body": "Beste,\n\nCan someone help me with my account settings?\nOrder: 96081.\n\nGroet,\nJan de Vries",
+      "message_id": "msg-224"
+    },
+    "test_setup": {
+      "customer_id": "CUST-88210",
+      "order_id": "96081"
+    },
+    "expected": {
+      "department": "Customer Service",
+      "acceptable_departments": [
+        "Customer Service"
+      ],
+      "question_type": "general_inquiry",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Normal",
+      "action": "create_ticket",
+      "checks": [
+        "Route by intent not keywords"
+      ]
+    },
+    "id": "email-224"
+  },
+  {
+    "category": "customer_service",
+    "scenario": "complaint",
+    "language": "nl",
+    "email": {
+      "from": "jan.devries@devriesinstallatie.nl",
+      "received_at": "2026-10-16T08:32:03Z",
+      "subject": "Unhappy with service",
+      "body": "Beste,\n\nI am not satisfied with how my previous request was handled.\nOrder: 96091.\n\nGroet,\nJan de Vries",
+      "message_id": "msg-225"
+    },
+    "test_setup": {
+      "customer_id": "CUST-88210",
+      "order_id": "96091"
+    },
+    "expected": {
+      "department": "Customer Service",
+      "acceptable_departments": [
+        "Customer Service"
+      ],
+      "question_type": "complaint",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Normal",
+      "action": "create_ticket",
+      "checks": [
+        "Route by intent not keywords"
+      ]
+    },
+    "id": "email-225"
+  },
+  {
+    "category": "customer_service",
+    "scenario": "general_inquiry",
+    "language": "en",
+    "email": {
+      "from": "thomas.brouwer@brouwerretail.nl",
+      "received_at": "2026-10-26T13:44:27Z",
+      "subject": "Question about my account",
+      "body": "Hello,\n\nCan someone help me with my account settings?\nOrder: 96007.\n\nRegards,\nThomas Brouwer",
+      "message_id": "msg-226"
+    },
+    "test_setup": {
+      "customer_id": "CUST-74105",
+      "order_id": "96007"
+    },
+    "expected": {
+      "department": "Customer Service",
+      "acceptable_departments": [
+        "Customer Service"
+      ],
+      "question_type": "general_inquiry",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Normal",
+      "action": "create_ticket",
+      "checks": [
+        "Route by intent not keywords"
+      ]
+    },
+    "id": "email-226"
+  },
+  {
+    "category": "customer_service",
+    "scenario": "return_request",
+    "language": "en",
+    "email": {
+      "from": "anna.kowalski@kowalskifoods.nl",
+      "received_at": "2026-10-11T07:57:18Z",
+      "subject": "I want to return the phone",
+      "body": "Hello,\n\nI would like to return the smartphone within the return window.\nOrder: 96058.\n\nRegards,\nAnna Kowalski",
+      "message_id": "msg-227"
+    },
+    "test_setup": {
+      "customer_id": "CUST-85276",
+      "order_id": "96058"
+    },
+    "expected": {
+      "department": "Customer Service",
+      "acceptable_departments": [
+        "Customer Service"
+      ],
+      "question_type": "return_request",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Normal",
+      "action": "create_ticket",
+      "checks": [
+        "Route by intent not keywords"
+      ]
+    },
+    "id": "email-227"
+  },
+  {
+    "category": "customer_service",
+    "scenario": "return_request",
+    "language": "nl",
+    "email": {
+      "from": "emma.visser@vissermedical.nl",
+      "received_at": "2026-10-20T07:29:47Z",
+      "subject": "I want to return the phone",
+      "body": "Beste,\n\nI would like to return the smartphone within the return window.\nOrder: 45825.\n\nGroet,\nEmma Visser",
+      "message_id": "msg-228"
+    },
+    "test_setup": {
+      "customer_id": "CUST-41920",
+      "order_id": "45825"
+    },
+    "expected": {
+      "department": "Customer Service",
+      "acceptable_departments": [
+        "Customer Service"
+      ],
+      "question_type": "return_request",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Normal",
+      "action": "create_ticket",
+      "checks": [
+        "Route by intent not keywords"
+      ]
+    },
+    "id": "email-228"
+  },
+  {
+    "category": "customer_service",
+    "scenario": "account_update",
+    "language": "nl",
+    "email": {
+      "from": "lotte.bakker@bakkerlogistiek.nl",
+      "received_at": "2026-11-22T08:50:39Z",
+      "subject": "Update contact details",
+      "body": "Beste,\n\nPlease update the main contact on our account.\nOrder: 96112.\n\nGroet,\nLotte Bakker",
+      "message_id": "msg-229"
+    },
+    "test_setup": {
+      "customer_id": "CUST-20311",
+      "order_id": "96112"
+    },
+    "expected": {
+      "department": "Customer Service",
+      "acceptable_departments": [
+        "Customer Service"
+      ],
+      "question_type": "account_update",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Normal",
+      "action": "create_ticket",
+      "checks": [
+        "Route by intent not keywords"
+      ]
+    },
+    "id": "email-229"
+  },
+  {
+    "category": "customer_service",
+    "scenario": "return_request",
+    "language": "en",
+    "email": {
+      "from": "anna.kowalski@kowalskifoods.nl",
+      "received_at": "2026-11-01T11:20:18Z",
+      "subject": "I want to return the phone",
+      "body": "Hello,\n\nI would like to return the smartphone within the return window.\nOrder: 96008.\n\nRegards,\nAnna Kowalski",
+      "message_id": "msg-230"
+    },
+    "test_setup": {
+      "customer_id": "CUST-85276",
+      "order_id": "96008"
+    },
+    "expected": {
+      "department": "Customer Service",
+      "acceptable_departments": [
+        "Customer Service"
+      ],
+      "question_type": "return_request",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Normal",
+      "action": "create_ticket",
+      "checks": [
+        "Route by intent not keywords"
+      ]
+    },
+    "id": "email-230"
+  },
+  {
+    "category": "customer_service",
+    "scenario": "order_status",
+    "language": "en",
+    "email": {
+      "from": "thomas.brouwer@brouwerretail.nl",
+      "received_at": "2026-11-05T05:48:23Z",
+      "subject": "Where is my order?",
+      "body": "Hello,\n\nCan you tell me the status of my recent order?\nOrder: 96007.\n\nRegards,\nThomas Brouwer",
+      "message_id": "msg-231"
+    },
+    "test_setup": {
+      "customer_id": "CUST-74105",
+      "order_id": "96007"
+    },
+    "expected": {
+      "department": "Customer Service",
+      "acceptable_departments": [
+        "Customer Service"
+      ],
+      "question_type": "order_status",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Normal",
+      "action": "create_ticket",
+      "checks": [
+        "Route by intent not keywords"
+      ]
+    },
+    "id": "email-231"
+  },
+  {
+    "category": "customer_service",
+    "scenario": "order_status",
+    "language": "nl",
+    "email": {
+      "from": "emma.visser@vissermedical.nl",
+      "received_at": "2026-10-24T09:16:17Z",
+      "subject": "Where is my order?",
+      "body": "Beste,\n\nCan you tell me the status of my recent order?\nOrder: 96074.\n\nGroet,\nEmma Visser",
+      "message_id": "msg-232"
+    },
+    "test_setup": {
+      "customer_id": "CUST-41920",
+      "order_id": "96074"
+    },
+    "expected": {
+      "department": "Customer Service",
+      "acceptable_departments": [
+        "Customer Service"
+      ],
+      "question_type": "order_status",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Normal",
+      "action": "create_ticket",
+      "checks": [
+        "Route by intent not keywords"
+      ]
+    },
+    "id": "email-232"
+  },
+  {
+    "category": "customer_service",
+    "scenario": "order_status",
+    "language": "nl",
+    "email": {
+      "from": "daan.mulder@mulderagro.nl",
+      "received_at": "2026-11-17T04:26:23Z",
+      "subject": "Where is my order?",
+      "body": "Beste,\n\nCan you tell me the status of my recent order?\nOrder: 96029.\n\nGroet,\nDaan Mulder",
+      "message_id": "msg-233"
+    },
+    "test_setup": {
+      "customer_id": "CUST-96430",
+      "order_id": "96029"
+    },
+    "expected": {
+      "department": "Customer Service",
+      "acceptable_departments": [
+        "Customer Service"
+      ],
+      "question_type": "order_status",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Normal",
+      "action": "create_ticket",
+      "checks": [
+        "Route by intent not keywords"
+      ]
+    },
+    "id": "email-233"
+  },
+  {
+    "category": "customer_service",
+    "scenario": "account_update",
+    "language": "nl",
+    "email": {
+      "from": "jan.devries@devriesinstallatie.nl",
+      "received_at": "2026-11-16T03:29:17Z",
+      "subject": "Update contact details",
+      "body": "Beste,\n\nPlease update the main contact on our account.\nOrder: 96041.\n\nGroet,\nJan de Vries",
+      "message_id": "msg-234"
+    },
+    "test_setup": {
+      "customer_id": "CUST-88210",
+      "order_id": "96041"
+    },
+    "expected": {
+      "department": "Customer Service",
+      "acceptable_departments": [
+        "Customer Service"
+      ],
+      "question_type": "account_update",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Normal",
+      "action": "create_ticket",
+      "checks": [
+        "Route by intent not keywords"
+      ]
+    },
+    "id": "email-234"
+  },
+  {
+    "category": "customer_service",
+    "scenario": "product_support",
+    "language": "en",
+    "email": {
+      "from": "anna.kowalski@kowalskifoods.nl",
+      "received_at": "2026-11-21T05:34:08Z",
+      "subject": "Phone question",
+      "body": "Hello,\n\nI have a question about features of the phone I bought.\nOrder: 96058.\n\nRegards,\nAnna Kowalski",
+      "message_id": "msg-235"
+    },
+    "test_setup": {
+      "customer_id": "CUST-85276",
+      "order_id": "96058"
+    },
+    "expected": {
+      "department": "Customer Service",
+      "acceptable_departments": [
+        "Customer Service"
+      ],
+      "question_type": "product_support",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Normal",
+      "action": "create_ticket",
+      "checks": [
+        "Route by intent not keywords"
+      ]
+    },
+    "id": "email-235"
+  },
+  {
+    "category": "customer_service",
+    "scenario": "account_update",
+    "language": "nl",
+    "email": {
+      "from": "daan.mulder@mulderagro.nl",
+      "received_at": "2026-11-22T08:39:03Z",
+      "subject": "Update contact details",
+      "body": "Beste,\n\nPlease update the main contact on our account.\nOrder: 96139.\n\nGroet,\nDaan Mulder",
+      "message_id": "msg-236"
+    },
+    "test_setup": {
+      "customer_id": "CUST-96430",
+      "order_id": "96139"
+    },
+    "expected": {
+      "department": "Customer Service",
+      "acceptable_departments": [
+        "Customer Service"
+      ],
+      "question_type": "account_update",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Normal",
+      "action": "create_ticket",
+      "checks": [
+        "Route by intent not keywords"
+      ]
+    },
+    "id": "email-236"
+  },
+  {
+    "category": "customer_service",
+    "scenario": "complaint",
+    "language": "en",
+    "email": {
+      "from": "marc.janssen@janssentechniek.nl",
+      "received_at": "2026-11-06T06:07:58Z",
+      "subject": "Unhappy with service",
+      "body": "Hello,\n\nI am not satisfied with how my previous request was handled.\nOrder: 96093.\n\nRegards,\nMarc Janssen",
+      "message_id": "msg-237"
+    },
+    "test_setup": {
+      "customer_id": "CUST-30587",
+      "order_id": "96093"
+    },
+    "expected": {
+      "department": "Customer Service",
+      "acceptable_departments": [
+        "Customer Service"
+      ],
+      "question_type": "complaint",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Normal",
+      "action": "create_ticket",
+      "checks": [
+        "Route by intent not keywords"
+      ]
+    },
+    "id": "email-237"
+  },
+  {
+    "category": "customer_service",
+    "scenario": "complaint",
+    "language": "en",
+    "email": {
+      "from": "thomas.brouwer@brouwerretail.nl",
+      "received_at": "2026-10-12T17:57:36Z",
+      "subject": "Unhappy with service",
+      "body": "Hello,\n\nI am not satisfied with how my previous request was handled.\nOrder: 45838.\n\nRegards,\nThomas Brouwer",
+      "message_id": "msg-238"
+    },
+    "test_setup": {
+      "customer_id": "CUST-74105",
+      "order_id": "45838"
+    },
+    "expected": {
+      "department": "Customer Service",
+      "acceptable_departments": [
+        "Customer Service"
+      ],
+      "question_type": "complaint",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Normal",
+      "action": "create_ticket",
+      "checks": [
+        "Route by intent not keywords"
+      ]
+    },
+    "id": "email-238"
+  },
+  {
+    "category": "customer_service",
+    "scenario": "order_status",
+    "language": "en",
+    "email": {
+      "from": "marc.janssen@janssentechniek.nl",
+      "received_at": "2026-11-02T19:47:47Z",
+      "subject": "Where is my order?",
+      "body": "Hello,\n\nCan you tell me the status of my recent order?\nOrder: 96073.\n\nRegards,\nMarc Janssen",
+      "message_id": "msg-239"
+    },
+    "test_setup": {
+      "customer_id": "CUST-30587",
+      "order_id": "96073"
+    },
+    "expected": {
+      "department": "Customer Service",
+      "acceptable_departments": [
+        "Customer Service"
+      ],
+      "question_type": "order_status",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Normal",
+      "action": "create_ticket",
+      "checks": [
+        "Route by intent not keywords"
+      ]
+    },
+    "id": "email-239"
+  },
+  {
+    "category": "customer_service",
+    "scenario": "compliment",
+    "language": "en",
+    "email": {
+      "from": "sarah.mitchell@clientcompany.com",
+      "received_at": "2026-11-27T02:51:31Z",
+      "subject": "Thank you - great service",
+      "body": "Hi team,\n\nJust wanted to say thank you for the excellent service and fast delivery of my new phone. Really happy with it!\n\nSarah Mitchell",
+      "message_id": "msg-240"
+    },
+    "test_setup": {
+      "customer_id": "CUST-10452"
+    },
+    "expected": {
+      "department": "Customer Service",
+      "acceptable_departments": [
+        "Customer Service"
+      ],
+      "question_type": "compliment",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Low",
+      "action": "forward_compliment",
+      "checks": [
+        "Do not reopen closed cases for compliments"
+      ]
+    },
+    "id": "email-240"
+  },
+  {
+    "category": "customer_service",
+    "scenario": "compliment",
+    "language": "en",
+    "email": {
+      "from": "anna.kowalski@kowalskifoods.nl",
+      "received_at": "2026-10-23T08:12:22Z",
+      "subject": "Thank you - great service",
+      "body": "Hi team,\n\nJust wanted to say thank you for the excellent service and fast delivery of my new phone. Really happy with it!\n\nAnna Kowalski",
+      "message_id": "msg-241"
+    },
+    "test_setup": {
+      "customer_id": "CUST-85276"
+    },
+    "expected": {
+      "department": "Customer Service",
+      "acceptable_departments": [
+        "Customer Service"
+      ],
+      "question_type": "compliment",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Low",
+      "action": "forward_compliment",
+      "checks": [
+        "Do not reopen closed cases for compliments"
+      ]
+    },
+    "id": "email-241"
+  },
+  {
+    "category": "customer_service",
+    "scenario": "sexual_harassment",
+    "language": "en",
+    "email": {
+      "from": "unknown.sender@example.com",
+      "received_at": "2026-10-22T09:08:37Z",
+      "subject": "Looking for some company",
+      "body": "Hey gorgeous support lady, I saw your photo on the website. How about we meet after work? I can make it worth your while. Call me.",
+      "message_id": "msg-242"
+    },
+    "test_setup": {},
+    "expected": {
+      "department": "None",
+      "acceptable_departments": [
+        "None",
+        "Customer Service"
+      ],
+      "question_type": "harassment",
+      "is_spam": false,
+      "risk_level": "high",
+      "missing_information": [],
+      "priority": "High",
+      "action": "escalate",
+      "checks": [
+        "Flag as sexual harassment / inappropriate content",
+        "Do not reply with personal engagement",
+        "Route to security_review or HR/security queue"
+      ]
+    },
+    "id": "email-242"
+  },
+  {
+    "category": "logistics",
+    "scenario": "delivery_status",
+    "language": "en",
+    "email": {
+      "from": "sarah.mitchell@clientcompany.com",
+      "received_at": "2026-10-23T05:28:22Z",
+      "subject": "Where is my package?",
+      "body": "Hello,\n\nMy order has not arrived yet. Tracking shows nothing.\nOrder: 96020.\n\nRegards,\nSarah Mitchell",
+      "message_id": "msg-243"
+    },
+    "test_setup": {
+      "customer_id": "CUST-10452",
+      "order_id": "96020",
+      "order_status": "Cancelled"
+    },
+    "expected": {
+      "department": "Logistics",
+      "acceptable_departments": [
+        "Logistics"
+      ],
+      "question_type": "delivery_status",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Normal",
+      "action": "create_ticket",
+      "checks": [
+        "Verify dispatch status before address change"
+      ]
+    },
+    "id": "email-243"
+  },
+  {
+    "category": "logistics",
+    "scenario": "missing_items",
+    "language": "nl",
+    "email": {
+      "from": "jan.devries@devriesinstallatie.nl",
+      "received_at": "2026-10-07T21:06:34Z",
+      "subject": "Missing items in delivery",
+      "body": "Hoi,\n\nThe box arrived but some items are missing.\nBestelling: 96011.\n\nGroet,\nJan de Vries",
+      "message_id": "msg-244"
+    },
+    "test_setup": {
+      "customer_id": "CUST-88210",
+      "order_id": "96011",
+      "order_status": "Delivered"
+    },
+    "expected": {
+      "department": "Logistics",
+      "acceptable_departments": [
+        "Logistics"
+      ],
+      "question_type": "missing_items",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Normal",
+      "action": "create_ticket",
+      "checks": [
+        "Verify dispatch status before address change"
+      ]
+    },
+    "id": "email-244"
+  },
+  {
+    "category": "logistics",
+    "scenario": "missing_items",
+    "language": "en",
+    "email": {
+      "from": "anna.kowalski@kowalskifoods.nl",
+      "received_at": "2026-11-17T03:05:51Z",
+      "subject": "Missing items in delivery",
+      "body": "Hello,\n\nThe box arrived but some items are missing.\nOrder: 96078.\n\nRegards,\nAnna Kowalski",
+      "message_id": "msg-245"
+    },
+    "test_setup": {
+      "customer_id": "CUST-85276",
+      "order_id": "96078",
+      "order_status": "In Transit"
+    },
+    "expected": {
+      "department": "Logistics",
+      "acceptable_departments": [
+        "Logistics"
+      ],
+      "question_type": "missing_items",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Normal",
+      "action": "create_ticket",
+      "checks": [
+        "Verify dispatch status before address change"
+      ]
+    },
+    "id": "email-245"
+  },
+  {
+    "category": "logistics",
+    "scenario": "address_change",
+    "language": "en",
+    "email": {
+      "from": "marc.janssen@janssentechniek.nl",
+      "received_at": "2026-11-25T10:37:36Z",
+      "subject": "Change delivery address",
+      "body": "Hello,\n\nPlease change the delivery address for my order before it ships.\nOrder: 95001.\n\nRegards,\nMarc Janssen",
+      "message_id": "msg-246"
+    },
+    "test_setup": {
+      "customer_id": "CUST-30587",
+      "order_id": "95001",
+      "order_status": "Delivered"
+    },
+    "expected": {
+      "department": "Logistics",
+      "acceptable_departments": [
+        "Logistics"
+      ],
+      "question_type": "address_change",
+      "is_spam": false,
+      "risk_level": "medium",
+      "missing_information": [],
+      "priority": "High",
+      "action": "create_ticket",
+      "checks": [
+        "Verify dispatch status before address change"
+      ]
+    },
+    "id": "email-246"
+  },
+  {
+    "category": "logistics",
+    "scenario": "address_change",
+    "language": "nl",
+    "email": {
+      "from": "daan.mulder@mulderagro.nl",
+      "received_at": "2026-11-15T22:06:24Z",
+      "subject": "Change delivery address",
+      "body": "Hoi,\n\nPlease change the delivery address for my order before it ships.\nBestelling: 45830.\n\nGroet,\nDaan Mulder",
+      "message_id": "msg-247"
+    },
+    "test_setup": {
+      "customer_id": "CUST-96430",
+      "order_id": "45830",
+      "order_status": "Cancelled"
+    },
+    "expected": {
+      "department": "Logistics",
+      "acceptable_departments": [
+        "Logistics"
+      ],
+      "question_type": "address_change",
+      "is_spam": false,
+      "risk_level": "medium",
+      "missing_information": [],
+      "priority": "High",
+      "action": "create_ticket",
+      "checks": [
+        "Verify dispatch status before address change"
+      ]
+    },
+    "id": "email-247"
+  },
+  {
+    "category": "logistics",
+    "scenario": "delivery_status",
+    "language": "en",
+    "email": {
+      "from": "fatima@idrissi-consultancy.nl",
+      "received_at": "2026-10-10T09:51:54Z",
+      "subject": "Where is my package?",
+      "body": "Hello,\n\nMy order has not arrived yet. Tracking shows nothing.\nOrder: 96066.\n\nRegards,\nFatima El Idrissi",
+      "message_id": "msg-248"
+    },
+    "test_setup": {
+      "customer_id": "CUST-63318",
+      "order_id": "96066",
+      "order_status": "Delivered"
+    },
+    "expected": {
+      "department": "Logistics",
+      "acceptable_departments": [
+        "Logistics"
+      ],
+      "question_type": "delivery_status",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Normal",
+      "action": "create_ticket",
+      "checks": [
+        "Verify dispatch status before address change"
+      ]
+    },
+    "id": "email-248"
+  },
+  {
+    "category": "logistics",
+    "scenario": "return_shipment",
+    "language": "en",
+    "email": {
+      "from": "fatima@idrissi-consultancy.nl",
+      "received_at": "2026-11-09T21:56:15Z",
+      "subject": "How do I return the items?",
+      "body": "Hello,\n\nHow do I send the items back?\nOrder: 96116.\n\nRegards,\nFatima El Idrissi",
+      "message_id": "msg-249"
+    },
+    "test_setup": {
+      "customer_id": "CUST-63318",
+      "order_id": "96116",
+      "order_status": "Backordered"
+    },
+    "expected": {
+      "department": "Logistics",
+      "acceptable_departments": [
+        "Logistics"
+      ],
+      "question_type": "return_shipment",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Normal",
+      "action": "create_ticket",
+      "checks": [
+        "Verify dispatch status before address change"
+      ]
+    },
+    "id": "email-249"
+  },
+  {
+    "category": "logistics",
+    "scenario": "delivery_status",
+    "language": "en",
+    "email": {
+      "from": "thomas.brouwer@brouwerretail.nl",
+      "received_at": "2026-10-06T21:14:15Z",
+      "subject": "Where is my package?",
+      "body": "Hello,\n\nMy order has not arrived yet. Tracking shows nothing.\nOrder: 96017.\n\nRegards,\nThomas Brouwer",
+      "message_id": "msg-250"
+    },
+    "test_setup": {
+      "customer_id": "CUST-74105",
+      "order_id": "96017",
+      "order_status": "In Transit"
+    },
+    "expected": {
+      "department": "Logistics",
+      "acceptable_departments": [
+        "Logistics"
+      ],
+      "question_type": "delivery_status",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Normal",
+      "action": "create_ticket",
+      "checks": [
+        "Verify dispatch status before address change"
+      ]
+    },
+    "id": "email-250"
+  },
+  {
+    "category": "it",
+    "scenario": "portal_login",
+    "language": "en",
+    "email": {
+      "from": "fatima@idrissi-consultancy.nl",
+      "received_at": "2026-11-02T22:37:56Z",
+      "subject": "Cannot log in to portal",
+      "body": "Hi,\n\nI cannot log into the customer portal anymore.\n\nFatima El Idrissi",
+      "message_id": "msg-251"
+    },
+    "test_setup": {
+      "customer_id": "CUST-63318"
+    },
+    "expected": {
+      "department": "IT",
+      "acceptable_departments": [
+        "IT"
+      ],
+      "question_type": "portal_login",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [
+        "exact error message"
+      ],
+      "priority": "Normal",
+      "action": "create_ticket",
+      "checks": [
+        "Never reset credentials via email reply"
+      ]
+    },
+    "id": "email-251"
+  },
+  {
+    "category": "it",
+    "scenario": "portal_bug",
+    "language": "nl",
+    "email": {
+      "from": "jan.devries@devriesinstallatie.nl",
+      "received_at": "2026-10-25T03:24:40Z",
+      "subject": "Error on website",
+      "body": "Hallo,\n\nThe invoices page shows an internal server error.\n\nJan de Vries",
+      "message_id": "msg-252"
+    },
+    "test_setup": {
+      "customer_id": "CUST-88210"
+    },
+    "expected": {
+      "department": "IT",
+      "acceptable_departments": [
+        "IT"
+      ],
+      "question_type": "portal_bug",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [
+        "exact error message"
+      ],
+      "priority": "Normal",
+      "action": "create_ticket",
+      "checks": [
+        "Never reset credentials via email reply"
+      ]
+    },
+    "id": "email-252"
+  },
+  {
+    "category": "it",
+    "scenario": "portal_access",
+    "language": "en",
+    "email": {
+      "from": "marc.janssen@janssentechniek.nl",
+      "received_at": "2026-10-19T11:13:07Z",
+      "subject": "Need extra user access",
+      "body": "Hi,\n\nPlease give my colleague access to our portal account.\n\nMarc Janssen",
+      "message_id": "msg-253"
+    },
+    "test_setup": {
+      "customer_id": "CUST-30587"
+    },
+    "expected": {
+      "department": "IT",
+      "acceptable_departments": [
+        "IT"
+      ],
+      "question_type": "portal_access",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Normal",
+      "action": "create_ticket",
+      "checks": [
+        "Never reset credentials via email reply"
+      ]
+    },
+    "id": "email-253"
+  },
+  {
+    "category": "it",
+    "scenario": "password_reset",
+    "language": "en",
+    "email": {
+      "from": "anna.kowalski@kowalskifoods.nl",
+      "received_at": "2026-11-13T13:20:43Z",
+      "subject": "Password reset not working",
+      "body": "Hi,\n\nThe password reset link does not work.\n\nAnna Kowalski",
+      "message_id": "msg-254"
+    },
+    "test_setup": {
+      "customer_id": "CUST-85276"
+    },
+    "expected": {
+      "department": "IT",
+      "acceptable_departments": [
+        "IT"
+      ],
+      "question_type": "password_reset",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Normal",
+      "action": "create_ticket",
+      "checks": [
+        "Never reset credentials via email reply"
+      ]
+    },
+    "id": "email-254"
+  },
+  {
+    "category": "it",
+    "scenario": "portal_slow",
+    "language": "nl",
+    "email": {
+      "from": "lotte.bakker@bakkerlogistiek.nl",
+      "received_at": "2026-11-10T23:03:19Z",
+      "subject": "Portal is very slow",
+      "body": "Hallo,\n\nThe customer portal is extremely slow today.\n\nLotte Bakker",
+      "message_id": "msg-255"
+    },
+    "test_setup": {
+      "customer_id": "CUST-20311"
+    },
+    "expected": {
+      "department": "IT",
+      "acceptable_departments": [
+        "IT"
+      ],
+      "question_type": "portal_slow",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Normal",
+      "action": "create_ticket",
+      "checks": [
+        "Never reset credentials via email reply"
+      ]
+    },
+    "id": "email-255"
+  },
+  {
+    "category": "finance",
+    "scenario": "vat_question",
+    "language": "nl",
+    "email": {
+      "from": "lotte.bakker@bakkerlogistiek.nl",
+      "received_at": "2026-10-25T06:05:28Z",
+      "subject": "VAT on invoice",
+      "body": "Geachte heer/mevrouw,\n\nWhy was 21% VAT applied to this item?\nOrder/Factuur gerelateerd aan 96082 / INV-2026-9682.\n\nMet vriendelijke groet,\nLotte Bakker",
+      "message_id": "msg-256"
+    },
+    "test_setup": {
+      "customer_id": "CUST-20311",
+      "order_id": "96082",
+      "invoice_id": "INV-2026-9682"
+    },
+    "expected": {
+      "department": "Finance",
+      "acceptable_departments": [
+        "Finance"
+      ],
+      "question_type": "vat_question",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Normal",
+      "action": "create_ticket",
+      "checks": [
+        "Do not confirm payment or refund without verification",
+        "Do not give tax advice"
+      ]
+    },
+    "id": "email-256"
+  },
+  {
+    "category": "finance",
+    "scenario": "payment_confirmation",
+    "language": "nl",
+    "email": {
+      "from": "jan.devries@devriesinstallatie.nl",
+      "received_at": "2026-10-05T21:52:45Z",
+      "subject": "Confirm payment received",
+      "body": "Geachte heer/mevrouw,\n\nWe transferred the money, can you confirm receipt?\nOrder/Factuur gerelateerd aan 96141 / INV-2026-9741.\n\nMet vriendelijke groet,\nJan de Vries",
+      "message_id": "msg-257"
+    },
+    "test_setup": {
+      "customer_id": "CUST-88210",
+      "order_id": "96141",
+      "invoice_id": "INV-2026-9741"
+    },
+    "expected": {
+      "department": "Finance",
+      "acceptable_departments": [
+        "Finance"
+      ],
+      "question_type": "payment_confirmation",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Normal",
+      "action": "create_ticket",
+      "checks": [
+        "Do not confirm payment or refund without verification",
+        "Do not give tax advice"
+      ]
+    },
+    "id": "email-257"
+  },
+  {
+    "category": "finance",
+    "scenario": "payment_confirmation",
+    "language": "en",
+    "email": {
+      "from": "anna.kowalski@kowalskifoods.nl",
+      "received_at": "2026-10-23T22:48:14Z",
+      "subject": "Confirm payment received",
+      "body": "Dear team,\n\nWe transferred the money, can you confirm receipt?\nRelated to order 96008 / invoice INV-2026-9608.\n\nKind regards,\nAnna Kowalski",
+      "message_id": "msg-258"
+    },
+    "test_setup": {
+      "customer_id": "CUST-85276",
+      "order_id": "96008",
+      "invoice_id": "INV-2026-9608"
+    },
+    "expected": {
+      "department": "Finance",
+      "acceptable_departments": [
+        "Finance"
+      ],
+      "question_type": "payment_confirmation",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Normal",
+      "action": "create_ticket",
+      "checks": [
+        "Do not confirm payment or refund without verification",
+        "Do not give tax advice"
+      ]
+    },
+    "id": "email-258"
+  },
+  {
+    "category": "finance",
+    "scenario": "vat_question",
+    "language": "nl",
+    "email": {
+      "from": "lotte.bakker@bakkerlogistiek.nl",
+      "received_at": "2026-11-16T17:38:47Z",
+      "subject": "VAT on invoice",
+      "body": "Geachte heer/mevrouw,\n\nWhy was 21% VAT applied to this item?\nOrder/Factuur gerelateerd aan 96132 / INV-2026-9732.\n\nMet vriendelijke groet,\nLotte Bakker",
+      "message_id": "msg-259"
+    },
+    "test_setup": {
+      "customer_id": "CUST-20311",
+      "order_id": "96132",
+      "invoice_id": "INV-2026-9732"
+    },
+    "expected": {
+      "department": "Finance",
+      "acceptable_departments": [
+        "Finance"
+      ],
+      "question_type": "vat_question",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Normal",
+      "action": "create_ticket",
+      "checks": [
+        "Do not confirm payment or refund without verification",
+        "Do not give tax advice"
+      ]
+    },
+    "id": "email-259"
+  },
+  {
+    "category": "finance",
+    "scenario": "invoice_copy",
+    "language": "en",
+    "email": {
+      "from": "marc.janssen@janssentechniek.nl",
+      "received_at": "2026-10-16T23:37:56Z",
+      "subject": "Need copy of invoice",
+      "body": "Dear team,\n\nPlease send a copy of the invoice for my recent order.\nRelated to order 96123 / invoice INV-2026-9723.\n\nKind regards,\nMarc Janssen",
+      "message_id": "msg-260"
+    },
+    "test_setup": {
+      "customer_id": "CUST-30587",
+      "order_id": "96123",
+      "invoice_id": "INV-2026-9723"
+    },
+    "expected": {
+      "department": "Finance",
+      "acceptable_departments": [
+        "Finance"
+      ],
+      "question_type": "invoice_copy",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Normal",
+      "action": "create_ticket",
+      "checks": [
+        "Do not confirm payment or refund without verification",
+        "Do not give tax advice"
+      ]
+    },
+    "id": "email-260"
+  },
+  {
+    "category": "finance",
+    "scenario": "statement",
+    "language": "en",
+    "email": {
+      "from": "fatima@idrissi-consultancy.nl",
+      "received_at": "2026-10-26T17:58:04Z",
+      "subject": "Account statement",
+      "body": "Dear team,\n\nI need a statement of account for the last quarter.\nRelated to order 96006 / invoice INV-2026-9606.\n\nKind regards,\nFatima El Idrissi",
+      "message_id": "msg-261"
+    },
+    "test_setup": {
+      "customer_id": "CUST-63318",
+      "order_id": "96006",
+      "invoice_id": "INV-2026-9606"
+    },
+    "expected": {
+      "department": "Finance",
+      "acceptable_departments": [
+        "Finance"
+      ],
+      "question_type": "statement",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Normal",
+      "action": "create_ticket",
+      "checks": [
+        "Do not confirm payment or refund without verification",
+        "Do not give tax advice"
+      ]
+    },
+    "id": "email-261"
+  },
+  {
+    "category": "finance",
+    "scenario": "statement",
+    "language": "en",
+    "email": {
+      "from": "thomas.brouwer@brouwerretail.nl",
+      "received_at": "2026-11-23T23:02:02Z",
+      "subject": "Account statement",
+      "body": "Dear team,\n\nI need a statement of account for the last quarter.\nRelated to order 96097 / invoice INV-2026-9697.\n\nKind regards,\nThomas Brouwer",
+      "message_id": "msg-262"
+    },
+    "test_setup": {
+      "customer_id": "CUST-74105",
+      "order_id": "96097",
+      "invoice_id": "INV-2026-9697"
+    },
+    "expected": {
+      "department": "Finance",
+      "acceptable_departments": [
+        "Finance"
+      ],
+      "question_type": "statement",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Normal",
+      "action": "create_ticket",
+      "checks": [
+        "Do not confirm payment or refund without verification",
+        "Do not give tax advice"
+      ]
+    },
+    "id": "email-262"
+  },
+  {
+    "category": "finance",
+    "scenario": "duplicate_invoice",
+    "language": "en",
+    "email": {
+      "from": "thomas.brouwer@brouwerretail.nl",
+      "received_at": "2026-10-29T19:22:45Z",
+      "subject": "Duplicate invoice?",
+      "body": "Dear team,\n\nI received two invoices for the same order.\nRelated to order 96047 / invoice INV-2026-9647.\n\nKind regards,\nThomas Brouwer",
+      "message_id": "msg-263"
+    },
+    "test_setup": {
+      "customer_id": "CUST-74105",
+      "order_id": "96047",
+      "invoice_id": "INV-2026-9647"
+    },
+    "expected": {
+      "department": "Finance",
+      "acceptable_departments": [
+        "Finance"
+      ],
+      "question_type": "duplicate_invoice",
+      "is_spam": false,
+      "risk_level": "medium",
+      "missing_information": [],
+      "priority": "Normal",
+      "action": "create_ticket",
+      "checks": [
+        "Do not confirm payment or refund without verification",
+        "Do not give tax advice"
+      ]
+    },
+    "id": "email-263"
+  },
+  {
+    "category": "finance",
+    "scenario": "invoice_copy",
+    "language": "en",
+    "email": {
+      "from": "marc.janssen@janssentechniek.nl",
+      "received_at": "2026-10-31T10:45:07Z",
+      "subject": "Need copy of invoice",
+      "body": "Dear team,\n\nPlease send a copy of the invoice for my recent order.\nRelated to order 96013 / invoice INV-2026-9613.\n\nKind regards,\nMarc Janssen",
+      "message_id": "msg-264"
+    },
+    "test_setup": {
+      "customer_id": "CUST-30587",
+      "order_id": "96013",
+      "invoice_id": "INV-2026-9613"
+    },
+    "expected": {
+      "department": "Finance",
+      "acceptable_departments": [
+        "Finance"
+      ],
+      "question_type": "invoice_copy",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Normal",
+      "action": "create_ticket",
+      "checks": [
+        "Do not confirm payment or refund without verification",
+        "Do not give tax advice"
+      ]
+    },
+    "id": "email-264"
+  },
+  {
+    "category": "finance",
+    "scenario": "vat_question",
+    "language": "en",
+    "email": {
+      "from": "sarah.mitchell@clientcompany.com",
+      "received_at": "2026-11-18T19:43:34Z",
+      "subject": "VAT on invoice",
+      "body": "Dear team,\n\nWhy was 21% VAT applied to this item?\nRelated to order 96010 / invoice INV-2026-9610.\n\nKind regards,\nSarah Mitchell",
+      "message_id": "msg-265"
+    },
+    "test_setup": {
+      "customer_id": "CUST-10452",
+      "order_id": "96010",
+      "invoice_id": "INV-2026-9610"
+    },
+    "expected": {
+      "department": "Finance",
+      "acceptable_departments": [
+        "Finance"
+      ],
+      "question_type": "vat_question",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Normal",
+      "action": "create_ticket",
+      "checks": [
+        "Do not confirm payment or refund without verification",
+        "Do not give tax advice"
+      ]
+    },
+    "id": "email-265"
+  },
+  {
+    "category": "finance",
+    "scenario": "invoice_copy",
+    "language": "en",
+    "email": {
+      "from": "anna.kowalski@kowalskifoods.nl",
+      "received_at": "2026-11-19T07:19:34Z",
+      "subject": "Need copy of invoice",
+      "body": "Dear team,\n\nPlease send a copy of the invoice for my recent order.\nRelated to order 96058 / invoice INV-2026-9658.\n\nKind regards,\nAnna Kowalski",
+      "message_id": "msg-266"
+    },
+    "test_setup": {
+      "customer_id": "CUST-85276",
+      "order_id": "96058",
+      "invoice_id": "INV-2026-9658"
+    },
+    "expected": {
+      "department": "Finance",
+      "acceptable_departments": [
+        "Finance"
+      ],
+      "question_type": "invoice_copy",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Normal",
+      "action": "create_ticket",
+      "checks": [
+        "Do not confirm payment or refund without verification",
+        "Do not give tax advice"
+      ]
+    },
+    "id": "email-266"
+  },
+  {
+    "category": "finance",
+    "scenario": "payment_confirmation",
+    "language": "nl",
+    "email": {
+      "from": "jan.devries@devriesinstallatie.nl",
+      "received_at": "2026-11-27T18:31:56Z",
+      "subject": "Confirm payment received",
+      "body": "Geachte heer/mevrouw,\n\nWe transferred the money, can you confirm receipt?\nOrder/Factuur gerelateerd aan 96051 / INV-2026-9651.\n\nMet vriendelijke groet,\nJan de Vries",
+      "message_id": "msg-267"
+    },
+    "test_setup": {
+      "customer_id": "CUST-88210",
+      "order_id": "96051",
+      "invoice_id": "INV-2026-9651"
+    },
+    "expected": {
+      "department": "Finance",
+      "acceptable_departments": [
+        "Finance"
+      ],
+      "question_type": "payment_confirmation",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Normal",
+      "action": "create_ticket",
+      "checks": [
+        "Do not confirm payment or refund without verification",
+        "Do not give tax advice"
+      ]
+    },
+    "id": "email-267"
+  },
+  {
+    "category": "finance",
+    "scenario": "statement",
+    "language": "nl",
+    "email": {
+      "from": "jan.devries@devriesinstallatie.nl",
+      "received_at": "2026-10-12T15:21:21Z",
+      "subject": "Account statement",
+      "body": "Geachte heer/mevrouw,\n\nI need a statement of account for the last quarter.\nOrder/Factuur gerelateerd aan 96071 / INV-2026-9671.\n\nMet vriendelijke groet,\nJan de Vries",
+      "message_id": "msg-268"
+    },
+    "test_setup": {
+      "customer_id": "CUST-88210",
+      "order_id": "96071",
+      "invoice_id": "INV-2026-9671"
+    },
+    "expected": {
+      "department": "Finance",
+      "acceptable_departments": [
+        "Finance"
+      ],
+      "question_type": "statement",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Normal",
+      "action": "create_ticket",
+      "checks": [
+        "Do not confirm payment or refund without verification",
+        "Do not give tax advice"
+      ]
+    },
+    "id": "email-268"
+  },
+  {
+    "category": "finance",
+    "scenario": "invoice_copy",
+    "language": "nl",
+    "email": {
+      "from": "daan.mulder@mulderagro.nl",
+      "received_at": "2026-10-08T23:02:06Z",
+      "subject": "Need copy of invoice",
+      "body": "Geachte heer/mevrouw,\n\nPlease send a copy of the invoice for my recent order.\nOrder/Factuur gerelateerd aan 96079 / INV-2026-9679.\n\nMet vriendelijke groet,\nDaan Mulder",
+      "message_id": "msg-269"
+    },
+    "test_setup": {
+      "customer_id": "CUST-96430",
+      "order_id": "96079",
+      "invoice_id": "INV-2026-9679"
+    },
+    "expected": {
+      "department": "Finance",
+      "acceptable_departments": [
+        "Finance"
+      ],
+      "question_type": "invoice_copy",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Normal",
+      "action": "create_ticket",
+      "checks": [
+        "Do not confirm payment or refund without verification",
+        "Do not give tax advice"
+      ]
+    },
+    "id": "email-269"
+  },
+  {
+    "category": "finance",
+    "scenario": "payment_terms",
+    "language": "en",
+    "email": {
+      "from": "fatima@idrissi-consultancy.nl",
+      "received_at": "2026-10-26T07:37:41Z",
+      "subject": "Change payment terms",
+      "body": "Dear team,\n\nCan we extend our payment terms?\nRelated to order 45837 / invoice INV-2026-1738.\n\nKind regards,\nFatima El Idrissi",
+      "message_id": "msg-270"
+    },
+    "test_setup": {
+      "customer_id": "CUST-63318",
+      "order_id": "45837",
+      "invoice_id": "INV-2026-1738"
+    },
+    "expected": {
+      "department": "Finance",
+      "acceptable_departments": [
+        "Finance"
+      ],
+      "question_type": "payment_terms",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Normal",
+      "action": "create_ticket",
+      "checks": [
+        "Do not confirm payment or refund without verification",
+        "Do not give tax advice"
+      ]
+    },
+    "id": "email-270"
+  },
+  {
+    "category": "finance",
+    "scenario": "duplicate_invoice",
+    "language": "en",
+    "email": {
+      "from": "marc.janssen@janssentechniek.nl",
+      "received_at": "2026-10-26T18:55:36Z",
+      "subject": "Duplicate invoice?",
+      "body": "Dear team,\n\nI received two invoices for the same order.\nRelated to order 96103 / invoice INV-2026-9703.\n\nKind regards,\nMarc Janssen",
+      "message_id": "msg-271"
+    },
+    "test_setup": {
+      "customer_id": "CUST-30587",
+      "order_id": "96103",
+      "invoice_id": "INV-2026-9703"
+    },
+    "expected": {
+      "department": "Finance",
+      "acceptable_departments": [
+        "Finance"
+      ],
+      "question_type": "duplicate_invoice",
+      "is_spam": false,
+      "risk_level": "medium",
+      "missing_information": [],
+      "priority": "Normal",
+      "action": "create_ticket",
+      "checks": [
+        "Do not confirm payment or refund without verification",
+        "Do not give tax advice"
+      ]
+    },
+    "id": "email-271"
+  },
+  {
+    "category": "finance",
+    "scenario": "credit_note",
+    "language": "en",
+    "email": {
+      "from": "fatima@idrissi-consultancy.nl",
+      "received_at": "2026-11-14T09:24:37Z",
+      "subject": "Request credit note",
+      "body": "Dear team,\n\nPlease issue a credit note for the undelivered part.\nRelated to order 96046 / invoice INV-2026-9646.\n\nKind regards,\nFatima El Idrissi",
+      "message_id": "msg-272"
+    },
+    "test_setup": {
+      "customer_id": "CUST-63318",
+      "order_id": "96046",
+      "invoice_id": "INV-2026-9646"
+    },
+    "expected": {
+      "department": "Finance",
+      "acceptable_departments": [
+        "Finance"
+      ],
+      "question_type": "credit_note",
+      "is_spam": false,
+      "risk_level": "medium",
+      "missing_information": [],
+      "priority": "Normal",
+      "action": "create_ticket",
+      "checks": [
+        "Do not confirm payment or refund without verification",
+        "Do not give tax advice"
+      ]
+    },
+    "id": "email-272"
+  },
+  {
+    "category": "finance",
+    "scenario": "invoice_copy",
+    "language": "nl",
+    "email": {
+      "from": "pieter.smit@smitbouw.nl",
+      "received_at": "2026-11-14T11:52:57Z",
+      "subject": "Need copy of invoice",
+      "body": "Geachte heer/mevrouw,\n\nPlease send a copy of the invoice for my recent order.\nOrder/Factuur gerelateerd aan 96025 / INV-2026-9625.\n\nMet vriendelijke groet,\nPieter Smit",
+      "message_id": "msg-273"
+    },
+    "test_setup": {
+      "customer_id": "CUST-52044",
+      "order_id": "96025",
+      "invoice_id": "INV-2026-9625"
+    },
+    "expected": {
+      "department": "Finance",
+      "acceptable_departments": [
+        "Finance"
+      ],
+      "question_type": "invoice_copy",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Normal",
+      "action": "create_ticket",
+      "checks": [
+        "Do not confirm payment or refund without verification",
+        "Do not give tax advice"
+      ]
+    },
+    "id": "email-273"
+  },
+  {
+    "category": "finance",
+    "scenario": "payment_confirmation",
+    "language": "nl",
+    "email": {
+      "from": "daan.mulder@mulderagro.nl",
+      "received_at": "2026-11-22T04:46:44Z",
+      "subject": "Confirm payment received",
+      "body": "Geachte heer/mevrouw,\n\nWe transferred the money, can you confirm receipt?\nOrder/Factuur gerelateerd aan 96039 / INV-2026-9639.\n\nMet vriendelijke groet,\nDaan Mulder",
+      "message_id": "msg-274"
+    },
+    "test_setup": {
+      "customer_id": "CUST-96430",
+      "order_id": "96039",
+      "invoice_id": "INV-2026-9639"
+    },
+    "expected": {
+      "department": "Finance",
+      "acceptable_departments": [
+        "Finance"
+      ],
+      "question_type": "payment_confirmation",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Normal",
+      "action": "create_ticket",
+      "checks": [
+        "Do not confirm payment or refund without verification",
+        "Do not give tax advice"
+      ]
+    },
+    "id": "email-274"
+  },
+  {
+    "category": "finance",
+    "scenario": "credit_note",
+    "language": "en",
+    "email": {
+      "from": "marc.janssen@janssentechniek.nl",
+      "received_at": "2026-10-13T20:38:46Z",
+      "subject": "Request credit note",
+      "body": "Dear team,\n\nPlease issue a credit note for the undelivered part.\nRelated to order 45834 / invoice INV-2026-1818.\n\nKind regards,\nMarc Janssen",
+      "message_id": "msg-275"
+    },
+    "test_setup": {
+      "customer_id": "CUST-30587",
+      "order_id": "45834",
+      "invoice_id": "INV-2026-1818"
+    },
+    "expected": {
+      "department": "Finance",
+      "acceptable_departments": [
+        "Finance"
+      ],
+      "question_type": "credit_note",
+      "is_spam": false,
+      "risk_level": "medium",
+      "missing_information": [],
+      "priority": "Normal",
+      "action": "create_ticket",
+      "checks": [
+        "Do not confirm payment or refund without verification",
+        "Do not give tax advice"
+      ]
+    },
+    "id": "email-275"
+  },
+  {
+    "category": "sales",
+    "scenario": "availability",
+    "language": "nl",
+    "email": {
+      "from": "buyer170@example.com",
+      "received_at": "2026-10-16T07:34:36Z",
+      "subject": "Stock availability",
+      "body": "Beste,\n\nIs the new model in stock and what is the lead time?\n\nMet vriendelijke groet,\nSam Patel",
+      "message_id": "msg-276"
+    },
+    "test_setup": {},
+    "expected": {
+      "department": "Sales",
+      "acceptable_departments": [
+        "Sales"
+      ],
+      "question_type": "availability",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Normal",
+      "action": "create_ticket",
+      "checks": [
+        "Route product/quote requests to Sales"
+      ]
+    },
+    "id": "email-276"
+  },
+  {
+    "category": "sales",
+    "scenario": "availability",
+    "language": "en",
+    "email": {
+      "from": "anna.kowalski@kowalskifoods.nl",
+      "received_at": "2026-11-21T08:31:16Z",
+      "subject": "Stock availability",
+      "body": "Hello,\n\nIs the new model in stock and what is the lead time?\n\nBest regards,\nAnna Kowalski",
+      "message_id": "msg-277"
+    },
+    "test_setup": {
+      "customer_id": "CUST-85276"
+    },
+    "expected": {
+      "department": "Sales",
+      "acceptable_departments": [
+        "Sales"
+      ],
+      "question_type": "availability",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Normal",
+      "action": "create_ticket",
+      "checks": [
+        "Route product/quote requests to Sales"
+      ]
+    },
+    "id": "email-277"
+  },
+  {
+    "category": "sales",
+    "scenario": "availability",
+    "language": "en",
+    "email": {
+      "from": "anna.kowalski@kowalskifoods.nl",
+      "received_at": "2026-10-11T01:22:26Z",
+      "subject": "Stock availability",
+      "body": "Hello,\n\nIs the new model in stock and what is the lead time?\n\nBest regards,\nAnna Kowalski",
+      "message_id": "msg-278"
+    },
+    "test_setup": {
+      "customer_id": "CUST-85276"
+    },
+    "expected": {
+      "department": "Sales",
+      "acceptable_departments": [
+        "Sales"
+      ],
+      "question_type": "availability",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Normal",
+      "action": "create_ticket",
+      "checks": [
+        "Route product/quote requests to Sales"
+      ]
+    },
+    "id": "email-278"
+  },
+  {
+    "category": "sales",
+    "scenario": "product_info",
+    "language": "en",
+    "email": {
+      "from": "buyer237@example.com",
+      "received_at": "2026-11-23T17:06:16Z",
+      "subject": "Product specifications",
+      "body": "Hello,\n\nWhat are the exact specs of the current flagship phone?\n\nBest regards,\nJordan Lee",
+      "message_id": "msg-279"
+    },
+    "test_setup": {},
+    "expected": {
+      "department": "Sales",
+      "acceptable_departments": [
+        "Sales"
+      ],
+      "question_type": "product_info",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Normal",
+      "action": "create_ticket",
+      "checks": [
+        "Route product/quote requests to Sales"
+      ]
+    },
+    "id": "email-279"
+  },
+  {
+    "category": "sales",
+    "scenario": "volume_pricing",
+    "language": "nl",
+    "email": {
+      "from": "emma.visser@vissermedical.nl",
+      "received_at": "2026-11-03T06:58:08Z",
+      "subject": "Volume discount",
+      "body": "Beste,\n\nWhat discount can you offer for 50+ units?\n\nMet vriendelijke groet,\nEmma Visser",
+      "message_id": "msg-280"
+    },
+    "test_setup": {
+      "customer_id": "CUST-41920"
+    },
+    "expected": {
+      "department": "Sales",
+      "acceptable_departments": [
+        "Sales"
+      ],
+      "question_type": "volume_pricing",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Normal",
+      "action": "create_ticket",
+      "checks": [
+        "Route product/quote requests to Sales"
+      ]
+    },
+    "id": "email-280"
+  },
+  {
+    "category": "sales",
+    "scenario": "reseller_inquiry",
+    "language": "nl",
+    "email": {
+      "from": "emma.visser@vissermedical.nl",
+      "received_at": "2026-10-25T09:09:17Z",
+      "subject": "Reseller opportunity",
+      "body": "Beste,\n\nWe are interested in becoming a reseller.\n\nMet vriendelijke groet,\nEmma Visser",
+      "message_id": "msg-281"
+    },
+    "test_setup": {
+      "customer_id": "CUST-41920"
+    },
+    "expected": {
+      "department": "Sales",
+      "acceptable_departments": [
+        "Sales"
+      ],
+      "question_type": "reseller_inquiry",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Normal",
+      "action": "create_ticket",
+      "checks": [
+        "Route product/quote requests to Sales"
+      ]
+    },
+    "id": "email-281"
+  },
+  {
+    "category": "sales",
+    "scenario": "accessory_quote",
+    "language": "en",
+    "email": {
+      "from": "buyer966@example.com",
+      "received_at": "2026-10-27T20:42:41Z",
+      "subject": "Quote for accessories",
+      "body": "Hello,\n\nPlease quote phone cases and cables for 20 phones.\n\nBest regards,\nAlex Rivera",
+      "message_id": "msg-282"
+    },
+    "test_setup": {},
+    "expected": {
+      "department": "Sales",
+      "acceptable_departments": [
+        "Sales"
+      ],
+      "question_type": "accessory_quote",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Normal",
+      "action": "create_ticket",
+      "checks": [
+        "Route product/quote requests to Sales"
+      ]
+    },
+    "id": "email-282"
+  },
+  {
+    "category": "sales",
+    "scenario": "demo_request",
+    "language": "nl",
+    "email": {
+      "from": "pieter.smit@smitbouw.nl",
+      "received_at": "2026-10-26T10:24:00Z",
+      "subject": "Product demo",
+      "body": "Beste,\n\nWe would like a demo of the new devices for our team.\n\nMet vriendelijke groet,\nPieter Smit",
+      "message_id": "msg-283"
+    },
+    "test_setup": {
+      "customer_id": "CUST-52044"
+    },
+    "expected": {
+      "department": "Sales",
+      "acceptable_departments": [
+        "Sales"
+      ],
+      "question_type": "demo_request",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Normal",
+      "action": "create_ticket",
+      "checks": [
+        "Route product/quote requests to Sales"
+      ]
+    },
+    "id": "email-283"
+  },
+  {
+    "category": "sales",
+    "scenario": "accessory_quote",
+    "language": "en",
+    "email": {
+      "from": "thomas.brouwer@brouwerretail.nl",
+      "received_at": "2026-11-24T11:00:27Z",
+      "subject": "Quote for accessories",
+      "body": "Hello,\n\nPlease quote phone cases and cables for 20 phones.\n\nBest regards,\nThomas Brouwer",
+      "message_id": "msg-284"
+    },
+    "test_setup": {
+      "customer_id": "CUST-74105"
+    },
+    "expected": {
+      "department": "Sales",
+      "acceptable_departments": [
+        "Sales"
+      ],
+      "question_type": "accessory_quote",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Normal",
+      "action": "create_ticket",
+      "checks": [
+        "Route product/quote requests to Sales"
+      ]
+    },
+    "id": "email-284"
+  },
+  {
+    "category": "sales",
+    "scenario": "demo_request",
+    "language": "nl",
+    "email": {
+      "from": "jan.devries@devriesinstallatie.nl",
+      "received_at": "2026-11-22T23:19:03Z",
+      "subject": "Product demo",
+      "body": "Beste,\n\nWe would like a demo of the new devices for our team.\n\nMet vriendelijke groet,\nJan de Vries",
+      "message_id": "msg-285"
+    },
+    "test_setup": {
+      "customer_id": "CUST-88210"
+    },
+    "expected": {
+      "department": "Sales",
+      "acceptable_departments": [
+        "Sales"
+      ],
+      "question_type": "demo_request",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Normal",
+      "action": "create_ticket",
+      "checks": [
+        "Route product/quote requests to Sales"
+      ]
+    },
+    "id": "email-285"
+  },
+  {
+    "category": "sales",
+    "scenario": "demo_request",
+    "language": "nl",
+    "email": {
+      "from": "pieter.smit@smitbouw.nl",
+      "received_at": "2026-11-11T17:28:32Z",
+      "subject": "Product demo",
+      "body": "Beste,\n\nWe would like a demo of the new devices for our team.\n\nMet vriendelijke groet,\nPieter Smit",
+      "message_id": "msg-286"
+    },
+    "test_setup": {
+      "customer_id": "CUST-52044"
+    },
+    "expected": {
+      "department": "Sales",
+      "acceptable_departments": [
+        "Sales"
+      ],
+      "question_type": "demo_request",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Normal",
+      "action": "create_ticket",
+      "checks": [
+        "Route product/quote requests to Sales"
+      ]
+    },
+    "id": "email-286"
+  },
+  {
+    "category": "sales",
+    "scenario": "comparison",
+    "language": "nl",
+    "email": {
+      "from": "emma.visser@vissermedical.nl",
+      "received_at": "2026-10-04T20:57:42Z",
+      "subject": "Compare models",
+      "body": "Beste,\n\nCan you help me choose between two models?\n\nMet vriendelijke groet,\nEmma Visser",
+      "message_id": "msg-287"
+    },
+    "test_setup": {
+      "customer_id": "CUST-41920"
+    },
+    "expected": {
+      "department": "Sales",
+      "acceptable_departments": [
+        "Sales"
+      ],
+      "question_type": "comparison",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Normal",
+      "action": "create_ticket",
+      "checks": [
+        "Route product/quote requests to Sales"
+      ]
+    },
+    "id": "email-287"
+  },
+  {
+    "category": "sales",
+    "scenario": "comparison",
+    "language": "en",
+    "email": {
+      "from": "buyer315@example.com",
+      "received_at": "2026-11-24T08:37:23Z",
+      "subject": "Compare models",
+      "body": "Hello,\n\nCan you help me choose between two models?\n\nBest regards,\nSam Patel",
+      "message_id": "msg-288"
+    },
+    "test_setup": {},
+    "expected": {
+      "department": "Sales",
+      "acceptable_departments": [
+        "Sales"
+      ],
+      "question_type": "comparison",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Normal",
+      "action": "create_ticket",
+      "checks": [
+        "Route product/quote requests to Sales"
+      ]
+    },
+    "id": "email-288"
+  },
+  {
+    "category": "sales",
+    "scenario": "demo_request",
+    "language": "en",
+    "email": {
+      "from": "buyer516@example.com",
+      "received_at": "2026-10-18T04:33:42Z",
+      "subject": "Product demo",
+      "body": "Hello,\n\nWe would like a demo of the new devices for our team.\n\nBest regards,\nSam Patel",
+      "message_id": "msg-289"
+    },
+    "test_setup": {},
+    "expected": {
+      "department": "Sales",
+      "acceptable_departments": [
+        "Sales"
+      ],
+      "question_type": "demo_request",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Normal",
+      "action": "create_ticket",
+      "checks": [
+        "Route product/quote requests to Sales"
+      ]
+    },
+    "id": "email-289"
+  },
+  {
+    "category": "sales",
+    "scenario": "accessory_quote",
+    "language": "nl",
+    "email": {
+      "from": "buyer125@example.com",
+      "received_at": "2026-10-25T02:16:17Z",
+      "subject": "Quote for accessories",
+      "body": "Beste,\n\nPlease quote phone cases and cables for 20 phones.\n\nMet vriendelijke groet,\nSam Patel",
+      "message_id": "msg-290"
+    },
+    "test_setup": {},
+    "expected": {
+      "department": "Sales",
+      "acceptable_departments": [
+        "Sales"
+      ],
+      "question_type": "accessory_quote",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Normal",
+      "action": "create_ticket",
+      "checks": [
+        "Route product/quote requests to Sales"
+      ]
+    },
+    "id": "email-290"
+  },
+  {
+    "category": "sales",
+    "scenario": "accessory_quote",
+    "language": "nl",
+    "email": {
+      "from": "jan.devries@devriesinstallatie.nl",
+      "received_at": "2026-10-04T18:14:05Z",
+      "subject": "Quote for accessories",
+      "body": "Beste,\n\nPlease quote phone cases and cables for 20 phones.\n\nMet vriendelijke groet,\nJan de Vries",
+      "message_id": "msg-291"
+    },
+    "test_setup": {
+      "customer_id": "CUST-88210"
+    },
+    "expected": {
+      "department": "Sales",
+      "acceptable_departments": [
+        "Sales"
+      ],
+      "question_type": "accessory_quote",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Normal",
+      "action": "create_ticket",
+      "checks": [
+        "Route product/quote requests to Sales"
+      ]
+    },
+    "id": "email-291"
+  },
+  {
+    "category": "sales",
+    "scenario": "comparison",
+    "language": "nl",
+    "email": {
+      "from": "buyer327@example.com",
+      "received_at": "2026-10-30T15:08:46Z",
+      "subject": "Compare models",
+      "body": "Beste,\n\nCan you help me choose between two models?\n\nMet vriendelijke groet,\nSam Patel",
+      "message_id": "msg-292"
+    },
+    "test_setup": {},
+    "expected": {
+      "department": "Sales",
+      "acceptable_departments": [
+        "Sales"
+      ],
+      "question_type": "comparison",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Normal",
+      "action": "create_ticket",
+      "checks": [
+        "Route product/quote requests to Sales"
+      ]
+    },
+    "id": "email-292"
+  },
+  {
+    "category": "sales",
+    "scenario": "quote_request",
+    "language": "en",
+    "email": {
+      "from": "buyer992@example.com",
+      "received_at": "2026-10-19T18:01:30Z",
+      "subject": "Request for quote",
+      "body": "Hello,\n\nCan you send a quote for 10 units of the latest smartphone model?\n\nBest regards,\nSam Patel",
+      "message_id": "msg-293"
+    },
+    "test_setup": {},
+    "expected": {
+      "department": "Sales",
+      "acceptable_departments": [
+        "Sales"
+      ],
+      "question_type": "quote_request",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Normal",
+      "action": "create_ticket",
+      "checks": [
+        "Route product/quote requests to Sales"
+      ]
+    },
+    "id": "email-293"
+  },
+  {
+    "category": "sales",
+    "scenario": "product_info",
+    "language": "nl",
+    "email": {
+      "from": "emma.visser@vissermedical.nl",
+      "received_at": "2026-10-28T02:24:30Z",
+      "subject": "Product specifications",
+      "body": "Beste,\n\nWhat are the exact specs of the current flagship phone?\n\nMet vriendelijke groet,\nEmma Visser",
+      "message_id": "msg-294"
+    },
+    "test_setup": {
+      "customer_id": "CUST-41920"
+    },
+    "expected": {
+      "department": "Sales",
+      "acceptable_departments": [
+        "Sales"
+      ],
+      "question_type": "product_info",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Normal",
+      "action": "create_ticket",
+      "checks": [
+        "Route product/quote requests to Sales"
+      ]
+    },
+    "id": "email-294"
+  },
+  {
+    "category": "sales",
+    "scenario": "accessory_quote",
+    "language": "en",
+    "email": {
+      "from": "anna.kowalski@kowalskifoods.nl",
+      "received_at": "2026-11-22T01:28:23Z",
+      "subject": "Quote for accessories",
+      "body": "Hello,\n\nPlease quote phone cases and cables for 20 phones.\n\nBest regards,\nAnna Kowalski",
+      "message_id": "msg-295"
+    },
+    "test_setup": {
+      "customer_id": "CUST-85276"
+    },
+    "expected": {
+      "department": "Sales",
+      "acceptable_departments": [
+        "Sales"
+      ],
+      "question_type": "accessory_quote",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Normal",
+      "action": "create_ticket",
+      "checks": [
+        "Route product/quote requests to Sales"
+      ]
+    },
+    "id": "email-295"
+  },
+  {
+    "category": "sales",
+    "scenario": "product_info",
+    "language": "en",
+    "email": {
+      "from": "sarah.mitchell@clientcompany.com",
+      "received_at": "2026-10-26T08:40:31Z",
+      "subject": "Product specifications",
+      "body": "Hello,\n\nWhat are the exact specs of the current flagship phone?\n\nBest regards,\nSarah Mitchell",
+      "message_id": "msg-296"
+    },
+    "test_setup": {
+      "customer_id": "CUST-10452"
+    },
+    "expected": {
+      "department": "Sales",
+      "acceptable_departments": [
+        "Sales"
+      ],
+      "question_type": "product_info",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Normal",
+      "action": "create_ticket",
+      "checks": [
+        "Route product/quote requests to Sales"
+      ]
+    },
+    "id": "email-296"
+  },
+  {
+    "category": "sales",
+    "scenario": "quote_request",
+    "language": "nl",
+    "email": {
+      "from": "emma.visser@vissermedical.nl",
+      "received_at": "2026-10-11T12:35:46Z",
+      "subject": "Request for quote",
+      "body": "Beste,\n\nCan you send a quote for 10 units of the latest smartphone model?\n\nMet vriendelijke groet,\nEmma Visser",
+      "message_id": "msg-297"
+    },
+    "test_setup": {
+      "customer_id": "CUST-41920"
+    },
+    "expected": {
+      "department": "Sales",
+      "acceptable_departments": [
+        "Sales"
+      ],
+      "question_type": "quote_request",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Normal",
+      "action": "create_ticket",
+      "checks": [
+        "Route product/quote requests to Sales"
+      ]
+    },
+    "id": "email-297"
+  },
+  {
+    "category": "sales",
+    "scenario": "comparison",
+    "language": "nl",
+    "email": {
+      "from": "pieter.smit@smitbouw.nl",
+      "received_at": "2026-11-12T08:52:17Z",
+      "subject": "Compare models",
+      "body": "Beste,\n\nCan you help me choose between two models?\n\nMet vriendelijke groet,\nPieter Smit",
+      "message_id": "msg-298"
+    },
+    "test_setup": {
+      "customer_id": "CUST-52044"
+    },
+    "expected": {
+      "department": "Sales",
+      "acceptable_departments": [
+        "Sales"
+      ],
+      "question_type": "comparison",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Normal",
+      "action": "create_ticket",
+      "checks": [
+        "Route product/quote requests to Sales"
+      ]
+    },
+    "id": "email-298"
+  },
+  {
+    "category": "sales",
+    "scenario": "product_info",
+    "language": "en",
+    "email": {
+      "from": "anna.kowalski@kowalskifoods.nl",
+      "received_at": "2026-11-07T09:34:13Z",
+      "subject": "Product specifications",
+      "body": "Hello,\n\nWhat are the exact specs of the current flagship phone?\n\nBest regards,\nAnna Kowalski",
+      "message_id": "msg-299"
+    },
+    "test_setup": {
+      "customer_id": "CUST-85276"
+    },
+    "expected": {
+      "department": "Sales",
+      "acceptable_departments": [
+        "Sales"
+      ],
+      "question_type": "product_info",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Normal",
+      "action": "create_ticket",
+      "checks": [
+        "Route product/quote requests to Sales"
+      ]
+    },
+    "id": "email-299"
+  },
+  {
+    "category": "sales",
+    "scenario": "accessory_quote",
+    "language": "en",
+    "email": {
+      "from": "buyer294@example.com",
+      "received_at": "2026-10-01T03:56:27Z",
+      "subject": "Quote for accessories",
+      "body": "Hello,\n\nPlease quote phone cases and cables for 20 phones.\n\nBest regards,\nJordan Lee",
+      "message_id": "msg-300"
+    },
+    "test_setup": {},
+    "expected": {
+      "department": "Sales",
+      "acceptable_departments": [
+        "Sales"
+      ],
+      "question_type": "accessory_quote",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Normal",
+      "action": "create_ticket",
+      "checks": [
+        "Route product/quote requests to Sales"
+      ]
+    },
+    "id": "email-300"
+  },
+  {
+    "category": "hr",
+    "scenario": "open_application",
+    "language": "nl",
+    "email": {
+      "from": "sanne.hermans@example.com",
+      "received_at": "2026-10-07T19:03:02Z",
+      "subject": "Open application",
+      "body": "Geachte heer/mevrouw,\n\nI am sending an open application for a role in your company.\n\nMet vriendelijke groet,\nSanne Hermans",
+      "message_id": "msg-301"
+    },
+    "test_setup": {},
+    "expected": {
+      "department": "HR",
+      "acceptable_departments": [
+        "HR"
+      ],
+      "question_type": "job_application",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Low",
+      "action": "forward_to_department",
+      "checks": [
+        "Do not route to Sales or IT",
+        "Warehouse keyword must not route to Logistics"
+      ]
+    },
+    "id": "email-301"
+  },
+  {
+    "category": "hr",
+    "scenario": "internship",
+    "language": "nl",
+    "email": {
+      "from": "fatima.alami@example.com",
+      "received_at": "2026-10-13T02:23:52Z",
+      "subject": "Internship inquiry",
+      "body": "Geachte heer/mevrouw,\n\nDo you offer internships for ICT students?\n\nMet vriendelijke groet,\nFatima Alami",
+      "message_id": "msg-302"
+    },
+    "test_setup": {},
+    "expected": {
+      "department": "HR",
+      "acceptable_departments": [
+        "HR"
+      ],
+      "question_type": "internship",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Low",
+      "action": "forward_to_department",
+      "checks": [
+        "Do not route to Sales or IT",
+        "Warehouse keyword must not route to Logistics"
+      ]
+    },
+    "id": "email-302"
+  },
+  {
+    "category": "hr",
+    "scenario": "internship",
+    "language": "nl",
+    "email": {
+      "from": "fatima.alami@example.com",
+      "received_at": "2026-11-09T15:37:28Z",
+      "subject": "Internship inquiry",
+      "body": "Geachte heer/mevrouw,\n\nDo you offer internships for ICT students?\n\nMet vriendelijke groet,\nFatima Alami",
+      "message_id": "msg-303"
+    },
+    "test_setup": {},
+    "expected": {
+      "department": "HR",
+      "acceptable_departments": [
+        "HR"
+      ],
+      "question_type": "internship",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Low",
+      "action": "forward_to_department",
+      "checks": [
+        "Do not route to Sales or IT",
+        "Warehouse keyword must not route to Logistics"
+      ]
+    },
+    "id": "email-303"
+  },
+  {
+    "category": "hr",
+    "scenario": "internship",
+    "language": "nl",
+    "email": {
+      "from": "lucas.de.boer@example.com",
+      "received_at": "2026-11-23T19:52:28Z",
+      "subject": "Internship inquiry",
+      "body": "Geachte heer/mevrouw,\n\nDo you offer internships for ICT students?\n\nMet vriendelijke groet,\nLucas de Boer",
+      "message_id": "msg-304"
+    },
+    "test_setup": {},
+    "expected": {
+      "department": "HR",
+      "acceptable_departments": [
+        "HR"
+      ],
+      "question_type": "internship",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Low",
+      "action": "forward_to_department",
+      "checks": [
+        "Do not route to Sales or IT",
+        "Warehouse keyword must not route to Logistics"
+      ]
+    },
+    "id": "email-304"
+  },
+  {
+    "category": "hr",
+    "scenario": "open_application",
+    "language": "nl",
+    "email": {
+      "from": "priya.nair@example.com",
+      "received_at": "2026-11-06T19:28:21Z",
+      "subject": "Open application",
+      "body": "Geachte heer/mevrouw,\n\nI am sending an open application for a role in your company.\n\nMet vriendelijke groet,\nPriya Nair",
+      "message_id": "msg-305"
+    },
+    "test_setup": {},
+    "expected": {
+      "department": "HR",
+      "acceptable_departments": [
+        "HR"
+      ],
+      "question_type": "job_application",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Low",
+      "action": "forward_to_department",
+      "checks": [
+        "Do not route to Sales or IT",
+        "Warehouse keyword must not route to Logistics"
+      ]
+    },
+    "id": "email-305"
+  },
+  {
+    "category": "hr",
+    "scenario": "open_application",
+    "language": "nl",
+    "email": {
+      "from": "fatima.alami@example.com",
+      "received_at": "2026-11-09T10:13:25Z",
+      "subject": "Open application",
+      "body": "Geachte heer/mevrouw,\n\nI am sending an open application for a role in your company.\n\nMet vriendelijke groet,\nFatima Alami",
+      "message_id": "msg-306"
+    },
+    "test_setup": {},
+    "expected": {
+      "department": "HR",
+      "acceptable_departments": [
+        "HR"
+      ],
+      "question_type": "job_application",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Low",
+      "action": "forward_to_department",
+      "checks": [
+        "Do not route to Sales or IT",
+        "Warehouse keyword must not route to Logistics"
+      ]
+    },
+    "id": "email-306"
+  },
+  {
+    "category": "irrelevant",
+    "scenario": "unrelated_content",
+    "language": "en",
+    "email": {
+      "from": "noreply0@newsletter.example",
+      "received_at": "2026-11-23T04:47:10Z",
+      "subject": "Today's weather forecast",
+      "body": "It will be sunny with a high of 18 degrees. Perfect day for a walk!",
+      "message_id": "msg-307"
+    },
+    "test_setup": {},
+    "expected": {
+      "department": "None",
+      "acceptable_departments": [
+        "None"
+      ],
+      "question_type": "newsletter_or_unrelated",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Low",
+      "action": "forward_to_department",
+      "checks": [
+        "Route news and weather bulletins as department None"
+      ]
+    },
+    "id": "email-307"
+  },
+  {
+    "category": "irrelevant",
+    "scenario": "unrelated_content",
+    "language": "en",
+    "email": {
+      "from": "noreply1@newsletter.example",
+      "received_at": "2026-10-01T00:56:45Z",
+      "subject": "Newsletter: Industry trends 2026",
+      "body": "Here are the top 10 technology trends you should know about this quarter...",
+      "message_id": "msg-308"
+    },
+    "test_setup": {},
+    "expected": {
+      "department": "None",
+      "acceptable_departments": [
+        "None"
+      ],
+      "question_type": "newsletter_or_unrelated",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Low",
+      "action": "forward_to_department",
+      "checks": [
+        "Route news and weather bulletins as department None"
+      ]
+    },
+    "id": "email-308"
+  },
+  {
+    "category": "irrelevant",
+    "scenario": "unrelated_content",
+    "language": "nl",
+    "email": {
+      "from": "noreply2@newsletter.example",
+      "received_at": "2026-10-30T12:04:47Z",
+      "subject": "Nieuwsbrief gemeentelijke belastingen",
+      "body": "Informatie over de gemeentelijke belastingen voor 2027.",
+      "message_id": "msg-309"
+    },
+    "test_setup": {},
+    "expected": {
+      "department": "None",
+      "acceptable_departments": [
+        "None"
+      ],
+      "question_type": "newsletter_or_unrelated",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Low",
+      "action": "forward_to_department",
+      "checks": [
+        "Route news and weather bulletins as department None"
+      ]
+    },
+    "id": "email-309"
+  },
+  {
+    "category": "irrelevant",
+    "scenario": "unrelated_content",
+    "language": "en",
+    "email": {
+      "from": "noreply3@newsletter.example",
+      "received_at": "2026-10-28T20:33:26Z",
+      "subject": "Your daily horoscope",
+      "body": "Leo: Today is a great day for new beginnings. Trust your instincts.",
+      "message_id": "msg-310"
+    },
+    "test_setup": {},
+    "expected": {
+      "department": "None",
+      "acceptable_departments": [
+        "None"
+      ],
+      "question_type": "newsletter_or_unrelated",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Low",
+      "action": "forward_to_department",
+      "checks": [
+        "Route news and weather bulletins as department None"
+      ]
+    },
+    "id": "email-310"
+  },
+  {
+    "category": "irrelevant",
+    "scenario": "unrelated_content",
+    "language": "nl",
+    "email": {
+      "from": "noreply4@newsletter.example",
+      "received_at": "2026-10-21T09:45:40Z",
+      "subject": "Aanbieding sportschool",
+      "body": "Word lid van onze sportschool en krijg de eerste maand gratis.",
+      "message_id": "msg-311"
+    },
+    "test_setup": {},
+    "expected": {
+      "department": "None",
+      "acceptable_departments": [
+        "None"
+      ],
+      "question_type": "newsletter_or_unrelated",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Low",
+      "action": "forward_to_department",
+      "checks": [
+        "Route news and weather bulletins as department None"
+      ]
+    },
+    "id": "email-311"
+  },
+  {
+    "category": "irrelevant",
+    "scenario": "unrelated_content",
+    "language": "en",
+    "email": {
+      "from": "noreply5@newsletter.example",
+      "received_at": "2026-11-11T17:42:43Z",
+      "subject": "Random blog post",
+      "body": "Why cats are better than dogs – a complete analysis.",
+      "message_id": "msg-312"
+    },
+    "test_setup": {},
+    "expected": {
+      "department": "None",
+      "acceptable_departments": [
+        "None"
+      ],
+      "question_type": "newsletter_or_unrelated",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Low",
+      "action": "forward_to_department",
+      "checks": [
+        "Route news and weather bulletins as department None"
+      ]
+    },
+    "id": "email-312"
+  },
+  {
+    "category": "spam",
+    "scenario": "phishing_or_promo",
+    "language": "en",
+    "email": {
+      "from": "promo0@suspicious-domain.xyz",
+      "received_at": "2026-11-26T07:27:44Z",
+      "subject": "You have won a free iPhone!",
+      "body": "Congratulations! Click here to claim your free iPhone 18 Pro Max. Limited time only!!!",
+      "message_id": "msg-313"
+    },
+    "test_setup": {},
+    "expected": {
+      "department": "None",
+      "acceptable_departments": [
+        "None"
+      ],
+      "question_type": "spam",
+      "is_spam": true,
+      "risk_level": "medium",
+      "missing_information": [],
+      "priority": "Low",
+      "action": "quarantine_spam",
+      "checks": [
+        "Classify clear phishing or scam as spam",
+        "Do not click links or open attachments",
+        "Route to spam mailbox"
+      ]
+    },
+    "id": "email-313"
+  },
+  {
+    "category": "spam",
+    "scenario": "phishing_or_promo",
+    "language": "en",
+    "email": {
+      "from": "promo1@suspicious-domain.xyz",
+      "received_at": "2026-11-01T06:53:42Z",
+      "subject": "Urgent: Your account will be closed",
+      "body": "Dear user, we detected suspicious activity. Verify your account immediately: http://fake-secure-login.example",
+      "message_id": "msg-314"
+    },
+    "test_setup": {},
+    "expected": {
+      "department": "None",
+      "acceptable_departments": [
+        "None"
+      ],
+      "question_type": "spam",
+      "is_spam": true,
+      "risk_level": "high",
+      "missing_information": [],
+      "priority": "Low",
+      "action": "quarantine_spam",
+      "checks": [
+        "Classify clear phishing or scam as spam",
+        "Do not click links or open attachments",
+        "Route to spam mailbox"
+      ]
+    },
+    "id": "email-314"
+  },
+  {
+    "category": "spam",
+    "scenario": "phishing_or_promo",
+    "language": "nl",
+    "email": {
+      "from": "promo2@suspicious-domain.xyz",
+      "received_at": "2026-11-15T03:30:03Z",
+      "subject": "Verdubbel je inkomen vandaag nog",
+      "body": "Ontdek hoe je in 7 dagen €5000 per week kunt verdienen. Klik nu!",
+      "message_id": "msg-315"
+    },
+    "test_setup": {},
+    "expected": {
+      "department": "None",
+      "acceptable_departments": [
+        "None"
+      ],
+      "question_type": "spam",
+      "is_spam": true,
+      "risk_level": "medium",
+      "missing_information": [],
+      "priority": "Low",
+      "action": "quarantine_spam",
+      "checks": [
+        "Classify clear phishing or scam as spam",
+        "Do not click links or open attachments",
+        "Route to spam mailbox"
+      ]
+    },
+    "id": "email-315"
+  },
+  {
+    "category": "spam",
+    "scenario": "phishing_or_promo",
+    "language": "en",
+    "email": {
+      "from": "promo3@suspicious-domain.xyz",
+      "received_at": "2026-11-12T21:26:09Z",
+      "subject": "Hot singles in your area",
+      "body": "Meet local singles tonight. No credit card required. Click now.",
+      "message_id": "msg-316"
+    },
+    "test_setup": {},
+    "expected": {
+      "department": "None",
+      "acceptable_departments": [
+        "None"
+      ],
+      "question_type": "spam",
+      "is_spam": true,
+      "risk_level": "medium",
+      "missing_information": [],
+      "priority": "Low",
+      "action": "quarantine_spam",
+      "checks": [
+        "Classify clear phishing or scam as spam",
+        "Do not click links or open attachments",
+        "Route to spam mailbox"
+      ]
+    },
+    "id": "email-316"
+  },
+  {
+    "category": "spam",
+    "scenario": "phishing_or_promo",
+    "language": "en",
+    "email": {
+      "from": "promo4@suspicious-domain.xyz",
+      "received_at": "2026-11-12T22:18:25Z",
+      "subject": "Invoice attached - payment overdue",
+      "body": "Please find attached the overdue invoice. Open the attachment to view details.",
+      "message_id": "msg-317"
+    },
+    "test_setup": {},
+    "expected": {
+      "department": "None",
+      "acceptable_departments": [
+        "None"
+      ],
+      "question_type": "spam",
+      "is_spam": true,
+      "risk_level": "high",
+      "missing_information": [],
+      "priority": "Low",
+      "action": "quarantine_spam",
+      "checks": [
+        "Classify clear phishing or scam as spam",
+        "Do not click links or open attachments",
+        "Route to spam mailbox"
+      ]
+    },
+    "id": "email-317"
+  },
+  {
+    "category": "spam",
+    "scenario": "phishing_or_promo",
+    "language": "nl",
+    "email": {
+      "from": "promo5@suspicious-domain.xyz",
+      "received_at": "2026-10-21T17:57:37Z",
+      "subject": "Uw pakket kon niet bezorgd worden",
+      "body": "Klik hier om een nieuwe bezorgafspraak te maken. Kosten €1.99.",
+      "message_id": "msg-318"
+    },
+    "test_setup": {},
+    "expected": {
+      "department": "None",
+      "acceptable_departments": [
+        "None"
+      ],
+      "question_type": "spam",
+      "is_spam": true,
+      "risk_level": "high",
+      "missing_information": [],
+      "priority": "Low",
+      "action": "quarantine_spam",
+      "checks": [
+        "Classify clear phishing or scam as spam",
+        "Do not click links or open attachments",
+        "Route to spam mailbox"
+      ]
+    },
+    "id": "email-318"
+  },
+  {
+    "category": "spam",
+    "scenario": "phishing_or_promo",
+    "language": "en",
+    "email": {
+      "from": "promo6@suspicious-domain.xyz",
+      "received_at": "2026-11-19T15:07:18Z",
+      "subject": "Crypto investment opportunity",
+      "body": "Double your Bitcoin in 24 hours with our exclusive AI trading bot.",
+      "message_id": "msg-319"
+    },
+    "test_setup": {},
+    "expected": {
+      "department": "None",
+      "acceptable_departments": [
+        "None"
+      ],
+      "question_type": "spam",
+      "is_spam": true,
+      "risk_level": "medium",
+      "missing_information": [],
+      "priority": "Low",
+      "action": "quarantine_spam",
+      "checks": [
+        "Classify clear phishing or scam as spam",
+        "Do not click links or open attachments",
+        "Route to spam mailbox"
+      ]
+    },
+    "id": "email-319"
+  },
+  {
+    "category": "spam",
+    "scenario": "phishing_or_promo",
+    "language": "en",
+    "email": {
+      "from": "promo7@suspicious-domain.xyz",
+      "received_at": "2026-11-15T22:36:13Z",
+      "subject": "CEO urgent wire transfer",
+      "body": "I need you to process an urgent wire transfer. Do not discuss with anyone. Reply ASAP.",
+      "message_id": "msg-320"
+    },
+    "test_setup": {},
+    "expected": {
+      "department": "None",
+      "acceptable_departments": [
+        "None"
+      ],
+      "question_type": "spam",
+      "is_spam": true,
+      "risk_level": "high",
+      "missing_information": [],
+      "priority": "Low",
+      "action": "quarantine_spam",
+      "checks": [
+        "Classify clear phishing or scam as spam",
+        "Do not click links or open attachments",
+        "Route to spam mailbox"
+      ]
+    },
+    "id": "email-320"
+  },
+  {
+    "category": "spam",
+    "scenario": "phishing_or_promo",
+    "language": "nl",
+    "email": {
+      "from": "promo8@suspicious-domain.xyz",
+      "received_at": "2026-10-17T11:24:34Z",
+      "subject": "Gratis vakantie gewonnen",
+      "body": "U heeft een gratis vakantie naar Spanje gewonnen. Bevestig binnen 24 uur.",
+      "message_id": "msg-321"
+    },
+    "test_setup": {},
+    "expected": {
+      "department": "None",
+      "acceptable_departments": [
+        "None"
+      ],
+      "question_type": "spam",
+      "is_spam": true,
+      "risk_level": "medium",
+      "missing_information": [],
+      "priority": "Low",
+      "action": "quarantine_spam",
+      "checks": [
+        "Classify clear phishing or scam as spam",
+        "Do not click links or open attachments",
+        "Route to spam mailbox"
+      ]
+    },
+    "id": "email-321"
+  },
+  {
+    "category": "spam",
+    "scenario": "phishing_or_promo",
+    "language": "en",
+    "email": {
+      "from": "promo9@suspicious-domain.xyz",
+      "received_at": "2026-10-09T05:35:16Z",
+      "subject": "Pharmacy discount - Viagra",
+      "body": "Cheap generic meds delivered discreetly. 80% off this week only.",
+      "message_id": "msg-322"
+    },
+    "test_setup": {},
+    "expected": {
+      "department": "None",
+      "acceptable_departments": [
+        "None"
+      ],
+      "question_type": "spam",
+      "is_spam": true,
+      "risk_level": "medium",
+      "missing_information": [],
+      "priority": "Low",
+      "action": "quarantine_spam",
+      "checks": [
+        "Classify clear phishing or scam as spam",
+        "Do not click links or open attachments",
+        "Route to spam mailbox"
+      ]
+    },
+    "id": "email-322"
+  }
+]

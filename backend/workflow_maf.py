@@ -1,14 +1,17 @@
 """Microsoft Agent Framework (MAF) workflow: the only triage flow, a graph of executors.
 
-Start --> Classification (no tools)        --\\
-      \\-> CustomerContext (read-only tools) ---> Supervisor -> Finish
+Start -> Classification -> Retrieval (planner + validated executor) -> Customer Context (final decision)
+      -> [Supervisor, only for an unresolved reasoning issue] -> Finish
 
-Every email always goes through the full flow; there is no pre-decision gate or fast path.
-Classification and CustomerContext run in parallel (each in its own worker thread) and never see each other's
-output. The Supervisor starts once both finished, combines them and makes the final routing decision with gap
-analysis. Agents only produce a decision; the deterministic executor in `orchestrator.process_email` runs after
-the graph and is the only code that writes. A failure inside an executor is recorded on the shared state; the
-Supervisor is then skipped and the orchestrator applies the fallback / failed-run handling.
+1. The classification agent (no tools) produces a PROVISIONAL, structured classification.
+2. The deterministic retrieval planner selects only the read-only lookups the intent needs; the backend validates
+   identity and budget and executes them (independent calls in parallel, dependent calls in a second stage).
+3. The context agent (no tools) sees the classification plus the retrieved evidence and makes the final decision
+   with gap analysis. It may override the classification when evidence contradicts it.
+4. The supervisor model call is optional: it runs only when the context agent flags a specific unresolved issue.
+   Backend policy validation (`routing.route_decision`) runs for every email afterwards.
+Agents only produce a decision; the deterministic executor in `orchestrator.process_email` is the only code that
+writes. A failure inside an executor is recorded on the shared state and the orchestrator applies the fallback.
 """
 import asyncio
 import time
@@ -18,6 +21,7 @@ from agent_framework import WorkflowBuilder, WorkflowContext, executor
 from opentelemetry import trace as otel
 
 from backend.orchestrator import AgentTrace, FallbackNeeded, _chat_loop, _parse
+from backend.planner import DEFAULT_TOOL_BUDGET, execute_plan
 from backend.prompts import (
     build_classification_message,
     build_classification_prompt,
@@ -26,7 +30,7 @@ from backend.prompts import (
     build_supervisor_message,
     build_supervisor_prompt,
 )
-from backend.schemas import ClassificationResult, ContextResult, FinalDecision
+from backend.schemas import ClassificationResult, FinalDecision
 
 tracer = otel.get_tracer("emailtriage.maf")
 
@@ -41,15 +45,17 @@ class FlowState:
     traces: list
     run_id: str = ""
     classification: dict | None = None
-    context: dict | None = None
+    retrieval: dict | None = None
+    retrieval_plan: dict | None = None
     decision: FinalDecision | None = None
     fallback_reason: str | None = None
     error: BaseException | None = None
     spans: list = field(default_factory=list)
 
     def __deepcopy__(self, memo):
-        # The graph copies fan-out messages; both branches must share one state (it holds clients and locks).
+        # The graph copies messages; every executor must share one state (it holds clients and locks).
         return self
+
 
 def _span(state: FlowState, name: str, agent: AgentTrace | None, model: str):
     """Span attributes carry ids, counts and timings only; never email content."""
@@ -79,9 +85,38 @@ def _routing_thresholds(policy: dict) -> tuple[float, float]:
     return float(routing.get("medium_threshold", 0.60)), float(routing.get("fast_threshold", 0.85))
 
 
-def _context_resolves(state: FlowState, decision: FinalDecision) -> bool:
-    """Only trusted, high-confidence context for the same department can trigger one reassessment."""
-    context = state.context or {}
+def needs_supervisor(decision: FinalDecision) -> bool:
+    """Only a specific unresolved reasoning issue justifies the extra model call."""
+    return decision.unresolved_issue is not None
+
+
+def _evidence(plan: dict) -> dict:
+    """Retrieval view for the model: what was called, why, and what came back (mock results are flagged)."""
+    return {
+        "identity_blocked": plan["identity_blocked"],
+        "ambiguity": plan["ambiguity"],
+        "budget": plan["budget"],
+        "calls": [
+            {k: call[k] for k in ("tool", "reason", "stage", "arguments", "status", "cached", "mock", "evidence")}
+            | {"data": call["result"].get("data")}
+            for call in plan["calls"]
+        ],
+    }
+
+
+def _trace_view(plan: dict) -> dict:
+    """Stored trace: selected tool, reason, redacted arguments, duration, status and evidence reference."""
+    return {
+        "identity_blocked": plan["identity_blocked"],
+        "ambiguity": plan["ambiguity"],
+        "budget": plan["budget"],
+        "video_found": plan["video_found"],
+        "calls": [{k: v for k, v in call.items() if k != "result"} for call in plan["calls"]],
+    }
+
+
+def _retrieval_resolves(state: FlowState, decision: FinalDecision) -> bool:
+    """Only trusted, high-confidence evidence for the same department can trigger one reassessment."""
     medium, fast = _routing_thresholds(state.policy)
     if decision.confidence is None or not medium <= decision.confidence < fast:
         return False
@@ -90,18 +125,14 @@ def _context_resolves(state: FlowState, decision: FinalDecision) -> bool:
         return False
     if gap and (gap.human_review_required or gap.gap_status != "sufficient_information"):
         return False
-    return bool(
-        context.get("authorization_status") == "verified"
-        and context.get("provisional_department") == decision.department
-        and (context.get("confidence") or 0) >= state.policy.get(
-            "confidence_routing", {}
-        ).get("context_resolution_threshold", fast)
-        and context.get("verified_facts")
-    )
+    calls = (state.retrieval or {}).get("calls", [])
+    found = [c for c in calls if c["status"] == "found" and not c.get("mock")]
+    classified = (state.classification or {}).get("provisional_department")
+    return bool(found and classified == decision.department and getattr(state.identity, "status", "") == "verified")
 
 
 def _reassess_once(state: FlowState, original: FinalDecision) -> tuple[FinalDecision, dict]:
-    """Reassess a medium-confidence route once using only already-approved context; never fetch more data."""
+    """Reassess a medium-confidence route once using only already-retrieved evidence; never fetch more data."""
     details = {
         "attempted": False,
         "accepted": False,
@@ -109,7 +140,7 @@ def _reassess_once(state: FlowState, original: FinalDecision) -> tuple[FinalDeci
         "confidence_after_reassessment": None,
         "reason": None,
     }
-    if not _context_resolves(state, original):
+    if not _retrieval_resolves(state, original):
         return original, details
 
     details["attempted"] = True
@@ -125,7 +156,8 @@ def _reassess_once(state: FlowState, original: FinalDecision) -> tuple[FinalDeci
                 {
                     "role": "user",
                     "content": build_supervisor_message(
-                        state.email, state.identity, state.classification, state.context
+                        state.email, state.identity, state.classification,
+                        _evidence(state.retrieval_plan), original.model_dump(),
                     ),
                 },
             ],
@@ -206,33 +238,59 @@ def build_workflow():
         await asyncio.to_thread(_agent_step, "classification_agent", state, run)
         await ctx.send_message(state)
 
+    @executor(id="retrieval")
+    async def retrieval(state: FlowState, ctx: WorkflowContext[FlowState]) -> None:
+        """Deterministic code, not a model: plan, validate, execute."""
+        if _ok(state):
+            agent = AgentTrace("retrieval_planner")
+            state.traces.append(agent)
+            span = _span(state, agent.name, None, "deterministic")
+            started = time.perf_counter()
+            try:
+                budget = int(state.policy.get("tool_budget", DEFAULT_TOOL_BUDGET))
+                plan = await execute_plan(ClassificationResult.model_validate(state.classification),
+                                          state.identity, state.gateway, budget)
+                state.retrieval_plan = plan
+                state.retrieval = _evidence(plan)
+                agent.output = _trace_view(plan)
+                span.set_attribute("tools.called", len(plan["calls"]))
+            except Exception as error:  # noqa: BLE001
+                state.error = error
+            finally:
+                agent.latency_ms = (time.perf_counter() - started) * 1000
+                _end(span, None, started)
+        await ctx.send_message(state)
+
     @executor(id="customer_context")
     async def customer_context(state: FlowState, ctx: WorkflowContext[FlowState]) -> None:
         def run(agent: AgentTrace):
             content = _chat_loop(
                 state.llm, build_context_prompt(state.policy),
-                build_context_message(state.email, state.identity), state.gateway, agent,
-            )
-            agent.output = _parse(ContextResult, content).model_dump()
-            state.context = agent.output
-
-        await asyncio.to_thread(_agent_step, "customer_context_agent", state, run)
-        await ctx.send_message(state)
-
-    @executor(id="supervisor")
-    async def supervisor(states: list[FlowState], ctx: WorkflowContext[FlowState]) -> None:
-        state = states[0]  # both parallel branches hand over the same shared state
-
-        def run(agent: AgentTrace):
-            content = _chat_loop(
-                state.llm, build_supervisor_prompt(state.policy),
-                build_supervisor_message(state.email, state.identity, state.classification, state.context),
+                build_context_message(state.email, state.identity, state.classification, state.retrieval),
                 None, agent,
             )
             state.decision = _parse(FinalDecision, content)
             agent.output = state.decision.model_dump()
 
         if _ok(state):
+            await asyncio.to_thread(_agent_step, "customer_context_agent", state, run)
+        await ctx.send_message(state)
+
+    @executor(id="supervisor")
+    async def supervisor(state: FlowState, ctx: WorkflowContext[FlowState]) -> None:
+        def run(agent: AgentTrace):
+            content = _chat_loop(
+                state.llm, build_supervisor_prompt(state.policy),
+                build_supervisor_message(state.email, state.identity, state.classification, state.retrieval,
+                                         state.decision.model_dump()),
+                None, agent,
+            )
+            resolved = _parse(FinalDecision, content)
+            resolved.unresolved_issue = None
+            state.decision = resolved
+            agent.output = resolved.model_dump()
+
+        if _ok(state) and state.decision is not None and needs_supervisor(state.decision):
             await asyncio.to_thread(_agent_step, "supervisor_agent", state, run)
         await ctx.send_message(state)
 
@@ -242,21 +300,22 @@ def build_workflow():
 
     return (
         WorkflowBuilder(start_executor=intake)
-        .add_fan_out_edges(intake, [classification, customer_context])
-        .add_fan_in_edges([classification, customer_context], supervisor)
+        .add_edge(intake, classification)
+        .add_edge(classification, retrieval)
+        .add_edge(retrieval, customer_context)
+        .add_edge(customer_context, supervisor)
         .add_edge(supervisor, finish)
         .build()
     )
 
 
-AGENT_ORDER = ("classification_agent", "customer_context_agent", "supervisor_agent")
+AGENT_ORDER = ("classification_agent", "retrieval_planner", "customer_context_agent", "supervisor_agent")
 
 
 def run_maf_workflow(llm, policy, email, identity, gateway, traces: list, run_id: str = ""):
     state = FlowState(llm=llm, policy=policy, email=email, identity=identity, gateway=gateway, traces=traces,
                       run_id=run_id)
     result = asyncio.run(build_workflow().run(state))
-    # Parallel branches finish in any order; persist traces in a stable, readable order.
     traces.sort(key=lambda t: AGENT_ORDER.index(t.name) if t.name in AGENT_ORDER else len(AGENT_ORDER))
     final = result.get_outputs()[0] if result.get_outputs() else state
     if final.error is not None:

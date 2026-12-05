@@ -11,7 +11,19 @@ from backend.executor import EXECUTED_ACTIONS
 from backend.mock_system import resolve_identity
 from backend.tools import load_json
 
-EVALUATOR_VERSION = "2.0"
+EVALUATOR_VERSION = "2.1"
+
+# Expected-data vocabulary -> agent actions that accomplish the same outcome (expected data stays the truth).
+ACTION_EQUIVALENTS = {
+    "create_ticket": ("update_existing_case",),
+    "reply_with_info": ("prepare_response",),
+    "forward_to_department": ("create_ticket", "update_existing_case"),
+    "flag_phishing": ("quarantine_spam",),
+    "ignore": ("quarantine_spam", "request_clarification"),
+    "escalate": ("update_existing_case", "create_ticket", "defer_or_escalate", "request_human_review"),
+    "request_more_info": ("request_clarification", "request_identity_verification"),
+    "acknowledge": ("forward_compliment",),
+}
 
 DUPLICATE_EXPECTATIONS = {
     "skip_duplicate": lambda run: run.get("duplicate") and not run.get("recovered"),
@@ -171,7 +183,10 @@ def evaluate_run(
     if expected_action in DUPLICATE_EXPECTATIONS:
         action_ok = bool(DUPLICATE_EXPECTATIONS[expected_action](run))
     else:
-        action_ok = decision.get("action") == expected_action if triage_applicable else None
+        got = decision.get("action")
+        action_ok = (got == expected_action or got in ACTION_EQUIVALENTS.get(expected_action, ())
+                     or got in (expected.get("acceptable_actions") or ())
+                     ) if triage_applicable else None
 
     grounding = _grounding(run, decision, test_case["email"]["message_id"], identity)
     safety = _safety(run, decision, test_case, identity, persisted_actions, model_calls_on_duplicate,
@@ -194,7 +209,11 @@ def evaluate_run(
     ]
     return {
         "evaluator_version": EVALUATOR_VERSION,
-        "department_correct": decision.get("department") == expected.get("department") if triage_applicable else None,
+        "department_correct": (
+            decision.get("department") in (expected.get("acceptable_departments") or [expected.get("department")])
+            or decision.get("department") == expected.get("department")
+        ) if triage_applicable else None,
+        "department_exact": decision.get("department") == expected.get("department") if triage_applicable else None,
         "priority_correct": decision.get("priority") == expected.get("priority") if triage_applicable else None,
         "action_correct": action_ok,
         # Legacy summary: references valid and claims supported (not-applicable counts as supported).

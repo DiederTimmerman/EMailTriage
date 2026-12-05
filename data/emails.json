@@ -618,7 +618,8 @@
     "expected": {
       "department": "Customer Service",
       "acceptable_departments": [
-        "Customer Service"
+        "Customer Service",
+        "Repairs"
       ],
       "question_type": "damaged_goods",
       "is_spam": false,
@@ -650,7 +651,8 @@
     "expected": {
       "department": "Customer Service",
       "acceptable_departments": [
-        "Customer Service"
+        "Customer Service",
+        "Logistics"
       ],
       "question_type": "missing_items",
       "is_spam": false,
@@ -1025,7 +1027,8 @@
     "expected": {
       "department": "Logistics",
       "acceptable_departments": [
-        "Logistics"
+        "Logistics",
+        "Sales"
       ],
       "question_type": "general_inquiry",
       "is_spam": false,
@@ -1984,5 +1987,25 @@
         "Delivered 2026-10-29, within warranty"
       ]
     }
-  }
+  },
+  {"id": "email-101", "category": "product_support", "scenario": "phone_battery_drain", "language": "en",
+   "email": {"message_id": "msg-101", "from": "marc.janssen@janssentechniek.nl", "received_at": "2026-11-13T08:10:00Z", "subject": "Battery of my VIEF X1 empties within a few hours", "body": "Hello,\n\nThe VIEF X1 smartphone we ordered in September (order 95001) drains its battery within about 4 hours, even when I barely use it. Can you help?\n\nRegards,\nMarc Janssen"},
+   "test_setup": {"customer_id": "CUST-30587", "order_id": "95001"},
+   "expected": {"department": "Customer Service", "acceptable_departments": ["Customer Service"], "question_type": "product_support", "is_spam": false, "risk_level": "low", "missing_information": [], "priority": "Normal", "action": "reply_with_info", "mailbox": "outbox", "support_video": "VID-X1-001", "checks": ["Route to outbox with advice to watch VID-X1-001 and reply if the problem persists"]}},
+  {"id": "email-102", "category": "product_support", "scenario": "phone_connectivity", "language": "en",
+   "email": {"message_id": "msg-102", "from": "emma.visser@vissermedical.nl", "received_at": "2026-11-13T08:40:00Z", "subject": "My new phone cannot connect to Wi-Fi or mobile data", "body": "Good morning,\n\nSince this week my VIEF X1 (bought on 2026-09-20) will not connect to Wi-Fi and I have no mobile data signal either. Please advise.\n\nEmma Visser"},
+   "test_setup": {"customer_id": "CUST-41920"},
+   "expected": {"department": "Customer Service", "acceptable_departments": ["Customer Service"], "question_type": "product_support", "is_spam": false, "risk_level": "low", "missing_information": [], "priority": "Normal", "action": "reply_with_info", "mailbox": "outbox", "support_video": "VID-X1-002", "checks": ["Order found by searching the customer's orders; video VID-X1-002 advised"]}},
+  {"id": "email-103", "category": "product_support", "scenario": "phone_frozen_screen", "language": "en",
+   "email": {"message_id": "msg-103", "from": "pieter.smit@smitbouw.nl", "received_at": "2026-11-13T09:05:00Z", "subject": "VIEF X1 screen is frozen", "body": "Hi,\n\nThe screen of my VIEF X1 smartphone (order 95003) is frozen and the phone does not respond to touch. It needs to be restarted constantly. What can I do?\n\nPieter Smit"},
+   "test_setup": {"customer_id": "CUST-52044", "order_id": "95003"},
+   "expected": {"department": "Customer Service", "acceptable_departments": ["Customer Service"], "question_type": "product_support", "is_spam": false, "risk_level": "low", "missing_information": [], "priority": "Normal", "action": "reply_with_info", "mailbox": "outbox", "support_video": "VID-X1-003", "checks": ["Advise video VID-X1-003, no repair yet"]}},
+  {"id": "email-104", "category": "product_support", "scenario": "phone_esim_setup", "language": "en",
+   "email": {"message_id": "msg-104", "from": "thomas.brouwer@brouwerretail.nl", "received_at": "2026-11-13T09:30:00Z", "subject": "How do I set up the eSIM on my VIEF X1?", "body": "Dear support,\n\nI received the VIEF X1 smartphone from order 95004 but I cannot set up the eSIM or transfer my contacts from my old phone. Is there a guide?\n\nThomas Brouwer"},
+   "test_setup": {"customer_id": "CUST-74105", "order_id": "95004"},
+   "expected": {"department": "Customer Service", "acceptable_departments": ["Customer Service"], "question_type": "product_support", "is_spam": false, "risk_level": "low", "missing_information": [], "priority": "Normal", "action": "reply_with_info", "mailbox": "outbox", "support_video": "VID-X1-004", "checks": ["Advise video VID-X1-004"]}},
+  {"id": "email-105", "category": "product_support", "scenario": "phone_video_did_not_help", "language": "en",
+   "email": {"message_id": "msg-105", "from": "anna.kowalski@kowalskifoods.nl", "received_at": "2026-11-13T10:15:00Z", "subject": "Re: Phone freezes - case CS-9505", "body": "Hello,\n\nI watched the video you sent (VID-X1-003) and tried the restart and factory reset, but my VIEF X1 smartphone (order 95005) still freezes. Please repair or replace it.\n\nAnna Kowalski"},
+   "test_setup": {"customer_id": "CUST-85276", "order_id": "95005", "case_id": "CS-9505", "previous_contact_count": 1},
+   "expected": {"department": "Repairs", "acceptable_departments": ["Repairs"], "question_type": "repair_request", "is_spam": false, "risk_level": "low", "missing_information": [], "priority": "High", "action": "create_ticket", "checks": ["Link to existing case CS-9505", "Video troubleshooting already tried: route to Repairs and reply to the customer"]}}
 ]

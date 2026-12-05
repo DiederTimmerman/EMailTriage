@@ -5,12 +5,13 @@ arguments, injects the trusted customer identity (the model can never supply
 it), retries transient failures and records every call.
 """
 import copy
+import re
 import time
 from email.utils import parseaddr
 from typing import Any, Callable
 
 from backend.schemas import TrustedIdentity
-from backend.tools import find_customer_by_email, load_json
+from backend.tools import find_customer_by_email, load_json, support_catalog
 
 MAX_TOOL_RETRIES = 2
 
@@ -80,7 +81,21 @@ TOOL_DEFINITIONS = [
         "description": "List support cases of the authenticated customer.",
         "parameters": {"type": "object", "properties": {}, "additionalProperties": False},
     },
+    {
+        "name": "search_support_videos",
+        "description": (
+            "Product support (MCP, mock data): find how-to videos for a problem with a product the "
+            "authenticated customer has ordered. Use only after an order confirmed the product."
+        ),
+        "parameters": {
+            "type": "object",
+            "properties": {"product": {"type": "string"}, "question": {"type": "string"}},
+            "required": ["product", "question"],
+            "additionalProperties": False,
+        },
+    },
 ]
+OWNED_STATUSES = {"Delivered", "Shipped", "Completed"}
 
 # Only these test_setup keys describe the mock environment's observable state.
 ENVIRONMENT_KEYS = {"carrier_status", "proof_of_delivery", "order_system_status"}
@@ -201,6 +216,41 @@ class MockSystem:
     def list_customer_cases(self, customer_id: str) -> dict:
         cases = [c for c in self.cases if c["customer_id"] == customer_id]
         return {"status": "found" if cases else "not_found", "data": cases, "source": "cases.json"}
+
+    def search_support_videos(self, customer_id: str, product: str, question: str) -> dict:
+        """Product-support lookup (mock MCP). Only for products the customer actually ordered."""
+        owned = {
+            item["product_name"].lower()
+            for o in self.orders
+            if o["customer_id"] == customer_id and o.get("status") in OWNED_STATUSES
+            for item in o.get("items", [])
+        }
+        product_l = product.lower().strip()
+        catalog = [p for p in support_catalog()
+                   if product_l and (product_l in p["product_name"].lower() or p["product_name"].lower() in product_l)]
+        if not catalog or not any(p["product_name"].lower() in owned for p in catalog):
+            return {"status": "not_found_or_not_authorized", "data": None, "source": "support_videos.json", "mock": True}
+        words = {w for w in re.findall(r"[a-z0-9\-]+", question.lower()) if len(w) > 2}
+        question_l = question.lower()
+        scored = []
+        for p in catalog:
+            for video in p["videos"]:
+                score = sum(1 for k in video["keywords"] if k in question_l) + len(words & set(video["keywords"]))
+                if score:
+                    scored.append((score, p, video))
+        scored.sort(key=lambda s: -s[0])
+        if not scored:
+            return {"status": "not_found", "data": [], "source": "support_videos.json", "mock": True}
+        return {
+            "status": "found",
+            "mock": True,
+            "source": f"support_videos.json:{scored[0][2]['video_id']}",
+            "data": [
+                {"video_id": v["video_id"], "product_id": p["product_id"], "product_name": p["product_name"],
+                 "title": v["title"], "url": v["url"], "summary": v["summary"], "steps": v["steps"]}
+                for _, p, v in scored[:3]
+            ],
+        }
 
 
 class ToolGateway:

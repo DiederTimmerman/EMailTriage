@@ -37,13 +37,14 @@ Goal: a dashboard for the multi-agent workflow that follows `docs/dasboard.png`.
 - Unread (not yet processed) rows are bold with ✉️. Processed rows are normal weight with 📧.
   Spam rows use 🚫. Outbox rows use the action icon and append the action label.
 - The selected row uses `type="primary"`.
-- Inbox has a `▶ Process all (n)` button (n = unprocessed emails). It processes them sequentially with
-  `reset=False` and a progress bar, skips failures and lists them in a warning. Disabled when n = 0.
+- Inbox has a `▶ Process all (n)` button (n = unprocessed emails, or all emails when "Reset run state first" is checked).
+  It processes them sequentially with a progress bar, resets only before the first email in a reset batch, skips failures
+  and lists them in a warning. Disabled when n = 0.
 - Left alignment needs CSS on `[data-testid="stMain"] div[data-testid="stButton"] button` and its children
   (`justify-content:flex-start; text-align:left`).
 
 **Email detail**
-- Subject, `Process email` button, sender, 🕒 date-time, 🆔 id, body.
+- Subject, sender, 🕒 date-time, 🆔 id, body. Processing is available through the inbox-wide Process all button only.
 - Workflow stepper with four steps: Classification, Customer context (shows the tool-call count), Supervisor, Executor.
   Pill states: Succeeded (green), Pending (grey), Failed (red). Executor: green when `executed`, purple when
   `proposed`, with the action icon and label.

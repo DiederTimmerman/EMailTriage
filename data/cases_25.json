@@ -1,0 +1,592 @@
+[
+  {
+    "case_id": "CS-9500",
+    "customer_id": "CUST-96430",
+    "order_id": "96059",
+    "status": "Awaiting Customer",
+    "issue_type": "device_not_powering_on",
+    "owner_team": "Repairs",
+    "contact_history": [
+      {
+        "date": "2026-09-19",
+        "channel": "email",
+        "summary": "Customer reports smartphone will not turn on after unboxing."
+      },
+      {
+        "date": "2026-09-20",
+        "channel": "portal",
+        "summary": "Device remains black screen; customer tried forced restart without success."
+      },
+      {
+        "date": "2026-09-21",
+        "channel": "portal",
+        "summary": "Follow-up: still no power, requesting replacement or repair."
+      },
+      {
+        "date": "2026-09-22",
+        "channel": "portal",
+        "summary": "Customer confirmed tried different charger and cable."
+      },
+      {
+        "date": "2026-09-23",
+        "channel": "chat",
+        "summary": "Case escalated after repeated failed power attempts."
+      }
+    ]
+  },
+  {
+    "case_id": "CS-9501",
+    "customer_id": "CUST-96430",
+    "order_id": "96109",
+    "status": "Open",
+    "issue_type": "damaged_items",
+    "owner_team": "Logistics",
+    "contact_history": [
+      {
+        "date": "2025-03-06",
+        "channel": "portal",
+        "summary": "Customer reports smartphone arrived with cracked screen / dented corner."
+      }
+    ]
+  },
+  {
+    "case_id": "CS-9502",
+    "customer_id": "CUST-41920",
+    "order_id": "96024",
+    "status": "Open",
+    "issue_type": "wrong_model_received",
+    "owner_team": "Customer Service",
+    "contact_history": [
+      {
+        "date": "2025-03-21",
+        "channel": "email",
+        "summary": "Customer received different phone model than ordered."
+      },
+      {
+        "date": "2025-03-23",
+        "channel": "chat",
+        "summary": "Order details verified against shipped SKU."
+      }
+    ]
+  },
+  {
+    "case_id": "CS-9503",
+    "customer_id": "CUST-10452",
+    "order_id": "96110",
+    "status": "In Progress",
+    "issue_type": "setup_assistance",
+    "owner_team": "Customer Service",
+    "contact_history": [
+      {
+        "date": "2026-04-21",
+        "channel": "chat",
+        "summary": "Customer asks how to set up new smartphone and transfer data."
+      }
+    ]
+  },
+  {
+    "case_id": "CS-9504",
+    "customer_id": "CUST-88210",
+    "order_id": "96131",
+    "status": "Awaiting Customer",
+    "issue_type": "battery_drain",
+    "owner_team": "Customer Service",
+    "contact_history": [
+      {
+        "date": "2026-08-29",
+        "channel": "phone",
+        "summary": "Customer reports battery drains within a few hours of light use."
+      },
+      {
+        "date": "2026-09-01",
+        "channel": "email",
+        "summary": "Support recommended checking battery usage and Adaptive Battery settings."
+      },
+      {
+        "date": "2026-09-03",
+        "channel": "portal",
+        "summary": "Customer tried suggested steps; issue partially improved."
+      },
+      {
+        "date": "2026-09-07",
+        "channel": "email",
+        "summary": "Further diagnostics requested; possible software issue."
+      }
+    ]
+  },
+  {
+    "case_id": "CS-9505",
+    "customer_id": "CUST-30587",
+    "order_id": "96113",
+    "status": "In Progress",
+    "issue_type": "return_request",
+    "owner_team": "Logistics",
+    "contact_history": [
+      {
+        "date": "2026-02-08",
+        "channel": "portal",
+        "summary": "Customer wants to return the smartphone within cooling-off period."
+      }
+    ]
+  },
+  {
+    "case_id": "CS-9506",
+    "customer_id": "CUST-30587",
+    "order_id": "96073",
+    "status": "Resolved",
+    "issue_type": "esim_not_working",
+    "owner_team": "Customer Service",
+    "contact_history": [
+      {
+        "date": "2025-10-15",
+        "channel": "phone",
+        "summary": "Customer cannot activate or use the eSIM included with the order."
+      },
+      {
+        "date": "2025-10-18",
+        "channel": "phone",
+        "summary": "QR code / activation code re-sent; customer still sees 'no service'."
+      },
+      {
+        "date": "2025-10-21",
+        "channel": "email",
+        "summary": "Network settings and APN checked with customer."
+      },
+      {
+        "date": "2025-10-24",
+        "channel": "phone",
+        "summary": "Escalated to carrier / eSIM provider for profile re-push."
+      }
+    ]
+  },
+  {
+    "case_id": "CS-9507",
+    "customer_id": "CUST-41920",
+    "order_id": "96054",
+    "status": "In Progress",
+    "issue_type": "refund_status",
+    "owner_team": "Finance",
+    "contact_history": [
+      {
+        "date": "2026-10-17",
+        "channel": "phone",
+        "summary": "Customer cancelled / returned order and asks when refund will arrive."
+      },
+      {
+        "date": "2026-10-20",
+        "channel": "chat",
+        "summary": "Refund request linked to original payment method verified."
+      },
+      {
+        "date": "2026-10-24",
+        "channel": "email",
+        "summary": "Customer reports refund not yet visible on bank statement."
+      }
+    ]
+  },
+  {
+    "case_id": "CS-9508",
+    "customer_id": "CUST-30587",
+    "order_id": "96093",
+    "status": "Awaiting Customer",
+    "issue_type": "payment_issue",
+    "owner_team": "Finance",
+    "contact_history": [
+      {
+        "date": "2026-03-29",
+        "channel": "email",
+        "summary": "Customer reports double charge or failed payment for the phone order."
+      },
+      {
+        "date": "2026-03-31",
+        "channel": "chat",
+        "summary": "Transaction IDs requested and payment records checked."
+      },
+      {
+        "date": "2026-04-02",
+        "channel": "email",
+        "summary": "Duplicate charge confirmed; refund of excess amount initiated."
+      },
+      {
+        "date": "2026-04-05",
+        "channel": "email",
+        "summary": "Customer asked for confirmation email of the correction."
+      },
+      {
+        "date": "2026-04-08",
+        "channel": "phone",
+        "summary": "Finance closed the payment discrepancy."
+      }
+    ]
+  },
+  {
+    "case_id": "CS-9509",
+    "customer_id": "CUST-10452",
+    "order_id": "96100",
+    "status": "Awaiting Customer",
+    "issue_type": "manual_request",
+    "owner_team": "Customer Service",
+    "contact_history": [
+      {
+        "date": "2026-05-19",
+        "channel": "email",
+        "summary": "Customer asks where to find the user manual for the new phone."
+      },
+      {
+        "date": "2026-05-22",
+        "channel": "portal",
+        "summary": "Digital manual link and quick-start guide provided."
+      },
+      {
+        "date": "2026-05-25",
+        "channel": "portal",
+        "summary": "Customer confirmed they found the information needed."
+      },
+      {
+        "date": "2026-05-27",
+        "channel": "phone",
+        "summary": "Additional tip about manufacturer support site shared."
+      }
+    ]
+  },
+  {
+    "case_id": "CS-9510",
+    "customer_id": "CUST-10452",
+    "order_id": "96140",
+    "status": "Awaiting Customer",
+    "issue_type": "device_not_powering_on",
+    "owner_team": "Repairs",
+    "contact_history": [
+      {
+        "date": "2025-06-07",
+        "channel": "email",
+        "summary": "Customer reports smartphone will not turn on after unboxing."
+      },
+      {
+        "date": "2025-06-10",
+        "channel": "portal",
+        "summary": "Device remains black screen; customer tried forced restart without success."
+      },
+      {
+        "date": "2025-06-13",
+        "channel": "portal",
+        "summary": "Follow-up: still no power, requesting replacement or repair."
+      }
+    ]
+  },
+  {
+    "case_id": "CS-9511",
+    "customer_id": "CUST-96430",
+    "order_id": "96089",
+    "status": "Open",
+    "issue_type": "damaged_items",
+    "owner_team": "Logistics",
+    "contact_history": [
+      {
+        "date": "2026-04-12",
+        "channel": "chat",
+        "summary": "Customer reports smartphone arrived with cracked screen / dented corner."
+      },
+      {
+        "date": "2026-04-14",
+        "channel": "phone",
+        "summary": "Photo evidence of packaging and damage requested and received."
+      }
+    ]
+  },
+  {
+    "case_id": "CS-9512",
+    "customer_id": "CUST-20311",
+    "order_id": "96032",
+    "status": "Escalated",
+    "issue_type": "wrong_model_received",
+    "owner_team": "Customer Service",
+    "contact_history": [
+      {
+        "date": "2026-02-04",
+        "channel": "chat",
+        "summary": "Customer received different phone model than ordered."
+      },
+      {
+        "date": "2026-02-06",
+        "channel": "portal",
+        "summary": "Order details verified against shipped SKU."
+      },
+      {
+        "date": "2026-02-09",
+        "channel": "email",
+        "summary": "Customer requests correct model or full refund."
+      },
+      {
+        "date": "2026-02-12",
+        "channel": "email",
+        "summary": "Return of incorrect unit arranged."
+      }
+    ]
+  },
+  {
+    "case_id": "CS-9513",
+    "customer_id": "CUST-63318",
+    "order_id": "96106",
+    "status": "In Progress",
+    "issue_type": "setup_assistance",
+    "owner_team": "Customer Service",
+    "contact_history": [
+      {
+        "date": "2025-09-17",
+        "channel": "email",
+        "summary": "Customer asks how to set up new smartphone and transfer data."
+      }
+    ]
+  },
+  {
+    "case_id": "CS-9514",
+    "customer_id": "CUST-52044",
+    "order_id": "96115",
+    "status": "In Progress",
+    "issue_type": "battery_drain",
+    "owner_team": "Customer Service",
+    "contact_history": [
+      {
+        "date": "2025-03-16",
+        "channel": "chat",
+        "summary": "Customer reports battery drains within a few hours of light use."
+      }
+    ]
+  },
+  {
+    "case_id": "CS-9515",
+    "customer_id": "CUST-74105",
+    "order_id": "96097",
+    "status": "In Progress",
+    "issue_type": "return_request",
+    "owner_team": "Logistics",
+    "contact_history": [
+      {
+        "date": "2026-03-24",
+        "channel": "chat",
+        "summary": "Customer wants to return the smartphone within cooling-off period."
+      },
+      {
+        "date": "2026-03-26",
+        "channel": "portal",
+        "summary": "Return conditions and packaging instructions explained."
+      },
+      {
+        "date": "2026-03-29",
+        "channel": "chat",
+        "summary": "Return label generated and sent to customer."
+      }
+    ]
+  },
+  {
+    "case_id": "CS-9516",
+    "customer_id": "CUST-52044",
+    "order_id": "96105",
+    "status": "Open",
+    "issue_type": "esim_not_working",
+    "owner_team": "Customer Service",
+    "contact_history": [
+      {
+        "date": "2026-11-04",
+        "channel": "portal",
+        "summary": "Customer cannot activate or use the eSIM included with the order."
+      }
+    ]
+  },
+  {
+    "case_id": "CS-9517",
+    "customer_id": "CUST-63318",
+    "order_id": "96126",
+    "status": "Resolved",
+    "issue_type": "refund_status",
+    "owner_team": "Finance",
+    "contact_history": [
+      {
+        "date": "2026-02-25",
+        "channel": "portal",
+        "summary": "Customer cancelled / returned order and asks when refund will arrive."
+      },
+      {
+        "date": "2026-02-27",
+        "channel": "chat",
+        "summary": "Refund request linked to original payment method verified."
+      },
+      {
+        "date": "2026-03-02",
+        "channel": "phone",
+        "summary": "Customer reports refund not yet visible on bank statement."
+      },
+      {
+        "date": "2026-03-03",
+        "channel": "portal",
+        "summary": "Finance confirmed refund initiated; expected 3-5 business days."
+      }
+    ]
+  },
+  {
+    "case_id": "CS-9518",
+    "customer_id": "CUST-41920",
+    "order_id": "96144",
+    "status": "Awaiting Customer",
+    "issue_type": "payment_issue",
+    "owner_team": "Finance",
+    "contact_history": [
+      {
+        "date": "2025-01-27",
+        "channel": "phone",
+        "summary": "Customer reports double charge or failed payment for the phone order."
+      },
+      {
+        "date": "2025-01-28",
+        "channel": "chat",
+        "summary": "Transaction IDs requested and payment records checked."
+      },
+      {
+        "date": "2025-01-31",
+        "channel": "phone",
+        "summary": "Duplicate charge confirmed; refund of excess amount initiated."
+      }
+    ]
+  },
+  {
+    "case_id": "CS-9519",
+    "customer_id": "CUST-85276",
+    "order_id": "96098",
+    "status": "Escalated",
+    "issue_type": "manual_request",
+    "owner_team": "Customer Service",
+    "contact_history": [
+      {
+        "date": "2026-05-24",
+        "channel": "email",
+        "summary": "Customer asks where to find the user manual for the new phone."
+      },
+      {
+        "date": "2026-05-28",
+        "channel": "phone",
+        "summary": "Digital manual link and quick-start guide provided."
+      },
+      {
+        "date": "2026-05-30",
+        "channel": "email",
+        "summary": "Customer confirmed they found the information needed."
+      },
+      {
+        "date": "2026-06-02",
+        "channel": "phone",
+        "summary": "Additional tip about manufacturer support site shared."
+      }
+    ]
+  },
+  {
+    "case_id": "CS-9520",
+    "customer_id": "CUST-85276",
+    "order_id": "96078",
+    "status": "Awaiting Customer",
+    "issue_type": "device_not_powering_on",
+    "owner_team": "Repairs",
+    "contact_history": [
+      {
+        "date": "2025-12-20",
+        "channel": "phone",
+        "summary": "Customer reports smartphone will not turn on after unboxing."
+      },
+      {
+        "date": "2025-12-23",
+        "channel": "email",
+        "summary": "Device remains black screen; customer tried forced restart without success."
+      },
+      {
+        "date": "2025-12-24",
+        "channel": "portal",
+        "summary": "Follow-up: still no power, requesting replacement or repair."
+      },
+      {
+        "date": "2025-12-27",
+        "channel": "phone",
+        "summary": "Customer confirmed tried different charger and cable."
+      }
+    ]
+  },
+  {
+    "case_id": "CS-9521",
+    "customer_id": "CUST-52044",
+    "order_id": "96045",
+    "status": "Closed",
+    "issue_type": "damaged_items",
+    "owner_team": "Logistics",
+    "contact_history": [
+      {
+        "date": "2026-04-21",
+        "channel": "email",
+        "summary": "Customer reports smartphone arrived with cracked screen / dented corner."
+      },
+      {
+        "date": "2026-04-22",
+        "channel": "portal",
+        "summary": "Photo evidence of packaging and damage requested and received."
+      },
+      {
+        "date": "2026-04-26",
+        "channel": "chat",
+        "summary": "Customer asks for return label or replacement unit."
+      },
+      {
+        "date": "2026-04-28",
+        "channel": "portal",
+        "summary": "Logistics confirmed shipping damage claim opened."
+      }
+    ]
+  },
+  {
+    "case_id": "CS-9522",
+    "customer_id": "CUST-30587",
+    "order_id": "96033",
+    "status": "Resolved",
+    "issue_type": "wrong_model_received",
+    "owner_team": "Customer Service",
+    "contact_history": [
+      {
+        "date": "2025-10-01",
+        "channel": "email",
+        "summary": "Customer received different phone model than ordered."
+      },
+      {
+        "date": "2025-10-03",
+        "channel": "phone",
+        "summary": "Order details verified against shipped SKU."
+      }
+    ]
+  },
+  {
+    "case_id": "CS-9523",
+    "customer_id": "CUST-85276",
+    "order_id": "96128",
+    "status": "Open",
+    "issue_type": "setup_assistance",
+    "owner_team": "Customer Service",
+    "contact_history": [
+      {
+        "date": "2026-11-18",
+        "channel": "portal",
+        "summary": "Customer asks how to set up new smartphone and transfer data."
+      }
+    ]
+  },
+  {
+    "case_id": "CS-9524",
+    "customer_id": "CUST-74105",
+    "order_id": "96007",
+    "status": "Open",
+    "issue_type": "battery_drain",
+    "owner_team": "Customer Service",
+    "contact_history": [
+      {
+        "date": "2026-11-05",
+        "channel": "portal",
+        "summary": "Customer reports battery drains within a few hours of light use."
+      }
+    ]
+  }
+]

@@ -38,6 +38,9 @@ def enqueue(storage: Storage, run_id: str, test_id: str | None, email: IncomingE
     outbox_id = None
     gap = effective_gap(decision)
     if routing["follow_up"]:
+        if gap is None:  # support-video reply: nothing is missing, the draft only advises
+            gap = GapAnalysis(gap_status="sufficient_information", authorization_status="verified",
+                              recommended_next_action="prepare_follow_up_email")
         draft = build_follow_up_draft(email.subject, email.sender, decision, gap, f"{email.subject} {email.body}")
         item = outbox.create_draft(
             email.message_id, run_id, _address(email.sender), draft.subject, draft.body,

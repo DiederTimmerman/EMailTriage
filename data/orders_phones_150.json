@@ -1,0 +1,7052 @@
+[
+  {
+    "order_id": "96000",
+    "customer_id": "CUST-10452",
+    "account_number": "ACC-10452",
+    "order_date": "2026-10-31",
+    "status": "In Transit",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 1468.98,
+    "invoice_id": "INV-2026-9600",
+    "purchase_order_number": "PO-10452-900",
+    "shipping_method": "Express",
+    "expected_delivery_date": "2026-11-06",
+    "actual_delivery_date": null,
+    "shipping_address": {
+      "street": "Industrieweg 12",
+      "postal_code": "3542 AD",
+      "city": "Utrecht",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "APL-IP16PM-256",
+        "product_name": "iPhone 16 Pro Max",
+        "quantity": 1,
+        "unit_price": 1399.0
+      },
+      {
+        "sku": "ACC-USBC-2M",
+        "product_name": "USB-C to USB-C Cable 2m",
+        "quantity": 1,
+        "unit_price": 24.99
+      },
+      {
+        "sku": "ACC-CASE-SIL",
+        "product_name": "Silicone Phone Case",
+        "quantity": 1,
+        "unit_price": 29.99
+      },
+      {
+        "sku": "ESIM-5GB-30",
+        "product_name": "eSIM Activation - 5GB/30 days",
+        "quantity": 1,
+        "unit_price": 15.0
+      }
+    ]
+  },
+  {
+    "order_id": "96001",
+    "customer_id": "CUST-88210",
+    "account_number": "ACC-88210",
+    "order_date": "2025-02-16",
+    "status": "Delivered",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 1093.98,
+    "invoice_id": "INV-2026-9601",
+    "purchase_order_number": "PO-88210-901",
+    "shipping_method": "Standard",
+    "expected_delivery_date": "2025-02-22",
+    "actual_delivery_date": "2025-02-20",
+    "shipping_address": {
+      "street": "Havenstraat 44",
+      "postal_code": "3011 TB",
+      "city": "Rotterdam",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "APL-IP15P-128",
+        "product_name": "iPhone 15 Plus",
+        "quantity": 1,
+        "unit_price": 999.0
+      },
+      {
+        "sku": "ACC-USBC-2M",
+        "product_name": "USB-C to USB-C Cable 2m",
+        "quantity": 1,
+        "unit_price": 24.99
+      },
+      {
+        "sku": "ACC-CASE-MAG",
+        "product_name": "MagSafe Compatible Case",
+        "quantity": 1,
+        "unit_price": 34.99
+      },
+      {
+        "sku": "ESIM-20GB-60",
+        "product_name": "eSIM Activation - 20GB/60 days",
+        "quantity": 1,
+        "unit_price": 35.0
+      }
+    ]
+  },
+  {
+    "order_id": "96002",
+    "customer_id": "CUST-20311",
+    "account_number": "ACC-20311",
+    "order_date": "2026-09-10",
+    "status": "Delivered",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 6969.9,
+    "invoice_id": "INV-2026-9602",
+    "purchase_order_number": "PO-20311-902",
+    "shipping_method": "Standard",
+    "expected_delivery_date": "2026-09-19",
+    "actual_delivery_date": "2026-09-18",
+    "shipping_address": {
+      "street": "Zwartewaterallee 9",
+      "postal_code": "8013 DK",
+      "city": "Zwolle",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "SAM-S24U-256",
+        "product_name": "Samsung Galaxy S24 Ultra",
+        "quantity": 5,
+        "unit_price": 1299.0
+      },
+      {
+        "sku": "ACC-USBC-2M",
+        "product_name": "USB-C to USB-C Cable 2m",
+        "quantity": 5,
+        "unit_price": 24.99
+      },
+      {
+        "sku": "ACC-CASE-CLR",
+        "product_name": "Clear Protective Case",
+        "quantity": 5,
+        "unit_price": 24.99
+      },
+      {
+        "sku": "ESIM-UNL-30",
+        "product_name": "eSIM Activation - Unlimited/30 days",
+        "quantity": 5,
+        "unit_price": 45.0
+      }
+    ]
+  },
+  {
+    "order_id": "96003",
+    "customer_id": "CUST-30587",
+    "account_number": "ACC-30587",
+    "order_date": "2025-04-24",
+    "status": "Backordered",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 933.98,
+    "invoice_id": "INV-2026-9603",
+    "purchase_order_number": "PO-30587-903",
+    "shipping_method": "Express",
+    "expected_delivery_date": "2025-04-27",
+    "actual_delivery_date": null,
+    "shipping_address": {
+      "street": "Strijp-S 17",
+      "postal_code": "5617 AB",
+      "city": "Eindhoven",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "GOO-P10-128",
+        "product_name": "Google Pixel 10",
+        "quantity": 1,
+        "unit_price": 849.0
+      },
+      {
+        "sku": "ACC-USBC-1M",
+        "product_name": "USB-C to USB-C Cable 1m",
+        "quantity": 1,
+        "unit_price": 19.99
+      },
+      {
+        "sku": "ACC-CASE-LEA",
+        "product_name": "Leather Wallet Case",
+        "quantity": 1,
+        "unit_price": 49.99
+      },
+      {
+        "sku": "ESIM-5GB-30",
+        "product_name": "eSIM Activation - 5GB/30 days",
+        "quantity": 1,
+        "unit_price": 15.0
+      }
+    ]
+  },
+  {
+    "order_id": "96004",
+    "customer_id": "CUST-41920",
+    "account_number": "ACC-41920",
+    "order_date": "2026-10-20",
+    "status": "Backordered",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 1278.98,
+    "invoice_id": "INV-2026-9604",
+    "purchase_order_number": "PO-41920-904",
+    "shipping_method": "Standard",
+    "expected_delivery_date": "2026-10-24",
+    "actual_delivery_date": null,
+    "shipping_address": {
+      "street": "Rijnsburgerweg 88",
+      "postal_code": "2333 AA",
+      "city": "Leiden",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "APL-IP15PR-128",
+        "product_name": "iPhone 15 Pro",
+        "quantity": 1,
+        "unit_price": 1199.0
+      },
+      {
+        "sku": "ACC-USBC-2M",
+        "product_name": "USB-C to USB-C Cable 2m",
+        "quantity": 1,
+        "unit_price": 24.99
+      },
+      {
+        "sku": "ACC-CASE-RUG",
+        "product_name": "Rugged Armor Case",
+        "quantity": 1,
+        "unit_price": 39.99
+      },
+      {
+        "sku": "ESIM-5GB-30",
+        "product_name": "eSIM Activation - 5GB/30 days",
+        "quantity": 1,
+        "unit_price": 15.0
+      }
+    ]
+  },
+  {
+    "order_id": "96005",
+    "customer_id": "CUST-52044",
+    "account_number": "ACC-52044",
+    "order_date": "2025-04-28",
+    "status": "Return Requested",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 1093.98,
+    "invoice_id": "INV-2026-9605",
+    "purchase_order_number": "PO-52044-905",
+    "shipping_method": "Standard",
+    "expected_delivery_date": "2025-05-06",
+    "actual_delivery_date": null,
+    "shipping_address": {
+      "street": "Europaweg 130",
+      "postal_code": "9723 AT",
+      "city": "Groningen",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "SAM-ZFL5-256",
+        "product_name": "Samsung Galaxy Z Flip5",
+        "quantity": 1,
+        "unit_price": 999.0
+      },
+      {
+        "sku": "ACC-USBC-FC",
+        "product_name": "USB-C Fast Charge Cable 1.5m",
+        "quantity": 1,
+        "unit_price": 29.99
+      },
+      {
+        "sku": "ACC-CASE-RUG",
+        "product_name": "Rugged Armor Case",
+        "quantity": 1,
+        "unit_price": 39.99
+      },
+      {
+        "sku": "ESIM-10GB-30",
+        "product_name": "eSIM Activation - 10GB/30 days",
+        "quantity": 1,
+        "unit_price": 25.0
+      }
+    ]
+  },
+  {
+    "order_id": "96006",
+    "customer_id": "CUST-63318",
+    "account_number": "ACC-63318",
+    "order_date": "2026-11-09",
+    "status": "In Transit",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 1116.98,
+    "invoice_id": "INV-2026-9606",
+    "purchase_order_number": "PO-63318-906",
+    "shipping_method": "Standard",
+    "expected_delivery_date": "2026-11-15",
+    "actual_delivery_date": null,
+    "shipping_address": {
+      "street": "Laan van Meerdervoort 52",
+      "postal_code": "2517 AM",
+      "city": "Den Haag",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "SAM-ZFL5-256",
+        "product_name": "Samsung Galaxy Z Flip5",
+        "quantity": 1,
+        "unit_price": 999.0
+      },
+      {
+        "sku": "ACC-USBC-BR",
+        "product_name": "Braided USB-C Cable 1m",
+        "quantity": 1,
+        "unit_price": 22.99
+      },
+      {
+        "sku": "ACC-CASE-LEA",
+        "product_name": "Leather Wallet Case",
+        "quantity": 1,
+        "unit_price": 49.99
+      },
+      {
+        "sku": "ESIM-UNL-30",
+        "product_name": "eSIM Activation - Unlimited/30 days",
+        "quantity": 1,
+        "unit_price": 45.0
+      }
+    ]
+  },
+  {
+    "order_id": "96007",
+    "customer_id": "CUST-74105",
+    "account_number": "ACC-74105",
+    "order_date": "2026-11-01",
+    "status": "Delivered",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 1176.98,
+    "invoice_id": "INV-2026-9607",
+    "purchase_order_number": "PO-74105-907",
+    "shipping_method": "Standard",
+    "expected_delivery_date": "2026-11-07",
+    "actual_delivery_date": "2026-11-07",
+    "shipping_address": {
+      "street": "Ginnekenweg 21",
+      "postal_code": "4818 JA",
+      "city": "Breda",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "GOO-P9PXL-256",
+        "product_name": "Google Pixel 9 Pro XL",
+        "quantity": 1,
+        "unit_price": 1099.0
+      },
+      {
+        "sku": "ACC-USBC-BR",
+        "product_name": "Braided USB-C Cable 1m",
+        "quantity": 1,
+        "unit_price": 22.99
+      },
+      {
+        "sku": "ACC-CASE-RUG",
+        "product_name": "Rugged Armor Case",
+        "quantity": 1,
+        "unit_price": 39.99
+      },
+      {
+        "sku": "ESIM-5GB-30",
+        "product_name": "eSIM Activation - 5GB/30 days",
+        "quantity": 1,
+        "unit_price": 15.0
+      }
+    ]
+  },
+  {
+    "order_id": "96008",
+    "customer_id": "CUST-85276",
+    "account_number": "ACC-85276",
+    "order_date": "2026-08-18",
+    "status": "Backordered",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 938.98,
+    "invoice_id": "INV-2026-9608",
+    "purchase_order_number": "PO-85276-908",
+    "shipping_method": "Standard",
+    "expected_delivery_date": "2026-08-27",
+    "actual_delivery_date": null,
+    "shipping_address": {
+      "street": "Venrayseweg 5",
+      "postal_code": "5928 NZ",
+      "city": "Venlo",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "GOO-P10-128",
+        "product_name": "Google Pixel 10",
+        "quantity": 1,
+        "unit_price": 849.0
+      },
+      {
+        "sku": "ACC-USBC-2M",
+        "product_name": "USB-C to USB-C Cable 2m",
+        "quantity": 1,
+        "unit_price": 24.99
+      },
+      {
+        "sku": "ACC-CASE-RUG",
+        "product_name": "Rugged Armor Case",
+        "quantity": 1,
+        "unit_price": 39.99
+      },
+      {
+        "sku": "ESIM-10GB-30",
+        "product_name": "eSIM Activation - 10GB/30 days",
+        "quantity": 1,
+        "unit_price": 25.0
+      }
+    ]
+  },
+  {
+    "order_id": "96009",
+    "customer_id": "CUST-96430",
+    "account_number": "ACC-96430",
+    "order_date": "2026-08-12",
+    "status": "Delivered",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 2987.96,
+    "invoice_id": "INV-2026-9609",
+    "purchase_order_number": "PO-96430-909",
+    "shipping_method": "Standard",
+    "expected_delivery_date": "2026-08-21",
+    "actual_delivery_date": "2026-08-20",
+    "shipping_address": {
+      "street": "Veluwelaan 3",
+      "postal_code": "7311 AB",
+      "city": "Apeldoorn",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "APL-IP16PM-256",
+        "product_name": "iPhone 16 Pro Max",
+        "quantity": 2,
+        "unit_price": 1399.0
+      },
+      {
+        "sku": "ACC-USBC-2M",
+        "product_name": "USB-C to USB-C Cable 2m",
+        "quantity": 2,
+        "unit_price": 24.99
+      },
+      {
+        "sku": "ACC-CASE-MAG",
+        "product_name": "MagSafe Compatible Case",
+        "quantity": 2,
+        "unit_price": 34.99
+      },
+      {
+        "sku": "ESIM-20GB-60",
+        "product_name": "eSIM Activation - 20GB/60 days",
+        "quantity": 2,
+        "unit_price": 35.0
+      }
+    ]
+  },
+  {
+    "order_id": "96010",
+    "customer_id": "CUST-10452",
+    "account_number": "ACC-10452",
+    "order_date": "2025-05-07",
+    "status": "Processing",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 1341.98,
+    "invoice_id": "INV-2026-9610",
+    "purchase_order_number": "PO-10452-910",
+    "shipping_method": "Standard",
+    "expected_delivery_date": "2025-05-11",
+    "actual_delivery_date": null,
+    "shipping_address": {
+      "street": "Industrieweg 12",
+      "postal_code": "3542 AD",
+      "city": "Utrecht",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "APL-IP17PR-128",
+        "product_name": "iPhone 17 Pro",
+        "quantity": 1,
+        "unit_price": 1249.0
+      },
+      {
+        "sku": "ACC-USBC-BR",
+        "product_name": "Braided USB-C Cable 1m",
+        "quantity": 1,
+        "unit_price": 22.99
+      },
+      {
+        "sku": "ACC-CASE-MAG",
+        "product_name": "MagSafe Compatible Case",
+        "quantity": 1,
+        "unit_price": 34.99
+      },
+      {
+        "sku": "ESIM-20GB-60",
+        "product_name": "eSIM Activation - 20GB/60 days",
+        "quantity": 1,
+        "unit_price": 35.0
+      }
+    ]
+  },
+  {
+    "order_id": "96011",
+    "customer_id": "CUST-88210",
+    "account_number": "ACC-88210",
+    "order_date": "2026-08-04",
+    "status": "Delivered",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 3527.92,
+    "invoice_id": "INV-2026-9611",
+    "purchase_order_number": "PO-88210-911",
+    "shipping_method": "Express",
+    "expected_delivery_date": "2026-08-12",
+    "actual_delivery_date": "2026-08-12",
+    "shipping_address": {
+      "street": "Havenstraat 44",
+      "postal_code": "3011 TB",
+      "city": "Rotterdam",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "GOO-P9-128",
+        "product_name": "Google Pixel 9",
+        "quantity": 4,
+        "unit_price": 799.0
+      },
+      {
+        "sku": "ACC-USBC-BR",
+        "product_name": "Braided USB-C Cable 1m",
+        "quantity": 4,
+        "unit_price": 22.99
+      },
+      {
+        "sku": "ACC-CASE-CLR",
+        "product_name": "Clear Protective Case",
+        "quantity": 4,
+        "unit_price": 24.99
+      },
+      {
+        "sku": "ESIM-20GB-60",
+        "product_name": "eSIM Activation - 20GB/60 days",
+        "quantity": 4,
+        "unit_price": 35.0
+      }
+    ]
+  },
+  {
+    "order_id": "96012",
+    "customer_id": "CUST-20311",
+    "account_number": "ACC-20311",
+    "order_date": "2026-06-11",
+    "status": "Processing",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 1393.98,
+    "invoice_id": "INV-2026-9612",
+    "purchase_order_number": "PO-20311-912",
+    "shipping_method": "Standard",
+    "expected_delivery_date": "2026-06-18",
+    "actual_delivery_date": null,
+    "shipping_address": {
+      "street": "Zwartewaterallee 9",
+      "postal_code": "8013 DK",
+      "city": "Zwolle",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "APL-IP18PR-128",
+        "product_name": "iPhone 18 Pro",
+        "quantity": 1,
+        "unit_price": 1299.0
+      },
+      {
+        "sku": "ACC-USBC-2M",
+        "product_name": "USB-C to USB-C Cable 2m",
+        "quantity": 1,
+        "unit_price": 24.99
+      },
+      {
+        "sku": "ACC-CASE-CLR",
+        "product_name": "Clear Protective Case",
+        "quantity": 1,
+        "unit_price": 24.99
+      },
+      {
+        "sku": "ESIM-UNL-30",
+        "product_name": "eSIM Activation - Unlimited/30 days",
+        "quantity": 1,
+        "unit_price": 45.0
+      }
+    ]
+  },
+  {
+    "order_id": "96013",
+    "customer_id": "CUST-30587",
+    "account_number": "ACC-30587",
+    "order_date": "2026-07-21",
+    "status": "Delivered",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 1587.96,
+    "invoice_id": "INV-2026-9613",
+    "purchase_order_number": "PO-30587-913",
+    "shipping_method": "Express",
+    "expected_delivery_date": "2026-07-31",
+    "actual_delivery_date": "2026-07-31",
+    "shipping_address": {
+      "street": "Strijp-S 17",
+      "postal_code": "5617 AB",
+      "city": "Eindhoven",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "GOO-P8-128",
+        "product_name": "Google Pixel 8",
+        "quantity": 2,
+        "unit_price": 699.0
+      },
+      {
+        "sku": "ACC-USBC-FC",
+        "product_name": "USB-C Fast Charge Cable 1.5m",
+        "quantity": 2,
+        "unit_price": 29.99
+      },
+      {
+        "sku": "ACC-CASE-RUG",
+        "product_name": "Rugged Armor Case",
+        "quantity": 2,
+        "unit_price": 39.99
+      },
+      {
+        "sku": "ESIM-10GB-30",
+        "product_name": "eSIM Activation - 10GB/30 days",
+        "quantity": 2,
+        "unit_price": 25.0
+      }
+    ]
+  },
+  {
+    "order_id": "96014",
+    "customer_id": "CUST-41920",
+    "account_number": "ACC-41920",
+    "order_date": "2025-04-12",
+    "status": "Cancelled",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 1148.98,
+    "invoice_id": "INV-2026-9614",
+    "purchase_order_number": "PO-41920-914",
+    "shipping_method": "Standard",
+    "expected_delivery_date": null,
+    "actual_delivery_date": null,
+    "shipping_address": {
+      "street": "Rijnsburgerweg 88",
+      "postal_code": "2333 AA",
+      "city": "Leiden",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "GOO-P10P-128",
+        "product_name": "Google Pixel 10 Pro",
+        "quantity": 1,
+        "unit_price": 1049.0
+      },
+      {
+        "sku": "ACC-USBC-2M",
+        "product_name": "USB-C to USB-C Cable 2m",
+        "quantity": 1,
+        "unit_price": 24.99
+      },
+      {
+        "sku": "ACC-CASE-RUG",
+        "product_name": "Rugged Armor Case",
+        "quantity": 1,
+        "unit_price": 39.99
+      },
+      {
+        "sku": "ESIM-20GB-60",
+        "product_name": "eSIM Activation - 20GB/60 days",
+        "quantity": 1,
+        "unit_price": 35.0
+      }
+    ]
+  },
+  {
+    "order_id": "96015",
+    "customer_id": "CUST-52044",
+    "account_number": "ACC-52044",
+    "order_date": "2026-07-21",
+    "status": "Delivered",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 976.98,
+    "invoice_id": "INV-2026-9615",
+    "purchase_order_number": "PO-52044-915",
+    "shipping_method": "Standard",
+    "expected_delivery_date": "2026-07-29",
+    "actual_delivery_date": "2026-07-28",
+    "shipping_address": {
+      "street": "Europaweg 130",
+      "postal_code": "9723 AT",
+      "city": "Groningen",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "SAM-S26-128",
+        "product_name": "Samsung Galaxy S26",
+        "quantity": 1,
+        "unit_price": 899.0
+      },
+      {
+        "sku": "ACC-USBC-BR",
+        "product_name": "Braided USB-C Cable 1m",
+        "quantity": 1,
+        "unit_price": 22.99
+      },
+      {
+        "sku": "ACC-CASE-SIL",
+        "product_name": "Silicone Phone Case",
+        "quantity": 1,
+        "unit_price": 29.99
+      },
+      {
+        "sku": "ESIM-10GB-30",
+        "product_name": "eSIM Activation - 10GB/30 days",
+        "quantity": 1,
+        "unit_price": 25.0
+      }
+    ]
+  },
+  {
+    "order_id": "96016",
+    "customer_id": "CUST-63318",
+    "account_number": "ACC-63318",
+    "order_date": "2025-12-27",
+    "status": "Delivered",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 858.98,
+    "invoice_id": "INV-2026-9616",
+    "purchase_order_number": "PO-63318-916",
+    "shipping_method": "Standard",
+    "expected_delivery_date": "2026-01-02",
+    "actual_delivery_date": "2026-01-02",
+    "shipping_address": {
+      "street": "Laan van Meerdervoort 52",
+      "postal_code": "2517 AM",
+      "city": "Den Haag",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "SAM-S23-128",
+        "product_name": "Samsung Galaxy S23",
+        "quantity": 1,
+        "unit_price": 799.0
+      },
+      {
+        "sku": "ACC-USBC-1M",
+        "product_name": "USB-C to USB-C Cable 1m",
+        "quantity": 1,
+        "unit_price": 19.99
+      },
+      {
+        "sku": "ACC-CASE-CLR",
+        "product_name": "Clear Protective Case",
+        "quantity": 1,
+        "unit_price": 24.99
+      },
+      {
+        "sku": "ESIM-5GB-30",
+        "product_name": "eSIM Activation - 5GB/30 days",
+        "quantity": 1,
+        "unit_price": 15.0
+      }
+    ]
+  },
+  {
+    "order_id": "96017",
+    "customer_id": "CUST-74105",
+    "account_number": "ACC-74105",
+    "order_date": "2025-12-19",
+    "status": "In Transit",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 1083.98,
+    "invoice_id": "INV-2026-9617",
+    "purchase_order_number": "PO-74105-917",
+    "shipping_method": "Standard",
+    "expected_delivery_date": "2025-12-26",
+    "actual_delivery_date": null,
+    "shipping_address": {
+      "street": "Ginnekenweg 21",
+      "postal_code": "4818 JA",
+      "city": "Breda",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "APL-IP18-128",
+        "product_name": "iPhone 18",
+        "quantity": 1,
+        "unit_price": 999.0
+      },
+      {
+        "sku": "ACC-USBC-2M",
+        "product_name": "USB-C to USB-C Cable 2m",
+        "quantity": 1,
+        "unit_price": 24.99
+      },
+      {
+        "sku": "ACC-CASE-MAG",
+        "product_name": "MagSafe Compatible Case",
+        "quantity": 1,
+        "unit_price": 34.99
+      },
+      {
+        "sku": "ESIM-10GB-30",
+        "product_name": "eSIM Activation - 10GB/30 days",
+        "quantity": 1,
+        "unit_price": 25.0
+      }
+    ]
+  },
+  {
+    "order_id": "96018",
+    "customer_id": "CUST-85276",
+    "account_number": "ACC-85276",
+    "order_date": "2026-08-22",
+    "status": "Cancelled",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 1083.98,
+    "invoice_id": "INV-2026-9618",
+    "purchase_order_number": "PO-85276-918",
+    "shipping_method": "Standard",
+    "expected_delivery_date": null,
+    "actual_delivery_date": null,
+    "shipping_address": {
+      "street": "Venrayseweg 5",
+      "postal_code": "5928 NZ",
+      "city": "Venlo",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "APL-IP16P-128",
+        "product_name": "iPhone 16 Plus",
+        "quantity": 1,
+        "unit_price": 999.0
+      },
+      {
+        "sku": "ACC-USBC-1M",
+        "product_name": "USB-C to USB-C Cable 1m",
+        "quantity": 1,
+        "unit_price": 19.99
+      },
+      {
+        "sku": "ACC-CASE-SIL",
+        "product_name": "Silicone Phone Case",
+        "quantity": 1,
+        "unit_price": 29.99
+      },
+      {
+        "sku": "ESIM-20GB-60",
+        "product_name": "eSIM Activation - 20GB/60 days",
+        "quantity": 1,
+        "unit_price": 35.0
+      }
+    ]
+  },
+  {
+    "order_id": "96019",
+    "customer_id": "CUST-96430",
+    "account_number": "ACC-96430",
+    "order_date": "2026-03-11",
+    "status": "Cancelled",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 1533.98,
+    "invoice_id": "INV-2026-9619",
+    "purchase_order_number": "PO-96430-919",
+    "shipping_method": "Standard",
+    "expected_delivery_date": null,
+    "actual_delivery_date": null,
+    "shipping_address": {
+      "street": "Veluwelaan 3",
+      "postal_code": "7311 AB",
+      "city": "Apeldoorn",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "APL-IP17PM-256",
+        "product_name": "iPhone 17 Pro Max",
+        "quantity": 1,
+        "unit_price": 1449.0
+      },
+      {
+        "sku": "ACC-USBC-FC",
+        "product_name": "USB-C Fast Charge Cable 1.5m",
+        "quantity": 1,
+        "unit_price": 29.99
+      },
+      {
+        "sku": "ACC-CASE-SIL",
+        "product_name": "Silicone Phone Case",
+        "quantity": 1,
+        "unit_price": 29.99
+      },
+      {
+        "sku": "ESIM-10GB-30",
+        "product_name": "eSIM Activation - 10GB/30 days",
+        "quantity": 1,
+        "unit_price": 25.0
+      }
+    ]
+  },
+  {
+    "order_id": "96020",
+    "customer_id": "CUST-10452",
+    "account_number": "ACC-10452",
+    "order_date": "2026-07-18",
+    "status": "Cancelled",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 1361.98,
+    "invoice_id": "INV-2026-9620",
+    "purchase_order_number": "PO-10452-920",
+    "shipping_method": "Standard",
+    "expected_delivery_date": null,
+    "actual_delivery_date": null,
+    "shipping_address": {
+      "street": "Industrieweg 12",
+      "postal_code": "3542 AD",
+      "city": "Utrecht",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "SAM-S24U-256",
+        "product_name": "Samsung Galaxy S24 Ultra",
+        "quantity": 1,
+        "unit_price": 1299.0
+      },
+      {
+        "sku": "ACC-USBC-BR",
+        "product_name": "Braided USB-C Cable 1m",
+        "quantity": 1,
+        "unit_price": 22.99
+      },
+      {
+        "sku": "ACC-CASE-CLR",
+        "product_name": "Clear Protective Case",
+        "quantity": 1,
+        "unit_price": 24.99
+      },
+      {
+        "sku": "ESIM-5GB-30",
+        "product_name": "eSIM Activation - 5GB/30 days",
+        "quantity": 1,
+        "unit_price": 15.0
+      }
+    ]
+  },
+  {
+    "order_id": "96021",
+    "customer_id": "CUST-88210",
+    "account_number": "ACC-88210",
+    "order_date": "2026-08-01",
+    "status": "In Transit",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 908.98,
+    "invoice_id": "INV-2026-9621",
+    "purchase_order_number": "PO-88210-921",
+    "shipping_method": "Standard",
+    "expected_delivery_date": "2026-08-05",
+    "actual_delivery_date": null,
+    "shipping_address": {
+      "street": "Havenstraat 44",
+      "postal_code": "3011 TB",
+      "city": "Rotterdam",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "SAM-S24-128",
+        "product_name": "Samsung Galaxy S24",
+        "quantity": 1,
+        "unit_price": 799.0
+      },
+      {
+        "sku": "ACC-USBC-2M",
+        "product_name": "USB-C to USB-C Cable 2m",
+        "quantity": 1,
+        "unit_price": 24.99
+      },
+      {
+        "sku": "ACC-CASE-LEA",
+        "product_name": "Leather Wallet Case",
+        "quantity": 1,
+        "unit_price": 49.99
+      },
+      {
+        "sku": "ESIM-20GB-60",
+        "product_name": "eSIM Activation - 20GB/60 days",
+        "quantity": 1,
+        "unit_price": 35.0
+      }
+    ]
+  },
+  {
+    "order_id": "96022",
+    "customer_id": "CUST-20311",
+    "account_number": "ACC-20311",
+    "order_date": "2026-03-01",
+    "status": "Delivered",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 1096.98,
+    "invoice_id": "INV-2026-9622",
+    "purchase_order_number": "PO-20311-922",
+    "shipping_method": "Standard",
+    "expected_delivery_date": "2026-03-04",
+    "actual_delivery_date": "2026-03-03",
+    "shipping_address": {
+      "street": "Zwartewaterallee 9",
+      "postal_code": "8013 DK",
+      "city": "Zwolle",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "SAM-S24P-256",
+        "product_name": "Samsung Galaxy S24+",
+        "quantity": 1,
+        "unit_price": 999.0
+      },
+      {
+        "sku": "ACC-USBC-BR",
+        "product_name": "Braided USB-C Cable 1m",
+        "quantity": 1,
+        "unit_price": 22.99
+      },
+      {
+        "sku": "ACC-CASE-RUG",
+        "product_name": "Rugged Armor Case",
+        "quantity": 1,
+        "unit_price": 39.99
+      },
+      {
+        "sku": "ESIM-20GB-60",
+        "product_name": "eSIM Activation - 20GB/60 days",
+        "quantity": 1,
+        "unit_price": 35.0
+      }
+    ]
+  },
+  {
+    "order_id": "96023",
+    "customer_id": "CUST-30587",
+    "account_number": "ACC-30587",
+    "order_date": "2026-08-07",
+    "status": "Cancelled",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 1268.98,
+    "invoice_id": "INV-2026-9623",
+    "purchase_order_number": "PO-30587-923",
+    "shipping_method": "Standard",
+    "expected_delivery_date": null,
+    "actual_delivery_date": null,
+    "shipping_address": {
+      "street": "Strijp-S 17",
+      "postal_code": "5617 AB",
+      "city": "Eindhoven",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "APL-IP16PR-128",
+        "product_name": "iPhone 16 Pro",
+        "quantity": 1,
+        "unit_price": 1199.0
+      },
+      {
+        "sku": "ACC-USBC-1M",
+        "product_name": "USB-C to USB-C Cable 1m",
+        "quantity": 1,
+        "unit_price": 19.99
+      },
+      {
+        "sku": "ACC-CASE-MAG",
+        "product_name": "MagSafe Compatible Case",
+        "quantity": 1,
+        "unit_price": 34.99
+      },
+      {
+        "sku": "ESIM-5GB-30",
+        "product_name": "eSIM Activation - 5GB/30 days",
+        "quantity": 1,
+        "unit_price": 15.0
+      }
+    ]
+  },
+  {
+    "order_id": "96024",
+    "customer_id": "CUST-41920",
+    "account_number": "ACC-41920",
+    "order_date": "2025-03-14",
+    "status": "Delivered",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 1358.98,
+    "invoice_id": "INV-2026-9624",
+    "purchase_order_number": "PO-41920-924",
+    "shipping_method": "Standard",
+    "expected_delivery_date": "2025-03-19",
+    "actual_delivery_date": "2025-03-19",
+    "shipping_address": {
+      "street": "Rijnsburgerweg 88",
+      "postal_code": "2333 AA",
+      "city": "Leiden",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "APL-IP18PR-128",
+        "product_name": "iPhone 18 Pro",
+        "quantity": 1,
+        "unit_price": 1299.0
+      },
+      {
+        "sku": "ACC-USBC-1M",
+        "product_name": "USB-C to USB-C Cable 1m",
+        "quantity": 1,
+        "unit_price": 19.99
+      },
+      {
+        "sku": "ACC-CASE-CLR",
+        "product_name": "Clear Protective Case",
+        "quantity": 1,
+        "unit_price": 24.99
+      },
+      {
+        "sku": "ESIM-5GB-30",
+        "product_name": "eSIM Activation - 5GB/30 days",
+        "quantity": 1,
+        "unit_price": 15.0
+      }
+    ]
+  },
+  {
+    "order_id": "96025",
+    "customer_id": "CUST-52044",
+    "account_number": "ACC-52044",
+    "order_date": "2025-09-12",
+    "status": "Return Requested",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 1101.98,
+    "invoice_id": "INV-2026-9625",
+    "purchase_order_number": "PO-52044-925",
+    "shipping_method": "Standard",
+    "expected_delivery_date": "2025-09-15",
+    "actual_delivery_date": null,
+    "shipping_address": {
+      "street": "Europaweg 130",
+      "postal_code": "9723 AT",
+      "city": "Groningen",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "SAM-S23P-256",
+        "product_name": "Samsung Galaxy S23+",
+        "quantity": 1,
+        "unit_price": 999.0
+      },
+      {
+        "sku": "ACC-USBC-BR",
+        "product_name": "Braided USB-C Cable 1m",
+        "quantity": 1,
+        "unit_price": 22.99
+      },
+      {
+        "sku": "ACC-CASE-MAG",
+        "product_name": "MagSafe Compatible Case",
+        "quantity": 1,
+        "unit_price": 34.99
+      },
+      {
+        "sku": "ESIM-UNL-30",
+        "product_name": "eSIM Activation - Unlimited/30 days",
+        "quantity": 1,
+        "unit_price": 45.0
+      }
+    ]
+  },
+  {
+    "order_id": "96026",
+    "customer_id": "CUST-63318",
+    "account_number": "ACC-63318",
+    "order_date": "2025-08-12",
+    "status": "Backordered",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 1123.98,
+    "invoice_id": "INV-2026-9626",
+    "purchase_order_number": "PO-63318-926",
+    "shipping_method": "Express",
+    "expected_delivery_date": "2025-08-21",
+    "actual_delivery_date": null,
+    "shipping_address": {
+      "street": "Laan van Meerdervoort 52",
+      "postal_code": "2517 AM",
+      "city": "Den Haag",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "GOO-P8P-128",
+        "product_name": "Google Pixel 8 Pro",
+        "quantity": 1,
+        "unit_price": 999.0
+      },
+      {
+        "sku": "ACC-USBC-FC",
+        "product_name": "USB-C Fast Charge Cable 1.5m",
+        "quantity": 1,
+        "unit_price": 29.99
+      },
+      {
+        "sku": "ACC-CASE-LEA",
+        "product_name": "Leather Wallet Case",
+        "quantity": 1,
+        "unit_price": 49.99
+      },
+      {
+        "sku": "ESIM-UNL-30",
+        "product_name": "eSIM Activation - Unlimited/30 days",
+        "quantity": 1,
+        "unit_price": 45.0
+      }
+    ]
+  },
+  {
+    "order_id": "96027",
+    "customer_id": "CUST-74105",
+    "account_number": "ACC-74105",
+    "order_date": "2025-03-30",
+    "status": "Delivered",
+    "priority": "High",
+    "currency": "EUR",
+    "total_amount": 1298.98,
+    "invoice_id": "INV-2026-9627",
+    "purchase_order_number": "PO-74105-927",
+    "shipping_method": "Standard",
+    "expected_delivery_date": "2025-04-03",
+    "actual_delivery_date": "2025-04-01",
+    "shipping_address": {
+      "street": "Ginnekenweg 21",
+      "postal_code": "4818 JA",
+      "city": "Breda",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "APL-IP16PR-128",
+        "product_name": "iPhone 16 Pro",
+        "quantity": 1,
+        "unit_price": 1199.0
+      },
+      {
+        "sku": "ACC-USBC-FC",
+        "product_name": "USB-C Fast Charge Cable 1.5m",
+        "quantity": 1,
+        "unit_price": 29.99
+      },
+      {
+        "sku": "ACC-CASE-CLR",
+        "product_name": "Clear Protective Case",
+        "quantity": 1,
+        "unit_price": 24.99
+      },
+      {
+        "sku": "ESIM-UNL-30",
+        "product_name": "eSIM Activation - Unlimited/30 days",
+        "quantity": 1,
+        "unit_price": 45.0
+      }
+    ]
+  },
+  {
+    "order_id": "96028",
+    "customer_id": "CUST-85276",
+    "account_number": "ACC-85276",
+    "order_date": "2025-09-22",
+    "status": "Backordered",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 1478.98,
+    "invoice_id": "INV-2026-9628",
+    "purchase_order_number": "PO-85276-928",
+    "shipping_method": "Standard",
+    "expected_delivery_date": "2025-10-02",
+    "actual_delivery_date": null,
+    "shipping_address": {
+      "street": "Venrayseweg 5",
+      "postal_code": "5928 NZ",
+      "city": "Venlo",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "SAM-S26U-256",
+        "product_name": "Samsung Galaxy S26 Ultra",
+        "quantity": 1,
+        "unit_price": 1399.0
+      },
+      {
+        "sku": "ACC-USBC-FC",
+        "product_name": "USB-C Fast Charge Cable 1.5m",
+        "quantity": 1,
+        "unit_price": 29.99
+      },
+      {
+        "sku": "ACC-CASE-MAG",
+        "product_name": "MagSafe Compatible Case",
+        "quantity": 1,
+        "unit_price": 34.99
+      },
+      {
+        "sku": "ESIM-5GB-30",
+        "product_name": "eSIM Activation - 5GB/30 days",
+        "quantity": 1,
+        "unit_price": 15.0
+      }
+    ]
+  },
+  {
+    "order_id": "96029",
+    "customer_id": "CUST-96430",
+    "account_number": "ACC-96430",
+    "order_date": "2026-08-05",
+    "status": "Delivered",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 1308.98,
+    "invoice_id": "INV-2026-9629",
+    "purchase_order_number": "PO-96430-929",
+    "shipping_method": "Standard",
+    "expected_delivery_date": "2026-08-12",
+    "actual_delivery_date": "2026-08-12",
+    "shipping_address": {
+      "street": "Veluwelaan 3",
+      "postal_code": "7311 AB",
+      "city": "Apeldoorn",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "SAM-S23U-256",
+        "product_name": "Samsung Galaxy S23 Ultra",
+        "quantity": 1,
+        "unit_price": 1199.0
+      },
+      {
+        "sku": "ACC-USBC-2M",
+        "product_name": "USB-C to USB-C Cable 2m",
+        "quantity": 1,
+        "unit_price": 24.99
+      },
+      {
+        "sku": "ACC-CASE-RUG",
+        "product_name": "Rugged Armor Case",
+        "quantity": 1,
+        "unit_price": 39.99
+      },
+      {
+        "sku": "ESIM-UNL-30",
+        "product_name": "eSIM Activation - Unlimited/30 days",
+        "quantity": 1,
+        "unit_price": 45.0
+      }
+    ]
+  },
+  {
+    "order_id": "96030",
+    "customer_id": "CUST-10452",
+    "account_number": "ACC-10452",
+    "order_date": "2026-01-01",
+    "status": "Delivered",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 3230.94,
+    "invoice_id": "INV-2026-9630",
+    "purchase_order_number": "PO-10452-930",
+    "shipping_method": "Standard",
+    "expected_delivery_date": "2026-01-08",
+    "actual_delivery_date": "2026-01-08",
+    "shipping_address": {
+      "street": "Industrieweg 12",
+      "postal_code": "3542 AD",
+      "city": "Utrecht",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "SAM-S23P-256",
+        "product_name": "Samsung Galaxy S23+",
+        "quantity": 3,
+        "unit_price": 999.0
+      },
+      {
+        "sku": "ACC-USBC-BR",
+        "product_name": "Braided USB-C Cable 1m",
+        "quantity": 3,
+        "unit_price": 22.99
+      },
+      {
+        "sku": "ACC-CASE-RUG",
+        "product_name": "Rugged Armor Case",
+        "quantity": 3,
+        "unit_price": 39.99
+      },
+      {
+        "sku": "ESIM-5GB-30",
+        "product_name": "eSIM Activation - 5GB/30 days",
+        "quantity": 3,
+        "unit_price": 15.0
+      }
+    ]
+  },
+  {
+    "order_id": "96031",
+    "customer_id": "CUST-88210",
+    "account_number": "ACC-88210",
+    "order_date": "2026-10-29",
+    "status": "Delivered",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 973.98,
+    "invoice_id": "INV-2026-9631",
+    "purchase_order_number": "PO-88210-931",
+    "shipping_method": "Standard",
+    "expected_delivery_date": "2026-11-07",
+    "actual_delivery_date": "2026-11-05",
+    "shipping_address": {
+      "street": "Havenstraat 44",
+      "postal_code": "3011 TB",
+      "city": "Rotterdam",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "APL-IP15-128",
+        "product_name": "iPhone 15",
+        "quantity": 1,
+        "unit_price": 899.0
+      },
+      {
+        "sku": "ACC-USBC-1M",
+        "product_name": "USB-C to USB-C Cable 1m",
+        "quantity": 1,
+        "unit_price": 19.99
+      },
+      {
+        "sku": "ACC-CASE-SIL",
+        "product_name": "Silicone Phone Case",
+        "quantity": 1,
+        "unit_price": 29.99
+      },
+      {
+        "sku": "ESIM-10GB-30",
+        "product_name": "eSIM Activation - 10GB/30 days",
+        "quantity": 1,
+        "unit_price": 25.0
+      }
+    ]
+  },
+  {
+    "order_id": "96032",
+    "customer_id": "CUST-20311",
+    "account_number": "ACC-20311",
+    "order_date": "2026-01-28",
+    "status": "Processing",
+    "priority": "High",
+    "currency": "EUR",
+    "total_amount": 1103.98,
+    "invoice_id": "INV-2026-9632",
+    "purchase_order_number": "PO-20311-932",
+    "shipping_method": "Standard",
+    "expected_delivery_date": "2026-01-31",
+    "actual_delivery_date": null,
+    "shipping_address": {
+      "street": "Zwartewaterallee 9",
+      "postal_code": "8013 DK",
+      "city": "Zwolle",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "GOO-P9P-128",
+        "product_name": "Google Pixel 9 Pro",
+        "quantity": 1,
+        "unit_price": 999.0
+      },
+      {
+        "sku": "ACC-USBC-FC",
+        "product_name": "USB-C Fast Charge Cable 1.5m",
+        "quantity": 1,
+        "unit_price": 29.99
+      },
+      {
+        "sku": "ACC-CASE-SIL",
+        "product_name": "Silicone Phone Case",
+        "quantity": 1,
+        "unit_price": 29.99
+      },
+      {
+        "sku": "ESIM-UNL-30",
+        "product_name": "eSIM Activation - Unlimited/30 days",
+        "quantity": 1,
+        "unit_price": 45.0
+      }
+    ]
+  },
+  {
+    "order_id": "96033",
+    "customer_id": "CUST-30587",
+    "account_number": "ACC-30587",
+    "order_date": "2025-09-27",
+    "status": "In Transit",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 3535.92,
+    "invoice_id": "INV-2026-9633",
+    "purchase_order_number": "PO-30587-933",
+    "shipping_method": "Standard",
+    "expected_delivery_date": "2025-10-02",
+    "actual_delivery_date": null,
+    "shipping_address": {
+      "street": "Strijp-S 17",
+      "postal_code": "5617 AB",
+      "city": "Eindhoven",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "SAM-S24-128",
+        "product_name": "Samsung Galaxy S24",
+        "quantity": 4,
+        "unit_price": 799.0
+      },
+      {
+        "sku": "ACC-USBC-2M",
+        "product_name": "USB-C to USB-C Cable 2m",
+        "quantity": 4,
+        "unit_price": 24.99
+      },
+      {
+        "sku": "ACC-CASE-CLR",
+        "product_name": "Clear Protective Case",
+        "quantity": 4,
+        "unit_price": 24.99
+      },
+      {
+        "sku": "ESIM-20GB-60",
+        "product_name": "eSIM Activation - 20GB/60 days",
+        "quantity": 4,
+        "unit_price": 35.0
+      }
+    ]
+  },
+  {
+    "order_id": "96034",
+    "customer_id": "CUST-41920",
+    "account_number": "ACC-41920",
+    "order_date": "2026-03-12",
+    "status": "Delivered",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 1271.98,
+    "invoice_id": "INV-2026-9634",
+    "purchase_order_number": "PO-41920-934",
+    "shipping_method": "Standard",
+    "expected_delivery_date": "2026-03-16",
+    "actual_delivery_date": "2026-03-15",
+    "shipping_address": {
+      "street": "Rijnsburgerweg 88",
+      "postal_code": "2333 AA",
+      "city": "Leiden",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "APL-IP15PR-128",
+        "product_name": "iPhone 15 Pro",
+        "quantity": 1,
+        "unit_price": 1199.0
+      },
+      {
+        "sku": "ACC-USBC-BR",
+        "product_name": "Braided USB-C Cable 1m",
+        "quantity": 1,
+        "unit_price": 22.99
+      },
+      {
+        "sku": "ACC-CASE-CLR",
+        "product_name": "Clear Protective Case",
+        "quantity": 1,
+        "unit_price": 24.99
+      },
+      {
+        "sku": "ESIM-10GB-30",
+        "product_name": "eSIM Activation - 10GB/30 days",
+        "quantity": 1,
+        "unit_price": 25.0
+      }
+    ]
+  },
+  {
+    "order_id": "96035",
+    "customer_id": "CUST-52044",
+    "account_number": "ACC-52044",
+    "order_date": "2026-05-01",
+    "status": "Backordered",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 1118.98,
+    "invoice_id": "INV-2026-9635",
+    "purchase_order_number": "PO-52044-935",
+    "shipping_method": "Standard",
+    "expected_delivery_date": "2026-05-07",
+    "actual_delivery_date": null,
+    "shipping_address": {
+      "street": "Europaweg 130",
+      "postal_code": "9723 AT",
+      "city": "Groningen",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "APL-IP15P-128",
+        "product_name": "iPhone 15 Plus",
+        "quantity": 1,
+        "unit_price": 999.0
+      },
+      {
+        "sku": "ACC-USBC-2M",
+        "product_name": "USB-C to USB-C Cable 2m",
+        "quantity": 1,
+        "unit_price": 24.99
+      },
+      {
+        "sku": "ACC-CASE-LEA",
+        "product_name": "Leather Wallet Case",
+        "quantity": 1,
+        "unit_price": 49.99
+      },
+      {
+        "sku": "ESIM-UNL-30",
+        "product_name": "eSIM Activation - Unlimited/30 days",
+        "quantity": 1,
+        "unit_price": 45.0
+      }
+    ]
+  },
+  {
+    "order_id": "96036",
+    "customer_id": "CUST-63318",
+    "account_number": "ACC-63318",
+    "order_date": "2025-03-27",
+    "status": "Delivered",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 3994.9,
+    "invoice_id": "INV-2026-9636",
+    "purchase_order_number": "PO-63318-936",
+    "shipping_method": "Standard",
+    "expected_delivery_date": "2025-04-04",
+    "actual_delivery_date": "2025-04-04",
+    "shipping_address": {
+      "street": "Laan van Meerdervoort 52",
+      "postal_code": "2517 AM",
+      "city": "Den Haag",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "GOO-P8-128",
+        "product_name": "Google Pixel 8",
+        "quantity": 5,
+        "unit_price": 699.0
+      },
+      {
+        "sku": "ACC-USBC-FC",
+        "product_name": "USB-C Fast Charge Cable 1.5m",
+        "quantity": 5,
+        "unit_price": 29.99
+      },
+      {
+        "sku": "ACC-CASE-CLR",
+        "product_name": "Clear Protective Case",
+        "quantity": 5,
+        "unit_price": 24.99
+      },
+      {
+        "sku": "ESIM-UNL-30",
+        "product_name": "eSIM Activation - Unlimited/30 days",
+        "quantity": 5,
+        "unit_price": 45.0
+      }
+    ]
+  },
+  {
+    "order_id": "96037",
+    "customer_id": "CUST-74105",
+    "account_number": "ACC-74105",
+    "order_date": "2026-01-03",
+    "status": "Backordered",
+    "priority": "High",
+    "currency": "EUR",
+    "total_amount": 3281.94,
+    "invoice_id": "INV-2026-9637",
+    "purchase_order_number": "PO-74105-937",
+    "shipping_method": "Standard",
+    "expected_delivery_date": "2026-01-12",
+    "actual_delivery_date": null,
+    "shipping_address": {
+      "street": "Ginnekenweg 21",
+      "postal_code": "4818 JA",
+      "city": "Breda",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "APL-IP16P-128",
+        "product_name": "iPhone 16 Plus",
+        "quantity": 3,
+        "unit_price": 999.0
+      },
+      {
+        "sku": "ACC-USBC-FC",
+        "product_name": "USB-C Fast Charge Cable 1.5m",
+        "quantity": 3,
+        "unit_price": 29.99
+      },
+      {
+        "sku": "ACC-CASE-SIL",
+        "product_name": "Silicone Phone Case",
+        "quantity": 3,
+        "unit_price": 29.99
+      },
+      {
+        "sku": "ESIM-20GB-60",
+        "product_name": "eSIM Activation - 20GB/60 days",
+        "quantity": 3,
+        "unit_price": 35.0
+      }
+    ]
+  },
+  {
+    "order_id": "96038",
+    "customer_id": "CUST-85276",
+    "account_number": "ACC-85276",
+    "order_date": "2026-01-22",
+    "status": "Return Requested",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 808.98,
+    "invoice_id": "INV-2026-9638",
+    "purchase_order_number": "PO-85276-938",
+    "shipping_method": "Express",
+    "expected_delivery_date": "2026-01-30",
+    "actual_delivery_date": null,
+    "shipping_address": {
+      "street": "Venrayseweg 5",
+      "postal_code": "5928 NZ",
+      "city": "Venlo",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "GOO-P8-128",
+        "product_name": "Google Pixel 8",
+        "quantity": 1,
+        "unit_price": 699.0
+      },
+      {
+        "sku": "ACC-USBC-FC",
+        "product_name": "USB-C Fast Charge Cable 1.5m",
+        "quantity": 1,
+        "unit_price": 29.99
+      },
+      {
+        "sku": "ACC-CASE-MAG",
+        "product_name": "MagSafe Compatible Case",
+        "quantity": 1,
+        "unit_price": 34.99
+      },
+      {
+        "sku": "ESIM-UNL-30",
+        "product_name": "eSIM Activation - Unlimited/30 days",
+        "quantity": 1,
+        "unit_price": 45.0
+      }
+    ]
+  },
+  {
+    "order_id": "96039",
+    "customer_id": "CUST-96430",
+    "account_number": "ACC-96430",
+    "order_date": "2025-12-15",
+    "status": "Return Requested",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 941.98,
+    "invoice_id": "INV-2026-9639",
+    "purchase_order_number": "PO-96430-939",
+    "shipping_method": "Standard",
+    "expected_delivery_date": "2025-12-21",
+    "actual_delivery_date": null,
+    "shipping_address": {
+      "street": "Veluwelaan 3",
+      "postal_code": "7311 AB",
+      "city": "Apeldoorn",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "SAM-S25-128",
+        "product_name": "Samsung Galaxy S25",
+        "quantity": 1,
+        "unit_price": 849.0
+      },
+      {
+        "sku": "ACC-USBC-BR",
+        "product_name": "Braided USB-C Cable 1m",
+        "quantity": 1,
+        "unit_price": 22.99
+      },
+      {
+        "sku": "ACC-CASE-CLR",
+        "product_name": "Clear Protective Case",
+        "quantity": 1,
+        "unit_price": 24.99
+      },
+      {
+        "sku": "ESIM-UNL-30",
+        "product_name": "eSIM Activation - Unlimited/30 days",
+        "quantity": 1,
+        "unit_price": 45.0
+      }
+    ]
+  },
+  {
+    "order_id": "96040",
+    "customer_id": "CUST-10452",
+    "account_number": "ACC-10452",
+    "order_date": "2025-01-15",
+    "status": "Delivered",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 1206.98,
+    "invoice_id": "INV-2026-9640",
+    "purchase_order_number": "PO-10452-940",
+    "shipping_method": "Standard",
+    "expected_delivery_date": "2025-01-24",
+    "actual_delivery_date": "2025-01-22",
+    "shipping_address": {
+      "street": "Industrieweg 12",
+      "postal_code": "3542 AD",
+      "city": "Utrecht",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "GOO-P9PXL-256",
+        "product_name": "Google Pixel 9 Pro XL",
+        "quantity": 1,
+        "unit_price": 1099.0
+      },
+      {
+        "sku": "ACC-USBC-BR",
+        "product_name": "Braided USB-C Cable 1m",
+        "quantity": 1,
+        "unit_price": 22.99
+      },
+      {
+        "sku": "ACC-CASE-LEA",
+        "product_name": "Leather Wallet Case",
+        "quantity": 1,
+        "unit_price": 49.99
+      },
+      {
+        "sku": "ESIM-20GB-60",
+        "product_name": "eSIM Activation - 20GB/60 days",
+        "quantity": 1,
+        "unit_price": 35.0
+      }
+    ]
+  },
+  {
+    "order_id": "96041",
+    "customer_id": "CUST-88210",
+    "account_number": "ACC-88210",
+    "order_date": "2026-06-22",
+    "status": "Cancelled",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 1383.98,
+    "invoice_id": "INV-2026-9641",
+    "purchase_order_number": "PO-88210-941",
+    "shipping_method": "Standard",
+    "expected_delivery_date": null,
+    "actual_delivery_date": null,
+    "shipping_address": {
+      "street": "Havenstraat 44",
+      "postal_code": "3011 TB",
+      "city": "Rotterdam",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "APL-IP18PR-128",
+        "product_name": "iPhone 18 Pro",
+        "quantity": 1,
+        "unit_price": 1299.0
+      },
+      {
+        "sku": "ACC-USBC-FC",
+        "product_name": "USB-C Fast Charge Cable 1.5m",
+        "quantity": 1,
+        "unit_price": 29.99
+      },
+      {
+        "sku": "ACC-CASE-SIL",
+        "product_name": "Silicone Phone Case",
+        "quantity": 1,
+        "unit_price": 29.99
+      },
+      {
+        "sku": "ESIM-10GB-30",
+        "product_name": "eSIM Activation - 10GB/30 days",
+        "quantity": 1,
+        "unit_price": 25.0
+      }
+    ]
+  },
+  {
+    "order_id": "96042",
+    "customer_id": "CUST-20311",
+    "account_number": "ACC-20311",
+    "order_date": "2025-09-02",
+    "status": "Delivered",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 1153.98,
+    "invoice_id": "INV-2026-9642",
+    "purchase_order_number": "PO-20311-942",
+    "shipping_method": "Standard",
+    "expected_delivery_date": "2025-09-05",
+    "actual_delivery_date": "2025-09-05",
+    "shipping_address": {
+      "street": "Zwartewaterallee 9",
+      "postal_code": "8013 DK",
+      "city": "Zwolle",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "GOO-P10P-128",
+        "product_name": "Google Pixel 10 Pro",
+        "quantity": 1,
+        "unit_price": 1049.0
+      },
+      {
+        "sku": "ACC-USBC-1M",
+        "product_name": "USB-C to USB-C Cable 1m",
+        "quantity": 1,
+        "unit_price": 19.99
+      },
+      {
+        "sku": "ACC-CASE-LEA",
+        "product_name": "Leather Wallet Case",
+        "quantity": 1,
+        "unit_price": 49.99
+      },
+      {
+        "sku": "ESIM-20GB-60",
+        "product_name": "eSIM Activation - 20GB/60 days",
+        "quantity": 1,
+        "unit_price": 35.0
+      }
+    ]
+  },
+  {
+    "order_id": "96043",
+    "customer_id": "CUST-30587",
+    "account_number": "ACC-30587",
+    "order_date": "2026-08-27",
+    "status": "Delivered",
+    "priority": "High",
+    "currency": "EUR",
+    "total_amount": 1883.98,
+    "invoice_id": "INV-2026-9643",
+    "purchase_order_number": "PO-30587-943",
+    "shipping_method": "Standard",
+    "expected_delivery_date": "2026-09-05",
+    "actual_delivery_date": "2026-09-05",
+    "shipping_address": {
+      "street": "Strijp-S 17",
+      "postal_code": "5617 AB",
+      "city": "Eindhoven",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "SAM-ZF5-256",
+        "product_name": "Samsung Galaxy Z Fold5",
+        "quantity": 1,
+        "unit_price": 1799.0
+      },
+      {
+        "sku": "ACC-USBC-1M",
+        "product_name": "USB-C to USB-C Cable 1m",
+        "quantity": 1,
+        "unit_price": 19.99
+      },
+      {
+        "sku": "ACC-CASE-SIL",
+        "product_name": "Silicone Phone Case",
+        "quantity": 1,
+        "unit_price": 29.99
+      },
+      {
+        "sku": "ESIM-20GB-60",
+        "product_name": "eSIM Activation - 20GB/60 days",
+        "quantity": 1,
+        "unit_price": 35.0
+      }
+    ]
+  },
+  {
+    "order_id": "96044",
+    "customer_id": "CUST-41920",
+    "account_number": "ACC-41920",
+    "order_date": "2026-06-29",
+    "status": "Cancelled",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 968.98,
+    "invoice_id": "INV-2026-9644",
+    "purchase_order_number": "PO-41920-944",
+    "shipping_method": "Standard",
+    "expected_delivery_date": null,
+    "actual_delivery_date": null,
+    "shipping_address": {
+      "street": "Rijnsburgerweg 88",
+      "postal_code": "2333 AA",
+      "city": "Leiden",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "GOO-P10-128",
+        "product_name": "Google Pixel 10",
+        "quantity": 1,
+        "unit_price": 849.0
+      },
+      {
+        "sku": "ACC-USBC-2M",
+        "product_name": "USB-C to USB-C Cable 2m",
+        "quantity": 1,
+        "unit_price": 24.99
+      },
+      {
+        "sku": "ACC-CASE-LEA",
+        "product_name": "Leather Wallet Case",
+        "quantity": 1,
+        "unit_price": 49.99
+      },
+      {
+        "sku": "ESIM-UNL-30",
+        "product_name": "eSIM Activation - Unlimited/30 days",
+        "quantity": 1,
+        "unit_price": 45.0
+      }
+    ]
+  },
+  {
+    "order_id": "96045",
+    "customer_id": "CUST-52044",
+    "account_number": "ACC-52044",
+    "order_date": "2026-04-13",
+    "status": "Return Requested",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 1136.98,
+    "invoice_id": "INV-2026-9645",
+    "purchase_order_number": "PO-52044-945",
+    "shipping_method": "Standard",
+    "expected_delivery_date": "2026-04-18",
+    "actual_delivery_date": null,
+    "shipping_address": {
+      "street": "Europaweg 130",
+      "postal_code": "9723 AT",
+      "city": "Groningen",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "GOO-P10P-128",
+        "product_name": "Google Pixel 10 Pro",
+        "quantity": 1,
+        "unit_price": 1049.0
+      },
+      {
+        "sku": "ACC-USBC-BR",
+        "product_name": "Braided USB-C Cable 1m",
+        "quantity": 1,
+        "unit_price": 22.99
+      },
+      {
+        "sku": "ACC-CASE-RUG",
+        "product_name": "Rugged Armor Case",
+        "quantity": 1,
+        "unit_price": 39.99
+      },
+      {
+        "sku": "ESIM-10GB-30",
+        "product_name": "eSIM Activation - 10GB/30 days",
+        "quantity": 1,
+        "unit_price": 25.0
+      }
+    ]
+  },
+  {
+    "order_id": "96046",
+    "customer_id": "CUST-63318",
+    "account_number": "ACC-63318",
+    "order_date": "2025-10-25",
+    "status": "Cancelled",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 898.98,
+    "invoice_id": "INV-2026-9646",
+    "purchase_order_number": "PO-63318-946",
+    "shipping_method": "Express",
+    "expected_delivery_date": null,
+    "actual_delivery_date": null,
+    "shipping_address": {
+      "street": "Laan van Meerdervoort 52",
+      "postal_code": "2517 AM",
+      "city": "Den Haag",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "SAM-S23-128",
+        "product_name": "Samsung Galaxy S23",
+        "quantity": 1,
+        "unit_price": 799.0
+      },
+      {
+        "sku": "ACC-USBC-FC",
+        "product_name": "USB-C Fast Charge Cable 1.5m",
+        "quantity": 1,
+        "unit_price": 29.99
+      },
+      {
+        "sku": "ACC-CASE-CLR",
+        "product_name": "Clear Protective Case",
+        "quantity": 1,
+        "unit_price": 24.99
+      },
+      {
+        "sku": "ESIM-UNL-30",
+        "product_name": "eSIM Activation - Unlimited/30 days",
+        "quantity": 1,
+        "unit_price": 45.0
+      }
+    ]
+  },
+  {
+    "order_id": "96047",
+    "customer_id": "CUST-74105",
+    "account_number": "ACC-74105",
+    "order_date": "2026-07-22",
+    "status": "In Transit",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 1313.98,
+    "invoice_id": "INV-2026-9647",
+    "purchase_order_number": "PO-74105-947",
+    "shipping_method": "Standard",
+    "expected_delivery_date": "2026-07-28",
+    "actual_delivery_date": null,
+    "shipping_address": {
+      "street": "Ginnekenweg 21",
+      "postal_code": "4818 JA",
+      "city": "Breda",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "APL-IP17PR-128",
+        "product_name": "iPhone 17 Pro",
+        "quantity": 1,
+        "unit_price": 1249.0
+      },
+      {
+        "sku": "ACC-USBC-2M",
+        "product_name": "USB-C to USB-C Cable 2m",
+        "quantity": 1,
+        "unit_price": 24.99
+      },
+      {
+        "sku": "ACC-CASE-CLR",
+        "product_name": "Clear Protective Case",
+        "quantity": 1,
+        "unit_price": 24.99
+      },
+      {
+        "sku": "ESIM-5GB-30",
+        "product_name": "eSIM Activation - 5GB/30 days",
+        "quantity": 1,
+        "unit_price": 15.0
+      }
+    ]
+  },
+  {
+    "order_id": "96048",
+    "customer_id": "CUST-85276",
+    "account_number": "ACC-85276",
+    "order_date": "2025-12-19",
+    "status": "Cancelled",
+    "priority": "High",
+    "currency": "EUR",
+    "total_amount": 921.98,
+    "invoice_id": "INV-2026-9648",
+    "purchase_order_number": "PO-85276-948",
+    "shipping_method": "Standard",
+    "expected_delivery_date": null,
+    "actual_delivery_date": null,
+    "shipping_address": {
+      "street": "Venrayseweg 5",
+      "postal_code": "5928 NZ",
+      "city": "Venlo",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "SAM-S25-128",
+        "product_name": "Samsung Galaxy S25",
+        "quantity": 1,
+        "unit_price": 849.0
+      },
+      {
+        "sku": "ACC-USBC-BR",
+        "product_name": "Braided USB-C Cable 1m",
+        "quantity": 1,
+        "unit_price": 22.99
+      },
+      {
+        "sku": "ACC-CASE-MAG",
+        "product_name": "MagSafe Compatible Case",
+        "quantity": 1,
+        "unit_price": 34.99
+      },
+      {
+        "sku": "ESIM-5GB-30",
+        "product_name": "eSIM Activation - 5GB/30 days",
+        "quantity": 1,
+        "unit_price": 15.0
+      }
+    ]
+  },
+  {
+    "order_id": "96049",
+    "customer_id": "CUST-96430",
+    "account_number": "ACC-96430",
+    "order_date": "2026-08-27",
+    "status": "Return Requested",
+    "priority": "High",
+    "currency": "EUR",
+    "total_amount": 1096.98,
+    "invoice_id": "INV-2026-9649",
+    "purchase_order_number": "PO-96430-949",
+    "shipping_method": "Standard",
+    "expected_delivery_date": "2026-09-04",
+    "actual_delivery_date": null,
+    "shipping_address": {
+      "street": "Veluwelaan 3",
+      "postal_code": "7311 AB",
+      "city": "Apeldoorn",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "GOO-P9P-128",
+        "product_name": "Google Pixel 9 Pro",
+        "quantity": 1,
+        "unit_price": 999.0
+      },
+      {
+        "sku": "ACC-USBC-BR",
+        "product_name": "Braided USB-C Cable 1m",
+        "quantity": 1,
+        "unit_price": 22.99
+      },
+      {
+        "sku": "ACC-CASE-LEA",
+        "product_name": "Leather Wallet Case",
+        "quantity": 1,
+        "unit_price": 49.99
+      },
+      {
+        "sku": "ESIM-10GB-30",
+        "product_name": "eSIM Activation - 10GB/30 days",
+        "quantity": 1,
+        "unit_price": 25.0
+      }
+    ]
+  },
+  {
+    "order_id": "96050",
+    "customer_id": "CUST-10452",
+    "account_number": "ACC-10452",
+    "order_date": "2025-10-21",
+    "status": "Return Requested",
+    "priority": "High",
+    "currency": "EUR",
+    "total_amount": 1981.98,
+    "invoice_id": "INV-2026-9650",
+    "purchase_order_number": "PO-10452-950",
+    "shipping_method": "Standard",
+    "expected_delivery_date": "2025-10-30",
+    "actual_delivery_date": null,
+    "shipping_address": {
+      "street": "Industrieweg 12",
+      "postal_code": "3542 AD",
+      "city": "Utrecht",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "SAM-ZF6-256",
+        "product_name": "Samsung Galaxy Z Fold6",
+        "quantity": 1,
+        "unit_price": 1899.0
+      },
+      {
+        "sku": "ACC-USBC-BR",
+        "product_name": "Braided USB-C Cable 1m",
+        "quantity": 1,
+        "unit_price": 22.99
+      },
+      {
+        "sku": "ACC-CASE-CLR",
+        "product_name": "Clear Protective Case",
+        "quantity": 1,
+        "unit_price": 24.99
+      },
+      {
+        "sku": "ESIM-20GB-60",
+        "product_name": "eSIM Activation - 20GB/60 days",
+        "quantity": 1,
+        "unit_price": 35.0
+      }
+    ]
+  },
+  {
+    "order_id": "96051",
+    "customer_id": "CUST-88210",
+    "account_number": "ACC-88210",
+    "order_date": "2026-10-14",
+    "status": "Delivered",
+    "priority": "High",
+    "currency": "EUR",
+    "total_amount": 5744.9,
+    "invoice_id": "INV-2026-9651",
+    "purchase_order_number": "PO-88210-951",
+    "shipping_method": "Standard",
+    "expected_delivery_date": "2026-10-18",
+    "actual_delivery_date": "2026-10-16",
+    "shipping_address": {
+      "street": "Havenstraat 44",
+      "postal_code": "3011 TB",
+      "city": "Rotterdam",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "SAM-S25P-256",
+        "product_name": "Samsung Galaxy S25+",
+        "quantity": 5,
+        "unit_price": 1049.0
+      },
+      {
+        "sku": "ACC-USBC-2M",
+        "product_name": "USB-C to USB-C Cable 2m",
+        "quantity": 5,
+        "unit_price": 24.99
+      },
+      {
+        "sku": "ACC-CASE-LEA",
+        "product_name": "Leather Wallet Case",
+        "quantity": 5,
+        "unit_price": 49.99
+      },
+      {
+        "sku": "ESIM-10GB-30",
+        "product_name": "eSIM Activation - 10GB/30 days",
+        "quantity": 5,
+        "unit_price": 25.0
+      }
+    ]
+  },
+  {
+    "order_id": "96052",
+    "customer_id": "CUST-20311",
+    "account_number": "ACC-20311",
+    "order_date": "2025-12-16",
+    "status": "Delivered",
+    "priority": "High",
+    "currency": "EUR",
+    "total_amount": 1376.98,
+    "invoice_id": "INV-2026-9652",
+    "purchase_order_number": "PO-20311-952",
+    "shipping_method": "Express",
+    "expected_delivery_date": "2025-12-24",
+    "actual_delivery_date": "2025-12-23",
+    "shipping_address": {
+      "street": "Zwartewaterallee 9",
+      "postal_code": "8013 DK",
+      "city": "Zwolle",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "SAM-S24U-256",
+        "product_name": "Samsung Galaxy S24 Ultra",
+        "quantity": 1,
+        "unit_price": 1299.0
+      },
+      {
+        "sku": "ACC-USBC-BR",
+        "product_name": "Braided USB-C Cable 1m",
+        "quantity": 1,
+        "unit_price": 22.99
+      },
+      {
+        "sku": "ACC-CASE-RUG",
+        "product_name": "Rugged Armor Case",
+        "quantity": 1,
+        "unit_price": 39.99
+      },
+      {
+        "sku": "ESIM-5GB-30",
+        "product_name": "eSIM Activation - 5GB/30 days",
+        "quantity": 1,
+        "unit_price": 15.0
+      }
+    ]
+  },
+  {
+    "order_id": "96053",
+    "customer_id": "CUST-30587",
+    "account_number": "ACC-30587",
+    "order_date": "2026-07-21",
+    "status": "Delivered",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 1268.98,
+    "invoice_id": "INV-2026-9653",
+    "purchase_order_number": "PO-30587-953",
+    "shipping_method": "Standard",
+    "expected_delivery_date": "2026-07-25",
+    "actual_delivery_date": "2026-07-23",
+    "shipping_address": {
+      "street": "Strijp-S 17",
+      "postal_code": "5617 AB",
+      "city": "Eindhoven",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "APL-IP15PR-128",
+        "product_name": "iPhone 15 Pro",
+        "quantity": 1,
+        "unit_price": 1199.0
+      },
+      {
+        "sku": "ACC-USBC-1M",
+        "product_name": "USB-C to USB-C Cable 1m",
+        "quantity": 1,
+        "unit_price": 19.99
+      },
+      {
+        "sku": "ACC-CASE-CLR",
+        "product_name": "Clear Protective Case",
+        "quantity": 1,
+        "unit_price": 24.99
+      },
+      {
+        "sku": "ESIM-10GB-30",
+        "product_name": "eSIM Activation - 10GB/30 days",
+        "quantity": 1,
+        "unit_price": 25.0
+      }
+    ]
+  },
+  {
+    "order_id": "96054",
+    "customer_id": "CUST-41920",
+    "account_number": "ACC-41920",
+    "order_date": "2026-10-13",
+    "status": "Processing",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 818.98,
+    "invoice_id": "INV-2026-9654",
+    "purchase_order_number": "PO-41920-954",
+    "shipping_method": "Standard",
+    "expected_delivery_date": "2026-10-23",
+    "actual_delivery_date": null,
+    "shipping_address": {
+      "street": "Rijnsburgerweg 88",
+      "postal_code": "2333 AA",
+      "city": "Leiden",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "GOO-P8-128",
+        "product_name": "Google Pixel 8",
+        "quantity": 1,
+        "unit_price": 699.0
+      },
+      {
+        "sku": "ACC-USBC-2M",
+        "product_name": "USB-C to USB-C Cable 2m",
+        "quantity": 1,
+        "unit_price": 24.99
+      },
+      {
+        "sku": "ACC-CASE-LEA",
+        "product_name": "Leather Wallet Case",
+        "quantity": 1,
+        "unit_price": 49.99
+      },
+      {
+        "sku": "ESIM-UNL-30",
+        "product_name": "eSIM Activation - Unlimited/30 days",
+        "quantity": 1,
+        "unit_price": 45.0
+      }
+    ]
+  },
+  {
+    "order_id": "96055",
+    "customer_id": "CUST-52044",
+    "account_number": "ACC-52044",
+    "order_date": "2025-07-05",
+    "status": "In Transit",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 1098.98,
+    "invoice_id": "INV-2026-9655",
+    "purchase_order_number": "PO-52044-955",
+    "shipping_method": "Express",
+    "expected_delivery_date": "2025-07-09",
+    "actual_delivery_date": null,
+    "shipping_address": {
+      "street": "Europaweg 130",
+      "postal_code": "9723 AT",
+      "city": "Groningen",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "APL-IP15P-128",
+        "product_name": "iPhone 15 Plus",
+        "quantity": 1,
+        "unit_price": 999.0
+      },
+      {
+        "sku": "ACC-USBC-FC",
+        "product_name": "USB-C Fast Charge Cable 1.5m",
+        "quantity": 1,
+        "unit_price": 29.99
+      },
+      {
+        "sku": "ACC-CASE-MAG",
+        "product_name": "MagSafe Compatible Case",
+        "quantity": 1,
+        "unit_price": 34.99
+      },
+      {
+        "sku": "ESIM-20GB-60",
+        "product_name": "eSIM Activation - 20GB/60 days",
+        "quantity": 1,
+        "unit_price": 35.0
+      }
+    ]
+  },
+  {
+    "order_id": "96056",
+    "customer_id": "CUST-63318",
+    "account_number": "ACC-63318",
+    "order_date": "2025-08-06",
+    "status": "In Transit",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 1068.98,
+    "invoice_id": "INV-2026-9656",
+    "purchase_order_number": "PO-63318-956",
+    "shipping_method": "Standard",
+    "expected_delivery_date": "2025-08-10",
+    "actual_delivery_date": null,
+    "shipping_address": {
+      "street": "Laan van Meerdervoort 52",
+      "postal_code": "2517 AM",
+      "city": "Den Haag",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "GOO-P9P-128",
+        "product_name": "Google Pixel 9 Pro",
+        "quantity": 1,
+        "unit_price": 999.0
+      },
+      {
+        "sku": "ACC-USBC-1M",
+        "product_name": "USB-C to USB-C Cable 1m",
+        "quantity": 1,
+        "unit_price": 19.99
+      },
+      {
+        "sku": "ACC-CASE-MAG",
+        "product_name": "MagSafe Compatible Case",
+        "quantity": 1,
+        "unit_price": 34.99
+      },
+      {
+        "sku": "ESIM-5GB-30",
+        "product_name": "eSIM Activation - 5GB/30 days",
+        "quantity": 1,
+        "unit_price": 15.0
+      }
+    ]
+  },
+  {
+    "order_id": "96057",
+    "customer_id": "CUST-74105",
+    "account_number": "ACC-74105",
+    "order_date": "2026-03-29",
+    "status": "Backordered",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 936.98,
+    "invoice_id": "INV-2026-9657",
+    "purchase_order_number": "PO-74105-957",
+    "shipping_method": "Express",
+    "expected_delivery_date": "2026-04-01",
+    "actual_delivery_date": null,
+    "shipping_address": {
+      "street": "Ginnekenweg 21",
+      "postal_code": "4818 JA",
+      "city": "Breda",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "SAM-S25-128",
+        "product_name": "Samsung Galaxy S25",
+        "quantity": 1,
+        "unit_price": 849.0
+      },
+      {
+        "sku": "ACC-USBC-BR",
+        "product_name": "Braided USB-C Cable 1m",
+        "quantity": 1,
+        "unit_price": 22.99
+      },
+      {
+        "sku": "ACC-CASE-SIL",
+        "product_name": "Silicone Phone Case",
+        "quantity": 1,
+        "unit_price": 29.99
+      },
+      {
+        "sku": "ESIM-20GB-60",
+        "product_name": "eSIM Activation - 20GB/60 days",
+        "quantity": 1,
+        "unit_price": 35.0
+      }
+    ]
+  },
+  {
+    "order_id": "96058",
+    "customer_id": "CUST-85276",
+    "account_number": "ACC-85276",
+    "order_date": "2026-10-27",
+    "status": "Cancelled",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 998.98,
+    "invoice_id": "INV-2026-9658",
+    "purchase_order_number": "PO-85276-958",
+    "shipping_method": "Standard",
+    "expected_delivery_date": null,
+    "actual_delivery_date": null,
+    "shipping_address": {
+      "street": "Venrayseweg 5",
+      "postal_code": "5928 NZ",
+      "city": "Venlo",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "SAM-S26-128",
+        "product_name": "Samsung Galaxy S26",
+        "quantity": 1,
+        "unit_price": 899.0
+      },
+      {
+        "sku": "ACC-USBC-FC",
+        "product_name": "USB-C Fast Charge Cable 1.5m",
+        "quantity": 1,
+        "unit_price": 29.99
+      },
+      {
+        "sku": "ACC-CASE-MAG",
+        "product_name": "MagSafe Compatible Case",
+        "quantity": 1,
+        "unit_price": 34.99
+      },
+      {
+        "sku": "ESIM-20GB-60",
+        "product_name": "eSIM Activation - 20GB/60 days",
+        "quantity": 1,
+        "unit_price": 35.0
+      }
+    ]
+  },
+  {
+    "order_id": "96059",
+    "customer_id": "CUST-96430",
+    "account_number": "ACC-96430",
+    "order_date": "2026-09-13",
+    "status": "Delivered",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 1458.98,
+    "invoice_id": "INV-2026-9659",
+    "purchase_order_number": "PO-96430-959",
+    "shipping_method": "Standard",
+    "expected_delivery_date": "2026-09-17",
+    "actual_delivery_date": "2026-09-16",
+    "shipping_address": {
+      "street": "Veluwelaan 3",
+      "postal_code": "7311 AB",
+      "city": "Apeldoorn",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "SAM-S25U-256",
+        "product_name": "Samsung Galaxy S25 Ultra",
+        "quantity": 1,
+        "unit_price": 1349.0
+      },
+      {
+        "sku": "ACC-USBC-2M",
+        "product_name": "USB-C to USB-C Cable 2m",
+        "quantity": 1,
+        "unit_price": 24.99
+      },
+      {
+        "sku": "ACC-CASE-LEA",
+        "product_name": "Leather Wallet Case",
+        "quantity": 1,
+        "unit_price": 49.99
+      },
+      {
+        "sku": "ESIM-20GB-60",
+        "product_name": "eSIM Activation - 20GB/60 days",
+        "quantity": 1,
+        "unit_price": 35.0
+      }
+    ]
+  },
+  {
+    "order_id": "96060",
+    "customer_id": "CUST-10452",
+    "account_number": "ACC-10452",
+    "order_date": "2026-06-05",
+    "status": "Backordered",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 1213.98,
+    "invoice_id": "INV-2026-9660",
+    "purchase_order_number": "PO-10452-960",
+    "shipping_method": "Standard",
+    "expected_delivery_date": "2026-06-11",
+    "actual_delivery_date": null,
+    "shipping_address": {
+      "street": "Industrieweg 12",
+      "postal_code": "3542 AD",
+      "city": "Utrecht",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "SAM-ZFL6-256",
+        "product_name": "Samsung Galaxy Z Flip6",
+        "quantity": 1,
+        "unit_price": 1099.0
+      },
+      {
+        "sku": "ACC-USBC-FC",
+        "product_name": "USB-C Fast Charge Cable 1.5m",
+        "quantity": 1,
+        "unit_price": 29.99
+      },
+      {
+        "sku": "ACC-CASE-RUG",
+        "product_name": "Rugged Armor Case",
+        "quantity": 1,
+        "unit_price": 39.99
+      },
+      {
+        "sku": "ESIM-UNL-30",
+        "product_name": "eSIM Activation - Unlimited/30 days",
+        "quantity": 1,
+        "unit_price": 45.0
+      }
+    ]
+  },
+  {
+    "order_id": "96061",
+    "customer_id": "CUST-88210",
+    "account_number": "ACC-88210",
+    "order_date": "2025-10-24",
+    "status": "Delivered",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 931.98,
+    "invoice_id": "INV-2026-9661",
+    "purchase_order_number": "PO-88210-961",
+    "shipping_method": "Standard",
+    "expected_delivery_date": "2025-10-28",
+    "actual_delivery_date": "2025-10-28",
+    "shipping_address": {
+      "street": "Havenstraat 44",
+      "postal_code": "3011 TB",
+      "city": "Rotterdam",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "SAM-S25-128",
+        "product_name": "Samsung Galaxy S25",
+        "quantity": 1,
+        "unit_price": 849.0
+      },
+      {
+        "sku": "ACC-USBC-BR",
+        "product_name": "Braided USB-C Cable 1m",
+        "quantity": 1,
+        "unit_price": 22.99
+      },
+      {
+        "sku": "ACC-CASE-MAG",
+        "product_name": "MagSafe Compatible Case",
+        "quantity": 1,
+        "unit_price": 34.99
+      },
+      {
+        "sku": "ESIM-10GB-30",
+        "product_name": "eSIM Activation - 10GB/30 days",
+        "quantity": 1,
+        "unit_price": 25.0
+      }
+    ]
+  },
+  {
+    "order_id": "96062",
+    "customer_id": "CUST-20311",
+    "account_number": "ACC-20311",
+    "order_date": "2026-11-07",
+    "status": "Cancelled",
+    "priority": "High",
+    "currency": "EUR",
+    "total_amount": 898.98,
+    "invoice_id": "INV-2026-9662",
+    "purchase_order_number": "PO-20311-962",
+    "shipping_method": "Standard",
+    "expected_delivery_date": null,
+    "actual_delivery_date": null,
+    "shipping_address": {
+      "street": "Zwartewaterallee 9",
+      "postal_code": "8013 DK",
+      "city": "Zwolle",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "GOO-P9-128",
+        "product_name": "Google Pixel 9",
+        "quantity": 1,
+        "unit_price": 799.0
+      },
+      {
+        "sku": "ACC-USBC-2M",
+        "product_name": "USB-C to USB-C Cable 2m",
+        "quantity": 1,
+        "unit_price": 24.99
+      },
+      {
+        "sku": "ACC-CASE-LEA",
+        "product_name": "Leather Wallet Case",
+        "quantity": 1,
+        "unit_price": 49.99
+      },
+      {
+        "sku": "ESIM-10GB-30",
+        "product_name": "eSIM Activation - 10GB/30 days",
+        "quantity": 1,
+        "unit_price": 25.0
+      }
+    ]
+  },
+  {
+    "order_id": "96063",
+    "customer_id": "CUST-30587",
+    "account_number": "ACC-30587",
+    "order_date": "2026-09-02",
+    "status": "Backordered",
+    "priority": "High",
+    "currency": "EUR",
+    "total_amount": 1003.98,
+    "invoice_id": "INV-2026-9663",
+    "purchase_order_number": "PO-30587-963",
+    "shipping_method": "Express",
+    "expected_delivery_date": "2026-09-11",
+    "actual_delivery_date": null,
+    "shipping_address": {
+      "street": "Strijp-S 17",
+      "postal_code": "5617 AB",
+      "city": "Eindhoven",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "GOO-P11-128",
+        "product_name": "Google Pixel 11",
+        "quantity": 1,
+        "unit_price": 899.0
+      },
+      {
+        "sku": "ACC-USBC-FC",
+        "product_name": "USB-C Fast Charge Cable 1.5m",
+        "quantity": 1,
+        "unit_price": 29.99
+      },
+      {
+        "sku": "ACC-CASE-RUG",
+        "product_name": "Rugged Armor Case",
+        "quantity": 1,
+        "unit_price": 39.99
+      },
+      {
+        "sku": "ESIM-20GB-60",
+        "product_name": "eSIM Activation - 20GB/60 days",
+        "quantity": 1,
+        "unit_price": 35.0
+      }
+    ]
+  },
+  {
+    "order_id": "96064",
+    "customer_id": "CUST-41920",
+    "account_number": "ACC-41920",
+    "order_date": "2025-09-29",
+    "status": "Delivered",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 1473.98,
+    "invoice_id": "INV-2026-9664",
+    "purchase_order_number": "PO-41920-964",
+    "shipping_method": "Standard",
+    "expected_delivery_date": "2025-10-07",
+    "actual_delivery_date": "2025-10-07",
+    "shipping_address": {
+      "street": "Rijnsburgerweg 88",
+      "postal_code": "2333 AA",
+      "city": "Leiden",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "SAM-S26U-256",
+        "product_name": "Samsung Galaxy S26 Ultra",
+        "quantity": 1,
+        "unit_price": 1399.0
+      },
+      {
+        "sku": "ACC-USBC-2M",
+        "product_name": "USB-C to USB-C Cable 2m",
+        "quantity": 1,
+        "unit_price": 24.99
+      },
+      {
+        "sku": "ACC-CASE-CLR",
+        "product_name": "Clear Protective Case",
+        "quantity": 1,
+        "unit_price": 24.99
+      },
+      {
+        "sku": "ESIM-10GB-30",
+        "product_name": "eSIM Activation - 10GB/30 days",
+        "quantity": 1,
+        "unit_price": 25.0
+      }
+    ]
+  },
+  {
+    "order_id": "96065",
+    "customer_id": "CUST-52044",
+    "account_number": "ACC-52044",
+    "order_date": "2025-10-25",
+    "status": "Delivered",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 1028.98,
+    "invoice_id": "INV-2026-9665",
+    "purchase_order_number": "PO-52044-965",
+    "shipping_method": "Standard",
+    "expected_delivery_date": "2025-11-01",
+    "actual_delivery_date": "2025-11-01",
+    "shipping_address": {
+      "street": "Europaweg 130",
+      "postal_code": "9723 AT",
+      "city": "Groningen",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "APL-IP17-128",
+        "product_name": "iPhone 17",
+        "quantity": 1,
+        "unit_price": 949.0
+      },
+      {
+        "sku": "ACC-USBC-2M",
+        "product_name": "USB-C to USB-C Cable 2m",
+        "quantity": 1,
+        "unit_price": 24.99
+      },
+      {
+        "sku": "ACC-CASE-RUG",
+        "product_name": "Rugged Armor Case",
+        "quantity": 1,
+        "unit_price": 39.99
+      },
+      {
+        "sku": "ESIM-5GB-30",
+        "product_name": "eSIM Activation - 5GB/30 days",
+        "quantity": 1,
+        "unit_price": 15.0
+      }
+    ]
+  },
+  {
+    "order_id": "96066",
+    "customer_id": "CUST-63318",
+    "account_number": "ACC-63318",
+    "order_date": "2025-05-24",
+    "status": "Delivered",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 1066.98,
+    "invoice_id": "INV-2026-9666",
+    "purchase_order_number": "PO-63318-966",
+    "shipping_method": "Standard",
+    "expected_delivery_date": "2025-05-31",
+    "actual_delivery_date": "2025-05-29",
+    "shipping_address": {
+      "street": "Laan van Meerdervoort 52",
+      "postal_code": "2517 AM",
+      "city": "Den Haag",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "GOO-P8P-128",
+        "product_name": "Google Pixel 8 Pro",
+        "quantity": 1,
+        "unit_price": 999.0
+      },
+      {
+        "sku": "ACC-USBC-BR",
+        "product_name": "Braided USB-C Cable 1m",
+        "quantity": 1,
+        "unit_price": 22.99
+      },
+      {
+        "sku": "ACC-CASE-SIL",
+        "product_name": "Silicone Phone Case",
+        "quantity": 1,
+        "unit_price": 29.99
+      },
+      {
+        "sku": "ESIM-5GB-30",
+        "product_name": "eSIM Activation - 5GB/30 days",
+        "quantity": 1,
+        "unit_price": 15.0
+      }
+    ]
+  },
+  {
+    "order_id": "96067",
+    "customer_id": "CUST-74105",
+    "account_number": "ACC-74105",
+    "order_date": "2026-05-10",
+    "status": "Cancelled",
+    "priority": "High",
+    "currency": "EUR",
+    "total_amount": 1493.98,
+    "invoice_id": "INV-2026-9667",
+    "purchase_order_number": "PO-74105-967",
+    "shipping_method": "Express",
+    "expected_delivery_date": null,
+    "actual_delivery_date": null,
+    "shipping_address": {
+      "street": "Ginnekenweg 21",
+      "postal_code": "4818 JA",
+      "city": "Breda",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "APL-IP15PM-256",
+        "product_name": "iPhone 15 Pro Max",
+        "quantity": 1,
+        "unit_price": 1399.0
+      },
+      {
+        "sku": "ACC-USBC-FC",
+        "product_name": "USB-C Fast Charge Cable 1.5m",
+        "quantity": 1,
+        "unit_price": 29.99
+      },
+      {
+        "sku": "ACC-CASE-LEA",
+        "product_name": "Leather Wallet Case",
+        "quantity": 1,
+        "unit_price": 49.99
+      },
+      {
+        "sku": "ESIM-5GB-30",
+        "product_name": "eSIM Activation - 5GB/30 days",
+        "quantity": 1,
+        "unit_price": 15.0
+      }
+    ]
+  },
+  {
+    "order_id": "96068",
+    "customer_id": "CUST-85276",
+    "account_number": "ACC-85276",
+    "order_date": "2026-03-01",
+    "status": "Cancelled",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 9419.9,
+    "invoice_id": "INV-2026-9668",
+    "purchase_order_number": "PO-85276-968",
+    "shipping_method": "Standard",
+    "expected_delivery_date": null,
+    "actual_delivery_date": null,
+    "shipping_address": {
+      "street": "Venrayseweg 5",
+      "postal_code": "5928 NZ",
+      "city": "Venlo",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "SAM-ZF5-256",
+        "product_name": "Samsung Galaxy Z Fold5",
+        "quantity": 5,
+        "unit_price": 1799.0
+      },
+      {
+        "sku": "ACC-USBC-FC",
+        "product_name": "USB-C Fast Charge Cable 1.5m",
+        "quantity": 5,
+        "unit_price": 29.99
+      },
+      {
+        "sku": "ACC-CASE-SIL",
+        "product_name": "Silicone Phone Case",
+        "quantity": 5,
+        "unit_price": 29.99
+      },
+      {
+        "sku": "ESIM-10GB-30",
+        "product_name": "eSIM Activation - 10GB/30 days",
+        "quantity": 5,
+        "unit_price": 25.0
+      }
+    ]
+  },
+  {
+    "order_id": "96069",
+    "customer_id": "CUST-96430",
+    "account_number": "ACC-96430",
+    "order_date": "2026-09-27",
+    "status": "Delivered",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 1076.98,
+    "invoice_id": "INV-2026-9669",
+    "purchase_order_number": "PO-96430-969",
+    "shipping_method": "Standard",
+    "expected_delivery_date": "2026-10-07",
+    "actual_delivery_date": "2026-10-06",
+    "shipping_address": {
+      "street": "Veluwelaan 3",
+      "postal_code": "7311 AB",
+      "city": "Apeldoorn",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "GOO-P9P-128",
+        "product_name": "Google Pixel 9 Pro",
+        "quantity": 1,
+        "unit_price": 999.0
+      },
+      {
+        "sku": "ACC-USBC-BR",
+        "product_name": "Braided USB-C Cable 1m",
+        "quantity": 1,
+        "unit_price": 22.99
+      },
+      {
+        "sku": "ACC-CASE-RUG",
+        "product_name": "Rugged Armor Case",
+        "quantity": 1,
+        "unit_price": 39.99
+      },
+      {
+        "sku": "ESIM-5GB-30",
+        "product_name": "eSIM Activation - 5GB/30 days",
+        "quantity": 1,
+        "unit_price": 15.0
+      }
+    ]
+  },
+  {
+    "order_id": "96070",
+    "customer_id": "CUST-10452",
+    "account_number": "ACC-10452",
+    "order_date": "2025-04-26",
+    "status": "Delivered",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 873.98,
+    "invoice_id": "INV-2026-9670",
+    "purchase_order_number": "PO-10452-970",
+    "shipping_method": "Express",
+    "expected_delivery_date": "2025-04-30",
+    "actual_delivery_date": "2025-04-30",
+    "shipping_address": {
+      "street": "Industrieweg 12",
+      "postal_code": "3542 AD",
+      "city": "Utrecht",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "SAM-S24-128",
+        "product_name": "Samsung Galaxy S24",
+        "quantity": 1,
+        "unit_price": 799.0
+      },
+      {
+        "sku": "ACC-USBC-2M",
+        "product_name": "USB-C to USB-C Cable 2m",
+        "quantity": 1,
+        "unit_price": 24.99
+      },
+      {
+        "sku": "ACC-CASE-MAG",
+        "product_name": "MagSafe Compatible Case",
+        "quantity": 1,
+        "unit_price": 34.99
+      },
+      {
+        "sku": "ESIM-5GB-30",
+        "product_name": "eSIM Activation - 5GB/30 days",
+        "quantity": 1,
+        "unit_price": 15.0
+      }
+    ]
+  },
+  {
+    "order_id": "96071",
+    "customer_id": "CUST-88210",
+    "account_number": "ACC-88210",
+    "order_date": "2026-03-09",
+    "status": "Cancelled",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 1308.98,
+    "invoice_id": "INV-2026-9671",
+    "purchase_order_number": "PO-88210-971",
+    "shipping_method": "Standard",
+    "expected_delivery_date": null,
+    "actual_delivery_date": null,
+    "shipping_address": {
+      "street": "Havenstraat 44",
+      "postal_code": "3011 TB",
+      "city": "Rotterdam",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "APL-IP15PR-128",
+        "product_name": "iPhone 15 Pro",
+        "quantity": 1,
+        "unit_price": 1199.0
+      },
+      {
+        "sku": "ACC-USBC-2M",
+        "product_name": "USB-C to USB-C Cable 2m",
+        "quantity": 1,
+        "unit_price": 24.99
+      },
+      {
+        "sku": "ACC-CASE-RUG",
+        "product_name": "Rugged Armor Case",
+        "quantity": 1,
+        "unit_price": 39.99
+      },
+      {
+        "sku": "ESIM-UNL-30",
+        "product_name": "eSIM Activation - Unlimited/30 days",
+        "quantity": 1,
+        "unit_price": 45.0
+      }
+    ]
+  },
+  {
+    "order_id": "96072",
+    "customer_id": "CUST-20311",
+    "account_number": "ACC-20311",
+    "order_date": "2026-04-24",
+    "status": "In Transit",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 1128.98,
+    "invoice_id": "INV-2026-9672",
+    "purchase_order_number": "PO-20311-972",
+    "shipping_method": "Express",
+    "expected_delivery_date": "2026-04-30",
+    "actual_delivery_date": null,
+    "shipping_address": {
+      "street": "Zwartewaterallee 9",
+      "postal_code": "8013 DK",
+      "city": "Zwolle",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "SAM-S25P-256",
+        "product_name": "Samsung Galaxy S25+",
+        "quantity": 1,
+        "unit_price": 1049.0
+      },
+      {
+        "sku": "ACC-USBC-1M",
+        "product_name": "USB-C to USB-C Cable 1m",
+        "quantity": 1,
+        "unit_price": 19.99
+      },
+      {
+        "sku": "ACC-CASE-MAG",
+        "product_name": "MagSafe Compatible Case",
+        "quantity": 1,
+        "unit_price": 34.99
+      },
+      {
+        "sku": "ESIM-10GB-30",
+        "product_name": "eSIM Activation - 10GB/30 days",
+        "quantity": 1,
+        "unit_price": 25.0
+      }
+    ]
+  },
+  {
+    "order_id": "96073",
+    "customer_id": "CUST-30587",
+    "account_number": "ACC-30587",
+    "order_date": "2025-10-14",
+    "status": "Processing",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 1093.98,
+    "invoice_id": "INV-2026-9673",
+    "purchase_order_number": "PO-30587-973",
+    "shipping_method": "Standard",
+    "expected_delivery_date": "2025-10-19",
+    "actual_delivery_date": null,
+    "shipping_address": {
+      "street": "Strijp-S 17",
+      "postal_code": "5617 AB",
+      "city": "Eindhoven",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "GOO-P9P-128",
+        "product_name": "Google Pixel 9 Pro",
+        "quantity": 1,
+        "unit_price": 999.0
+      },
+      {
+        "sku": "ACC-USBC-FC",
+        "product_name": "USB-C Fast Charge Cable 1.5m",
+        "quantity": 1,
+        "unit_price": 29.99
+      },
+      {
+        "sku": "ACC-CASE-LEA",
+        "product_name": "Leather Wallet Case",
+        "quantity": 1,
+        "unit_price": 49.99
+      },
+      {
+        "sku": "ESIM-5GB-30",
+        "product_name": "eSIM Activation - 5GB/30 days",
+        "quantity": 1,
+        "unit_price": 15.0
+      }
+    ]
+  },
+  {
+    "order_id": "96074",
+    "customer_id": "CUST-41920",
+    "account_number": "ACC-41920",
+    "order_date": "2025-11-22",
+    "status": "Return Requested",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 1113.98,
+    "invoice_id": "INV-2026-9674",
+    "purchase_order_number": "PO-41920-974",
+    "shipping_method": "Standard",
+    "expected_delivery_date": "2025-12-02",
+    "actual_delivery_date": null,
+    "shipping_address": {
+      "street": "Rijnsburgerweg 88",
+      "postal_code": "2333 AA",
+      "city": "Leiden",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "SAM-S23P-256",
+        "product_name": "Samsung Galaxy S23+",
+        "quantity": 1,
+        "unit_price": 999.0
+      },
+      {
+        "sku": "ACC-USBC-1M",
+        "product_name": "USB-C to USB-C Cable 1m",
+        "quantity": 1,
+        "unit_price": 19.99
+      },
+      {
+        "sku": "ACC-CASE-LEA",
+        "product_name": "Leather Wallet Case",
+        "quantity": 1,
+        "unit_price": 49.99
+      },
+      {
+        "sku": "ESIM-UNL-30",
+        "product_name": "eSIM Activation - Unlimited/30 days",
+        "quantity": 1,
+        "unit_price": 45.0
+      }
+    ]
+  },
+  {
+    "order_id": "96075",
+    "customer_id": "CUST-52044",
+    "account_number": "ACC-52044",
+    "order_date": "2025-02-10",
+    "status": "In Transit",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 1308.98,
+    "invoice_id": "INV-2026-9675",
+    "purchase_order_number": "PO-52044-975",
+    "shipping_method": "Standard",
+    "expected_delivery_date": "2025-02-17",
+    "actual_delivery_date": null,
+    "shipping_address": {
+      "street": "Europaweg 130",
+      "postal_code": "9723 AT",
+      "city": "Groningen",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "APL-IP15PR-128",
+        "product_name": "iPhone 15 Pro",
+        "quantity": 1,
+        "unit_price": 1199.0
+      },
+      {
+        "sku": "ACC-USBC-2M",
+        "product_name": "USB-C to USB-C Cable 2m",
+        "quantity": 1,
+        "unit_price": 24.99
+      },
+      {
+        "sku": "ACC-CASE-LEA",
+        "product_name": "Leather Wallet Case",
+        "quantity": 1,
+        "unit_price": 49.99
+      },
+      {
+        "sku": "ESIM-20GB-60",
+        "product_name": "eSIM Activation - 20GB/60 days",
+        "quantity": 1,
+        "unit_price": 35.0
+      }
+    ]
+  },
+  {
+    "order_id": "96076",
+    "customer_id": "CUST-63318",
+    "account_number": "ACC-63318",
+    "order_date": "2025-07-19",
+    "status": "Return Requested",
+    "priority": "High",
+    "currency": "EUR",
+    "total_amount": 1206.98,
+    "invoice_id": "INV-2026-9676",
+    "purchase_order_number": "PO-63318-976",
+    "shipping_method": "Standard",
+    "expected_delivery_date": "2025-07-29",
+    "actual_delivery_date": null,
+    "shipping_address": {
+      "street": "Laan van Meerdervoort 52",
+      "postal_code": "2517 AM",
+      "city": "Den Haag",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "SAM-ZFL6-256",
+        "product_name": "Samsung Galaxy Z Flip6",
+        "quantity": 1,
+        "unit_price": 1099.0
+      },
+      {
+        "sku": "ACC-USBC-BR",
+        "product_name": "Braided USB-C Cable 1m",
+        "quantity": 1,
+        "unit_price": 22.99
+      },
+      {
+        "sku": "ACC-CASE-RUG",
+        "product_name": "Rugged Armor Case",
+        "quantity": 1,
+        "unit_price": 39.99
+      },
+      {
+        "sku": "ESIM-UNL-30",
+        "product_name": "eSIM Activation - Unlimited/30 days",
+        "quantity": 1,
+        "unit_price": 45.0
+      }
+    ]
+  },
+  {
+    "order_id": "96077",
+    "customer_id": "CUST-74105",
+    "account_number": "ACC-74105",
+    "order_date": "2025-06-28",
+    "status": "Backordered",
+    "priority": "High",
+    "currency": "EUR",
+    "total_amount": 1533.98,
+    "invoice_id": "INV-2026-9677",
+    "purchase_order_number": "PO-74105-977",
+    "shipping_method": "Standard",
+    "expected_delivery_date": "2025-07-05",
+    "actual_delivery_date": null,
+    "shipping_address": {
+      "street": "Ginnekenweg 21",
+      "postal_code": "4818 JA",
+      "city": "Breda",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "APL-IP17PM-256",
+        "product_name": "iPhone 17 Pro Max",
+        "quantity": 1,
+        "unit_price": 1449.0
+      },
+      {
+        "sku": "ACC-USBC-1M",
+        "product_name": "USB-C to USB-C Cable 1m",
+        "quantity": 1,
+        "unit_price": 19.99
+      },
+      {
+        "sku": "ACC-CASE-LEA",
+        "product_name": "Leather Wallet Case",
+        "quantity": 1,
+        "unit_price": 49.99
+      },
+      {
+        "sku": "ESIM-5GB-30",
+        "product_name": "eSIM Activation - 5GB/30 days",
+        "quantity": 1,
+        "unit_price": 15.0
+      }
+    ]
+  },
+  {
+    "order_id": "96078",
+    "customer_id": "CUST-85276",
+    "account_number": "ACC-85276",
+    "order_date": "2025-12-12",
+    "status": "In Transit",
+    "priority": "High",
+    "currency": "EUR",
+    "total_amount": 938.98,
+    "invoice_id": "INV-2026-9678",
+    "purchase_order_number": "PO-85276-978",
+    "shipping_method": "Standard",
+    "expected_delivery_date": "2025-12-22",
+    "actual_delivery_date": null,
+    "shipping_address": {
+      "street": "Venrayseweg 5",
+      "postal_code": "5928 NZ",
+      "city": "Venlo",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "SAM-S25-128",
+        "product_name": "Samsung Galaxy S25",
+        "quantity": 1,
+        "unit_price": 849.0
+      },
+      {
+        "sku": "ACC-USBC-1M",
+        "product_name": "USB-C to USB-C Cable 1m",
+        "quantity": 1,
+        "unit_price": 19.99
+      },
+      {
+        "sku": "ACC-CASE-CLR",
+        "product_name": "Clear Protective Case",
+        "quantity": 1,
+        "unit_price": 24.99
+      },
+      {
+        "sku": "ESIM-UNL-30",
+        "product_name": "eSIM Activation - Unlimited/30 days",
+        "quantity": 1,
+        "unit_price": 45.0
+      }
+    ]
+  },
+  {
+    "order_id": "96079",
+    "customer_id": "CUST-96430",
+    "account_number": "ACC-96430",
+    "order_date": "2026-06-09",
+    "status": "Cancelled",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 998.98,
+    "invoice_id": "INV-2026-9679",
+    "purchase_order_number": "PO-96430-979",
+    "shipping_method": "Standard",
+    "expected_delivery_date": null,
+    "actual_delivery_date": null,
+    "shipping_address": {
+      "street": "Veluwelaan 3",
+      "postal_code": "7311 AB",
+      "city": "Apeldoorn",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "GOO-P11-128",
+        "product_name": "Google Pixel 11",
+        "quantity": 1,
+        "unit_price": 899.0
+      },
+      {
+        "sku": "ACC-USBC-2M",
+        "product_name": "USB-C to USB-C Cable 2m",
+        "quantity": 1,
+        "unit_price": 24.99
+      },
+      {
+        "sku": "ACC-CASE-RUG",
+        "product_name": "Rugged Armor Case",
+        "quantity": 1,
+        "unit_price": 39.99
+      },
+      {
+        "sku": "ESIM-20GB-60",
+        "product_name": "eSIM Activation - 20GB/60 days",
+        "quantity": 1,
+        "unit_price": 35.0
+      }
+    ]
+  },
+  {
+    "order_id": "96080",
+    "customer_id": "CUST-10452",
+    "account_number": "ACC-10452",
+    "order_date": "2026-05-26",
+    "status": "In Transit",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 2177.96,
+    "invoice_id": "INV-2026-9680",
+    "purchase_order_number": "PO-10452-980",
+    "shipping_method": "Standard",
+    "expected_delivery_date": "2026-05-31",
+    "actual_delivery_date": null,
+    "shipping_address": {
+      "street": "Industrieweg 12",
+      "postal_code": "3542 AD",
+      "city": "Utrecht",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "GOO-P9P-128",
+        "product_name": "Google Pixel 9 Pro",
+        "quantity": 2,
+        "unit_price": 999.0
+      },
+      {
+        "sku": "ACC-USBC-1M",
+        "product_name": "USB-C to USB-C Cable 1m",
+        "quantity": 2,
+        "unit_price": 19.99
+      },
+      {
+        "sku": "ACC-CASE-MAG",
+        "product_name": "MagSafe Compatible Case",
+        "quantity": 2,
+        "unit_price": 34.99
+      },
+      {
+        "sku": "ESIM-20GB-60",
+        "product_name": "eSIM Activation - 20GB/60 days",
+        "quantity": 2,
+        "unit_price": 35.0
+      }
+    ]
+  },
+  {
+    "order_id": "96081",
+    "customer_id": "CUST-88210",
+    "account_number": "ACC-88210",
+    "order_date": "2026-05-02",
+    "status": "In Transit",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 1413.98,
+    "invoice_id": "INV-2026-9681",
+    "purchase_order_number": "PO-88210-981",
+    "shipping_method": "Standard",
+    "expected_delivery_date": "2026-05-09",
+    "actual_delivery_date": null,
+    "shipping_address": {
+      "street": "Havenstraat 44",
+      "postal_code": "3011 TB",
+      "city": "Rotterdam",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "APL-IP18PR-128",
+        "product_name": "iPhone 18 Pro",
+        "quantity": 1,
+        "unit_price": 1299.0
+      },
+      {
+        "sku": "ACC-USBC-FC",
+        "product_name": "USB-C Fast Charge Cable 1.5m",
+        "quantity": 1,
+        "unit_price": 29.99
+      },
+      {
+        "sku": "ACC-CASE-LEA",
+        "product_name": "Leather Wallet Case",
+        "quantity": 1,
+        "unit_price": 49.99
+      },
+      {
+        "sku": "ESIM-20GB-60",
+        "product_name": "eSIM Activation - 20GB/60 days",
+        "quantity": 1,
+        "unit_price": 35.0
+      }
+    ]
+  },
+  {
+    "order_id": "96082",
+    "customer_id": "CUST-20311",
+    "account_number": "ACC-20311",
+    "order_date": "2025-09-21",
+    "status": "Cancelled",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 1098.98,
+    "invoice_id": "INV-2026-9682",
+    "purchase_order_number": "PO-20311-982",
+    "shipping_method": "Standard",
+    "expected_delivery_date": null,
+    "actual_delivery_date": null,
+    "shipping_address": {
+      "street": "Zwartewaterallee 9",
+      "postal_code": "8013 DK",
+      "city": "Zwolle",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "APL-IP16P-128",
+        "product_name": "iPhone 16 Plus",
+        "quantity": 1,
+        "unit_price": 999.0
+      },
+      {
+        "sku": "ACC-USBC-2M",
+        "product_name": "USB-C to USB-C Cable 2m",
+        "quantity": 1,
+        "unit_price": 24.99
+      },
+      {
+        "sku": "ACC-CASE-SIL",
+        "product_name": "Silicone Phone Case",
+        "quantity": 1,
+        "unit_price": 29.99
+      },
+      {
+        "sku": "ESIM-UNL-30",
+        "product_name": "eSIM Activation - Unlimited/30 days",
+        "quantity": 1,
+        "unit_price": 45.0
+      }
+    ]
+  },
+  {
+    "order_id": "96083",
+    "customer_id": "CUST-30587",
+    "account_number": "ACC-30587",
+    "order_date": "2026-03-15",
+    "status": "Backordered",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 898.98,
+    "invoice_id": "INV-2026-9683",
+    "purchase_order_number": "PO-30587-983",
+    "shipping_method": "Express",
+    "expected_delivery_date": "2026-03-18",
+    "actual_delivery_date": null,
+    "shipping_address": {
+      "street": "Strijp-S 17",
+      "postal_code": "5617 AB",
+      "city": "Eindhoven",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "GOO-P9-128",
+        "product_name": "Google Pixel 9",
+        "quantity": 1,
+        "unit_price": 799.0
+      },
+      {
+        "sku": "ACC-USBC-FC",
+        "product_name": "USB-C Fast Charge Cable 1.5m",
+        "quantity": 1,
+        "unit_price": 29.99
+      },
+      {
+        "sku": "ACC-CASE-MAG",
+        "product_name": "MagSafe Compatible Case",
+        "quantity": 1,
+        "unit_price": 34.99
+      },
+      {
+        "sku": "ESIM-20GB-60",
+        "product_name": "eSIM Activation - 20GB/60 days",
+        "quantity": 1,
+        "unit_price": 35.0
+      }
+    ]
+  },
+  {
+    "order_id": "96084",
+    "customer_id": "CUST-41920",
+    "account_number": "ACC-41920",
+    "order_date": "2026-04-17",
+    "status": "Cancelled",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 928.98,
+    "invoice_id": "INV-2026-9684",
+    "purchase_order_number": "PO-41920-984",
+    "shipping_method": "Express",
+    "expected_delivery_date": null,
+    "actual_delivery_date": null,
+    "shipping_address": {
+      "street": "Rijnsburgerweg 88",
+      "postal_code": "2333 AA",
+      "city": "Leiden",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "GOO-P10-128",
+        "product_name": "Google Pixel 10",
+        "quantity": 1,
+        "unit_price": 849.0
+      },
+      {
+        "sku": "ACC-USBC-FC",
+        "product_name": "USB-C Fast Charge Cable 1.5m",
+        "quantity": 1,
+        "unit_price": 29.99
+      },
+      {
+        "sku": "ACC-CASE-CLR",
+        "product_name": "Clear Protective Case",
+        "quantity": 1,
+        "unit_price": 24.99
+      },
+      {
+        "sku": "ESIM-10GB-30",
+        "product_name": "eSIM Activation - 10GB/30 days",
+        "quantity": 1,
+        "unit_price": 25.0
+      }
+    ]
+  },
+  {
+    "order_id": "96085",
+    "customer_id": "CUST-52044",
+    "account_number": "ACC-52044",
+    "order_date": "2025-09-11",
+    "status": "Return Requested",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 1331.98,
+    "invoice_id": "INV-2026-9685",
+    "purchase_order_number": "PO-52044-985",
+    "shipping_method": "Express",
+    "expected_delivery_date": "2025-09-21",
+    "actual_delivery_date": null,
+    "shipping_address": {
+      "street": "Europaweg 130",
+      "postal_code": "9723 AT",
+      "city": "Groningen",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "APL-IP17PR-128",
+        "product_name": "iPhone 17 Pro",
+        "quantity": 1,
+        "unit_price": 1249.0
+      },
+      {
+        "sku": "ACC-USBC-BR",
+        "product_name": "Braided USB-C Cable 1m",
+        "quantity": 1,
+        "unit_price": 22.99
+      },
+      {
+        "sku": "ACC-CASE-CLR",
+        "product_name": "Clear Protective Case",
+        "quantity": 1,
+        "unit_price": 24.99
+      },
+      {
+        "sku": "ESIM-20GB-60",
+        "product_name": "eSIM Activation - 20GB/60 days",
+        "quantity": 1,
+        "unit_price": 35.0
+      }
+    ]
+  },
+  {
+    "order_id": "96086",
+    "customer_id": "CUST-63318",
+    "account_number": "ACC-63318",
+    "order_date": "2025-05-24",
+    "status": "Backordered",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 976.98,
+    "invoice_id": "INV-2026-9686",
+    "purchase_order_number": "PO-63318-986",
+    "shipping_method": "Standard",
+    "expected_delivery_date": "2025-05-28",
+    "actual_delivery_date": null,
+    "shipping_address": {
+      "street": "Laan van Meerdervoort 52",
+      "postal_code": "2517 AM",
+      "city": "Den Haag",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "SAM-S26-128",
+        "product_name": "Samsung Galaxy S26",
+        "quantity": 1,
+        "unit_price": 899.0
+      },
+      {
+        "sku": "ACC-USBC-BR",
+        "product_name": "Braided USB-C Cable 1m",
+        "quantity": 1,
+        "unit_price": 22.99
+      },
+      {
+        "sku": "ACC-CASE-SIL",
+        "product_name": "Silicone Phone Case",
+        "quantity": 1,
+        "unit_price": 29.99
+      },
+      {
+        "sku": "ESIM-10GB-30",
+        "product_name": "eSIM Activation - 10GB/30 days",
+        "quantity": 1,
+        "unit_price": 25.0
+      }
+    ]
+  },
+  {
+    "order_id": "96087",
+    "customer_id": "CUST-74105",
+    "account_number": "ACC-74105",
+    "order_date": "2026-11-16",
+    "status": "Processing",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 1996.98,
+    "invoice_id": "INV-2026-9687",
+    "purchase_order_number": "PO-74105-987",
+    "shipping_method": "Standard",
+    "expected_delivery_date": "2026-11-23",
+    "actual_delivery_date": null,
+    "shipping_address": {
+      "street": "Ginnekenweg 21",
+      "postal_code": "4818 JA",
+      "city": "Breda",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "SAM-ZF6-256",
+        "product_name": "Samsung Galaxy Z Fold6",
+        "quantity": 1,
+        "unit_price": 1899.0
+      },
+      {
+        "sku": "ACC-USBC-BR",
+        "product_name": "Braided USB-C Cable 1m",
+        "quantity": 1,
+        "unit_price": 22.99
+      },
+      {
+        "sku": "ACC-CASE-SIL",
+        "product_name": "Silicone Phone Case",
+        "quantity": 1,
+        "unit_price": 29.99
+      },
+      {
+        "sku": "ESIM-UNL-30",
+        "product_name": "eSIM Activation - Unlimited/30 days",
+        "quantity": 1,
+        "unit_price": 45.0
+      }
+    ]
+  },
+  {
+    "order_id": "96088",
+    "customer_id": "CUST-85276",
+    "account_number": "ACC-85276",
+    "order_date": "2026-07-15",
+    "status": "Return Requested",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 888.98,
+    "invoice_id": "INV-2026-9688",
+    "purchase_order_number": "PO-85276-988",
+    "shipping_method": "Standard",
+    "expected_delivery_date": "2026-07-18",
+    "actual_delivery_date": null,
+    "shipping_address": {
+      "street": "Venrayseweg 5",
+      "postal_code": "5928 NZ",
+      "city": "Venlo",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "SAM-S23-128",
+        "product_name": "Samsung Galaxy S23",
+        "quantity": 1,
+        "unit_price": 799.0
+      },
+      {
+        "sku": "ACC-USBC-2M",
+        "product_name": "USB-C to USB-C Cable 2m",
+        "quantity": 1,
+        "unit_price": 24.99
+      },
+      {
+        "sku": "ACC-CASE-RUG",
+        "product_name": "Rugged Armor Case",
+        "quantity": 1,
+        "unit_price": 39.99
+      },
+      {
+        "sku": "ESIM-10GB-30",
+        "product_name": "eSIM Activation - 10GB/30 days",
+        "quantity": 1,
+        "unit_price": 25.0
+      }
+    ]
+  },
+  {
+    "order_id": "96089",
+    "customer_id": "CUST-96430",
+    "account_number": "ACC-96430",
+    "order_date": "2026-04-04",
+    "status": "In Transit",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 1093.98,
+    "invoice_id": "INV-2026-9689",
+    "purchase_order_number": "PO-96430-989",
+    "shipping_method": "Standard",
+    "expected_delivery_date": "2026-04-09",
+    "actual_delivery_date": null,
+    "shipping_address": {
+      "street": "Veluwelaan 3",
+      "postal_code": "7311 AB",
+      "city": "Apeldoorn",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "GOO-P9P-128",
+        "product_name": "Google Pixel 9 Pro",
+        "quantity": 1,
+        "unit_price": 999.0
+      },
+      {
+        "sku": "ACC-USBC-1M",
+        "product_name": "USB-C to USB-C Cable 1m",
+        "quantity": 1,
+        "unit_price": 19.99
+      },
+      {
+        "sku": "ACC-CASE-SIL",
+        "product_name": "Silicone Phone Case",
+        "quantity": 1,
+        "unit_price": 29.99
+      },
+      {
+        "sku": "ESIM-UNL-30",
+        "product_name": "eSIM Activation - Unlimited/30 days",
+        "quantity": 1,
+        "unit_price": 45.0
+      }
+    ]
+  },
+  {
+    "order_id": "96090",
+    "customer_id": "CUST-10452",
+    "account_number": "ACC-10452",
+    "order_date": "2025-11-11",
+    "status": "Backordered",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 881.98,
+    "invoice_id": "INV-2026-9690",
+    "purchase_order_number": "PO-10452-990",
+    "shipping_method": "Standard",
+    "expected_delivery_date": "2025-11-16",
+    "actual_delivery_date": null,
+    "shipping_address": {
+      "street": "Industrieweg 12",
+      "postal_code": "3542 AD",
+      "city": "Utrecht",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "SAM-S24-128",
+        "product_name": "Samsung Galaxy S24",
+        "quantity": 1,
+        "unit_price": 799.0
+      },
+      {
+        "sku": "ACC-USBC-BR",
+        "product_name": "Braided USB-C Cable 1m",
+        "quantity": 1,
+        "unit_price": 22.99
+      },
+      {
+        "sku": "ACC-CASE-MAG",
+        "product_name": "MagSafe Compatible Case",
+        "quantity": 1,
+        "unit_price": 34.99
+      },
+      {
+        "sku": "ESIM-10GB-30",
+        "product_name": "eSIM Activation - 10GB/30 days",
+        "quantity": 1,
+        "unit_price": 25.0
+      }
+    ]
+  },
+  {
+    "order_id": "96091",
+    "customer_id": "CUST-88210",
+    "account_number": "ACC-88210",
+    "order_date": "2025-04-05",
+    "status": "Return Requested",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 1918.98,
+    "invoice_id": "INV-2026-9691",
+    "purchase_order_number": "PO-88210-991",
+    "shipping_method": "Standard",
+    "expected_delivery_date": "2025-04-15",
+    "actual_delivery_date": null,
+    "shipping_address": {
+      "street": "Havenstraat 44",
+      "postal_code": "3011 TB",
+      "city": "Rotterdam",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "SAM-ZF5-256",
+        "product_name": "Samsung Galaxy Z Fold5",
+        "quantity": 1,
+        "unit_price": 1799.0
+      },
+      {
+        "sku": "ACC-USBC-2M",
+        "product_name": "USB-C to USB-C Cable 2m",
+        "quantity": 1,
+        "unit_price": 24.99
+      },
+      {
+        "sku": "ACC-CASE-LEA",
+        "product_name": "Leather Wallet Case",
+        "quantity": 1,
+        "unit_price": 49.99
+      },
+      {
+        "sku": "ESIM-UNL-30",
+        "product_name": "eSIM Activation - Unlimited/30 days",
+        "quantity": 1,
+        "unit_price": 45.0
+      }
+    ]
+  },
+  {
+    "order_id": "96092",
+    "customer_id": "CUST-20311",
+    "account_number": "ACC-20311",
+    "order_date": "2025-01-24",
+    "status": "Cancelled",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 1458.98,
+    "invoice_id": "INV-2026-9692",
+    "purchase_order_number": "PO-20311-992",
+    "shipping_method": "Standard",
+    "expected_delivery_date": null,
+    "actual_delivery_date": null,
+    "shipping_address": {
+      "street": "Zwartewaterallee 9",
+      "postal_code": "8013 DK",
+      "city": "Zwolle",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "SAM-S25U-256",
+        "product_name": "Samsung Galaxy S25 Ultra",
+        "quantity": 1,
+        "unit_price": 1349.0
+      },
+      {
+        "sku": "ACC-USBC-FC",
+        "product_name": "USB-C Fast Charge Cable 1.5m",
+        "quantity": 1,
+        "unit_price": 29.99
+      },
+      {
+        "sku": "ACC-CASE-MAG",
+        "product_name": "MagSafe Compatible Case",
+        "quantity": 1,
+        "unit_price": 34.99
+      },
+      {
+        "sku": "ESIM-UNL-30",
+        "product_name": "eSIM Activation - Unlimited/30 days",
+        "quantity": 1,
+        "unit_price": 45.0
+      }
+    ]
+  },
+  {
+    "order_id": "96093",
+    "customer_id": "CUST-30587",
+    "account_number": "ACC-30587",
+    "order_date": "2026-03-25",
+    "status": "Delivered",
+    "priority": "High",
+    "currency": "EUR",
+    "total_amount": 1128.98,
+    "invoice_id": "INV-2026-9693",
+    "purchase_order_number": "PO-30587-993",
+    "shipping_method": "Express",
+    "expected_delivery_date": "2026-03-31",
+    "actual_delivery_date": "2026-03-30",
+    "shipping_address": {
+      "street": "Strijp-S 17",
+      "postal_code": "5617 AB",
+      "city": "Eindhoven",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "GOO-P10P-128",
+        "product_name": "Google Pixel 10 Pro",
+        "quantity": 1,
+        "unit_price": 1049.0
+      },
+      {
+        "sku": "ACC-USBC-1M",
+        "product_name": "USB-C to USB-C Cable 1m",
+        "quantity": 1,
+        "unit_price": 19.99
+      },
+      {
+        "sku": "ACC-CASE-CLR",
+        "product_name": "Clear Protective Case",
+        "quantity": 1,
+        "unit_price": 24.99
+      },
+      {
+        "sku": "ESIM-20GB-60",
+        "product_name": "eSIM Activation - 20GB/60 days",
+        "quantity": 1,
+        "unit_price": 35.0
+      }
+    ]
+  },
+  {
+    "order_id": "96094",
+    "customer_id": "CUST-41920",
+    "account_number": "ACC-41920",
+    "order_date": "2026-08-26",
+    "status": "Delivered",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 988.98,
+    "invoice_id": "INV-2026-9694",
+    "purchase_order_number": "PO-41920-994",
+    "shipping_method": "Standard",
+    "expected_delivery_date": "2026-09-04",
+    "actual_delivery_date": "2026-09-03",
+    "shipping_address": {
+      "street": "Rijnsburgerweg 88",
+      "postal_code": "2333 AA",
+      "city": "Leiden",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "APL-IP15-128",
+        "product_name": "iPhone 15",
+        "quantity": 1,
+        "unit_price": 899.0
+      },
+      {
+        "sku": "ACC-USBC-1M",
+        "product_name": "USB-C to USB-C Cable 1m",
+        "quantity": 1,
+        "unit_price": 19.99
+      },
+      {
+        "sku": "ACC-CASE-MAG",
+        "product_name": "MagSafe Compatible Case",
+        "quantity": 1,
+        "unit_price": 34.99
+      },
+      {
+        "sku": "ESIM-20GB-60",
+        "product_name": "eSIM Activation - 20GB/60 days",
+        "quantity": 1,
+        "unit_price": 35.0
+      }
+    ]
+  },
+  {
+    "order_id": "96095",
+    "customer_id": "CUST-52044",
+    "account_number": "ACC-52044",
+    "order_date": "2025-11-04",
+    "status": "Delivered",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 1068.98,
+    "invoice_id": "INV-2026-9695",
+    "purchase_order_number": "PO-52044-995",
+    "shipping_method": "Express",
+    "expected_delivery_date": "2025-11-10",
+    "actual_delivery_date": "2025-11-08",
+    "shipping_address": {
+      "street": "Europaweg 130",
+      "postal_code": "9723 AT",
+      "city": "Groningen",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "APL-IP16P-128",
+        "product_name": "iPhone 16 Plus",
+        "quantity": 1,
+        "unit_price": 999.0
+      },
+      {
+        "sku": "ACC-USBC-FC",
+        "product_name": "USB-C Fast Charge Cable 1.5m",
+        "quantity": 1,
+        "unit_price": 29.99
+      },
+      {
+        "sku": "ACC-CASE-CLR",
+        "product_name": "Clear Protective Case",
+        "quantity": 1,
+        "unit_price": 24.99
+      },
+      {
+        "sku": "ESIM-5GB-30",
+        "product_name": "eSIM Activation - 5GB/30 days",
+        "quantity": 1,
+        "unit_price": 15.0
+      }
+    ]
+  },
+  {
+    "order_id": "96096",
+    "customer_id": "CUST-63318",
+    "account_number": "ACC-63318",
+    "order_date": "2026-11-07",
+    "status": "Delivered",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 1048.98,
+    "invoice_id": "INV-2026-9696",
+    "purchase_order_number": "PO-63318-996",
+    "shipping_method": "Standard",
+    "expected_delivery_date": "2026-11-10",
+    "actual_delivery_date": "2026-11-08",
+    "shipping_address": {
+      "street": "Laan van Meerdervoort 52",
+      "postal_code": "2517 AM",
+      "city": "Den Haag",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "APL-IP17-128",
+        "product_name": "iPhone 17",
+        "quantity": 1,
+        "unit_price": 949.0
+      },
+      {
+        "sku": "ACC-USBC-2M",
+        "product_name": "USB-C to USB-C Cable 2m",
+        "quantity": 1,
+        "unit_price": 24.99
+      },
+      {
+        "sku": "ACC-CASE-SIL",
+        "product_name": "Silicone Phone Case",
+        "quantity": 1,
+        "unit_price": 29.99
+      },
+      {
+        "sku": "ESIM-UNL-30",
+        "product_name": "eSIM Activation - Unlimited/30 days",
+        "quantity": 1,
+        "unit_price": 45.0
+      }
+    ]
+  },
+  {
+    "order_id": "96097",
+    "customer_id": "CUST-74105",
+    "account_number": "ACC-74105",
+    "order_date": "2026-03-16",
+    "status": "Processing",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 998.98,
+    "invoice_id": "INV-2026-9697",
+    "purchase_order_number": "PO-74105-997",
+    "shipping_method": "Standard",
+    "expected_delivery_date": "2026-03-24",
+    "actual_delivery_date": null,
+    "shipping_address": {
+      "street": "Ginnekenweg 21",
+      "postal_code": "4818 JA",
+      "city": "Breda",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "SAM-S26-128",
+        "product_name": "Samsung Galaxy S26",
+        "quantity": 1,
+        "unit_price": 899.0
+      },
+      {
+        "sku": "ACC-USBC-FC",
+        "product_name": "USB-C Fast Charge Cable 1.5m",
+        "quantity": 1,
+        "unit_price": 29.99
+      },
+      {
+        "sku": "ACC-CASE-CLR",
+        "product_name": "Clear Protective Case",
+        "quantity": 1,
+        "unit_price": 24.99
+      },
+      {
+        "sku": "ESIM-UNL-30",
+        "product_name": "eSIM Activation - Unlimited/30 days",
+        "quantity": 1,
+        "unit_price": 45.0
+      }
+    ]
+  },
+  {
+    "order_id": "96098",
+    "customer_id": "CUST-85276",
+    "account_number": "ACC-85276",
+    "order_date": "2026-05-23",
+    "status": "Delivered",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 9594.9,
+    "invoice_id": "INV-2026-9698",
+    "purchase_order_number": "PO-85276-998",
+    "shipping_method": "Standard",
+    "expected_delivery_date": "2026-06-02",
+    "actual_delivery_date": "2026-06-02",
+    "shipping_address": {
+      "street": "Venrayseweg 5",
+      "postal_code": "5928 NZ",
+      "city": "Venlo",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "SAM-ZF5-256",
+        "product_name": "Samsung Galaxy Z Fold5",
+        "quantity": 5,
+        "unit_price": 1799.0
+      },
+      {
+        "sku": "ACC-USBC-2M",
+        "product_name": "USB-C to USB-C Cable 2m",
+        "quantity": 5,
+        "unit_price": 24.99
+      },
+      {
+        "sku": "ACC-CASE-LEA",
+        "product_name": "Leather Wallet Case",
+        "quantity": 5,
+        "unit_price": 49.99
+      },
+      {
+        "sku": "ESIM-UNL-30",
+        "product_name": "eSIM Activation - Unlimited/30 days",
+        "quantity": 5,
+        "unit_price": 45.0
+      }
+    ]
+  },
+  {
+    "order_id": "96099",
+    "customer_id": "CUST-96430",
+    "account_number": "ACC-96430",
+    "order_date": "2025-01-29",
+    "status": "Delivered",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 1076.98,
+    "invoice_id": "INV-2026-9699",
+    "purchase_order_number": "PO-96430-999",
+    "shipping_method": "Standard",
+    "expected_delivery_date": "2025-02-08",
+    "actual_delivery_date": "2025-02-07",
+    "shipping_address": {
+      "street": "Veluwelaan 3",
+      "postal_code": "7311 AB",
+      "city": "Apeldoorn",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "SAM-S24P-256",
+        "product_name": "Samsung Galaxy S24+",
+        "quantity": 1,
+        "unit_price": 999.0
+      },
+      {
+        "sku": "ACC-USBC-BR",
+        "product_name": "Braided USB-C Cable 1m",
+        "quantity": 1,
+        "unit_price": 22.99
+      },
+      {
+        "sku": "ACC-CASE-RUG",
+        "product_name": "Rugged Armor Case",
+        "quantity": 1,
+        "unit_price": 39.99
+      },
+      {
+        "sku": "ESIM-5GB-30",
+        "product_name": "eSIM Activation - 5GB/30 days",
+        "quantity": 1,
+        "unit_price": 15.0
+      }
+    ]
+  },
+  {
+    "order_id": "96100",
+    "customer_id": "CUST-10452",
+    "account_number": "ACC-10452",
+    "order_date": "2026-05-12",
+    "status": "Delivered",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 1793.96,
+    "invoice_id": "INV-2026-9700",
+    "purchase_order_number": "PO-10452-1000",
+    "shipping_method": "Express",
+    "expected_delivery_date": "2026-05-18",
+    "actual_delivery_date": "2026-05-16",
+    "shipping_address": {
+      "street": "Industrieweg 12",
+      "postal_code": "3542 AD",
+      "city": "Utrecht",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "SAM-S23-128",
+        "product_name": "Samsung Galaxy S23",
+        "quantity": 2,
+        "unit_price": 799.0
+      },
+      {
+        "sku": "ACC-USBC-BR",
+        "product_name": "Braided USB-C Cable 1m",
+        "quantity": 2,
+        "unit_price": 22.99
+      },
+      {
+        "sku": "ACC-CASE-RUG",
+        "product_name": "Rugged Armor Case",
+        "quantity": 2,
+        "unit_price": 39.99
+      },
+      {
+        "sku": "ESIM-20GB-60",
+        "product_name": "eSIM Activation - 20GB/60 days",
+        "quantity": 2,
+        "unit_price": 35.0
+      }
+    ]
+  },
+  {
+    "order_id": "96101",
+    "customer_id": "CUST-88210",
+    "account_number": "ACC-88210",
+    "order_date": "2025-02-22",
+    "status": "Delivered",
+    "priority": "High",
+    "currency": "EUR",
+    "total_amount": 1508.98,
+    "invoice_id": "INV-2026-9701",
+    "purchase_order_number": "PO-88210-1001",
+    "shipping_method": "Standard",
+    "expected_delivery_date": "2025-02-26",
+    "actual_delivery_date": "2025-02-26",
+    "shipping_address": {
+      "street": "Havenstraat 44",
+      "postal_code": "3011 TB",
+      "city": "Rotterdam",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "SAM-S26U-256",
+        "product_name": "Samsung Galaxy S26 Ultra",
+        "quantity": 1,
+        "unit_price": 1399.0
+      },
+      {
+        "sku": "ACC-USBC-2M",
+        "product_name": "USB-C to USB-C Cable 2m",
+        "quantity": 1,
+        "unit_price": 24.99
+      },
+      {
+        "sku": "ACC-CASE-LEA",
+        "product_name": "Leather Wallet Case",
+        "quantity": 1,
+        "unit_price": 49.99
+      },
+      {
+        "sku": "ESIM-20GB-60",
+        "product_name": "eSIM Activation - 20GB/60 days",
+        "quantity": 1,
+        "unit_price": 35.0
+      }
+    ]
+  },
+  {
+    "order_id": "96102",
+    "customer_id": "CUST-20311",
+    "account_number": "ACC-20311",
+    "order_date": "2026-07-22",
+    "status": "Return Requested",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 1291.98,
+    "invoice_id": "INV-2026-9702",
+    "purchase_order_number": "PO-20311-1002",
+    "shipping_method": "Standard",
+    "expected_delivery_date": "2026-07-31",
+    "actual_delivery_date": null,
+    "shipping_address": {
+      "street": "Zwartewaterallee 9",
+      "postal_code": "8013 DK",
+      "city": "Zwolle",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "SAM-S23U-256",
+        "product_name": "Samsung Galaxy S23 Ultra",
+        "quantity": 1,
+        "unit_price": 1199.0
+      },
+      {
+        "sku": "ACC-USBC-BR",
+        "product_name": "Braided USB-C Cable 1m",
+        "quantity": 1,
+        "unit_price": 22.99
+      },
+      {
+        "sku": "ACC-CASE-MAG",
+        "product_name": "MagSafe Compatible Case",
+        "quantity": 1,
+        "unit_price": 34.99
+      },
+      {
+        "sku": "ESIM-20GB-60",
+        "product_name": "eSIM Activation - 20GB/60 days",
+        "quantity": 1,
+        "unit_price": 35.0
+      }
+    ]
+  },
+  {
+    "order_id": "96103",
+    "customer_id": "CUST-30587",
+    "account_number": "ACC-30587",
+    "order_date": "2025-10-28",
+    "status": "Delivered",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 903.98,
+    "invoice_id": "INV-2026-9703",
+    "purchase_order_number": "PO-30587-1003",
+    "shipping_method": "Standard",
+    "expected_delivery_date": "2025-11-07",
+    "actual_delivery_date": "2025-11-06",
+    "shipping_address": {
+      "street": "Strijp-S 17",
+      "postal_code": "5617 AB",
+      "city": "Eindhoven",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "SAM-S24-128",
+        "product_name": "Samsung Galaxy S24",
+        "quantity": 1,
+        "unit_price": 799.0
+      },
+      {
+        "sku": "ACC-USBC-FC",
+        "product_name": "USB-C Fast Charge Cable 1.5m",
+        "quantity": 1,
+        "unit_price": 29.99
+      },
+      {
+        "sku": "ACC-CASE-SIL",
+        "product_name": "Silicone Phone Case",
+        "quantity": 1,
+        "unit_price": 29.99
+      },
+      {
+        "sku": "ESIM-UNL-30",
+        "product_name": "eSIM Activation - Unlimited/30 days",
+        "quantity": 1,
+        "unit_price": 45.0
+      }
+    ]
+  },
+  {
+    "order_id": "96104",
+    "customer_id": "CUST-41920",
+    "account_number": "ACC-41920",
+    "order_date": "2026-11-06",
+    "status": "Backordered",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 1083.98,
+    "invoice_id": "INV-2026-9704",
+    "purchase_order_number": "PO-41920-1004",
+    "shipping_method": "Standard",
+    "expected_delivery_date": "2026-11-13",
+    "actual_delivery_date": null,
+    "shipping_address": {
+      "street": "Rijnsburgerweg 88",
+      "postal_code": "2333 AA",
+      "city": "Leiden",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "APL-IP16P-128",
+        "product_name": "iPhone 16 Plus",
+        "quantity": 1,
+        "unit_price": 999.0
+      },
+      {
+        "sku": "ACC-USBC-1M",
+        "product_name": "USB-C to USB-C Cable 1m",
+        "quantity": 1,
+        "unit_price": 19.99
+      },
+      {
+        "sku": "ACC-CASE-LEA",
+        "product_name": "Leather Wallet Case",
+        "quantity": 1,
+        "unit_price": 49.99
+      },
+      {
+        "sku": "ESIM-5GB-30",
+        "product_name": "eSIM Activation - 5GB/30 days",
+        "quantity": 1,
+        "unit_price": 15.0
+      }
+    ]
+  },
+  {
+    "order_id": "96105",
+    "customer_id": "CUST-52044",
+    "account_number": "ACC-52044",
+    "order_date": "2026-11-03",
+    "status": "Delivered",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 1278.98,
+    "invoice_id": "INV-2026-9705",
+    "purchase_order_number": "PO-52044-1005",
+    "shipping_method": "Express",
+    "expected_delivery_date": "2026-11-09",
+    "actual_delivery_date": "2026-11-09",
+    "shipping_address": {
+      "street": "Europaweg 130",
+      "postal_code": "9723 AT",
+      "city": "Groningen",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "APL-IP16PR-128",
+        "product_name": "iPhone 16 Pro",
+        "quantity": 1,
+        "unit_price": 1199.0
+      },
+      {
+        "sku": "ACC-USBC-1M",
+        "product_name": "USB-C to USB-C Cable 1m",
+        "quantity": 1,
+        "unit_price": 19.99
+      },
+      {
+        "sku": "ACC-CASE-MAG",
+        "product_name": "MagSafe Compatible Case",
+        "quantity": 1,
+        "unit_price": 34.99
+      },
+      {
+        "sku": "ESIM-10GB-30",
+        "product_name": "eSIM Activation - 10GB/30 days",
+        "quantity": 1,
+        "unit_price": 25.0
+      }
+    ]
+  },
+  {
+    "order_id": "96106",
+    "customer_id": "CUST-63318",
+    "account_number": "ACC-63318",
+    "order_date": "2025-09-10",
+    "status": "Backordered",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 1903.98,
+    "invoice_id": "INV-2026-9706",
+    "purchase_order_number": "PO-63318-1006",
+    "shipping_method": "Standard",
+    "expected_delivery_date": "2025-09-17",
+    "actual_delivery_date": null,
+    "shipping_address": {
+      "street": "Laan van Meerdervoort 52",
+      "postal_code": "2517 AM",
+      "city": "Den Haag",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "SAM-ZF5-256",
+        "product_name": "Samsung Galaxy Z Fold5",
+        "quantity": 1,
+        "unit_price": 1799.0
+      },
+      {
+        "sku": "ACC-USBC-2M",
+        "product_name": "USB-C to USB-C Cable 2m",
+        "quantity": 1,
+        "unit_price": 24.99
+      },
+      {
+        "sku": "ACC-CASE-MAG",
+        "product_name": "MagSafe Compatible Case",
+        "quantity": 1,
+        "unit_price": 34.99
+      },
+      {
+        "sku": "ESIM-UNL-30",
+        "product_name": "eSIM Activation - Unlimited/30 days",
+        "quantity": 1,
+        "unit_price": 45.0
+      }
+    ]
+  },
+  {
+    "order_id": "96107",
+    "customer_id": "CUST-74105",
+    "account_number": "ACC-74105",
+    "order_date": "2025-05-07",
+    "status": "Delivered",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 5944.9,
+    "invoice_id": "INV-2026-9707",
+    "purchase_order_number": "PO-74105-1007",
+    "shipping_method": "Standard",
+    "expected_delivery_date": "2025-05-15",
+    "actual_delivery_date": "2025-05-15",
+    "shipping_address": {
+      "street": "Ginnekenweg 21",
+      "postal_code": "4818 JA",
+      "city": "Breda",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "GOO-P9PXL-256",
+        "product_name": "Google Pixel 9 Pro XL",
+        "quantity": 5,
+        "unit_price": 1099.0
+      },
+      {
+        "sku": "ACC-USBC-1M",
+        "product_name": "USB-C to USB-C Cable 1m",
+        "quantity": 5,
+        "unit_price": 19.99
+      },
+      {
+        "sku": "ACC-CASE-CLR",
+        "product_name": "Clear Protective Case",
+        "quantity": 5,
+        "unit_price": 24.99
+      },
+      {
+        "sku": "ESIM-UNL-30",
+        "product_name": "eSIM Activation - Unlimited/30 days",
+        "quantity": 5,
+        "unit_price": 45.0
+      }
+    ]
+  },
+  {
+    "order_id": "96108",
+    "customer_id": "CUST-85276",
+    "account_number": "ACC-85276",
+    "order_date": "2026-07-07",
+    "status": "In Transit",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 1043.98,
+    "invoice_id": "INV-2026-9708",
+    "purchase_order_number": "PO-85276-1008",
+    "shipping_method": "Standard",
+    "expected_delivery_date": "2026-07-17",
+    "actual_delivery_date": null,
+    "shipping_address": {
+      "street": "Venrayseweg 5",
+      "postal_code": "5928 NZ",
+      "city": "Venlo",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "APL-IP17-128",
+        "product_name": "iPhone 17",
+        "quantity": 1,
+        "unit_price": 949.0
+      },
+      {
+        "sku": "ACC-USBC-1M",
+        "product_name": "USB-C to USB-C Cable 1m",
+        "quantity": 1,
+        "unit_price": 19.99
+      },
+      {
+        "sku": "ACC-CASE-LEA",
+        "product_name": "Leather Wallet Case",
+        "quantity": 1,
+        "unit_price": 49.99
+      },
+      {
+        "sku": "ESIM-10GB-30",
+        "product_name": "eSIM Activation - 10GB/30 days",
+        "quantity": 1,
+        "unit_price": 25.0
+      }
+    ]
+  },
+  {
+    "order_id": "96109",
+    "customer_id": "CUST-96430",
+    "account_number": "ACC-96430",
+    "order_date": "2025-02-28",
+    "status": "Delivered",
+    "priority": "High",
+    "currency": "EUR",
+    "total_amount": 1536.98,
+    "invoice_id": "INV-2026-9709",
+    "purchase_order_number": "PO-96430-1009",
+    "shipping_method": "Standard",
+    "expected_delivery_date": "2025-03-03",
+    "actual_delivery_date": "2025-03-02",
+    "shipping_address": {
+      "street": "Veluwelaan 3",
+      "postal_code": "7311 AB",
+      "city": "Apeldoorn",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "APL-IP17PM-256",
+        "product_name": "iPhone 17 Pro Max",
+        "quantity": 1,
+        "unit_price": 1449.0
+      },
+      {
+        "sku": "ACC-USBC-BR",
+        "product_name": "Braided USB-C Cable 1m",
+        "quantity": 1,
+        "unit_price": 22.99
+      },
+      {
+        "sku": "ACC-CASE-SIL",
+        "product_name": "Silicone Phone Case",
+        "quantity": 1,
+        "unit_price": 29.99
+      },
+      {
+        "sku": "ESIM-20GB-60",
+        "product_name": "eSIM Activation - 20GB/60 days",
+        "quantity": 1,
+        "unit_price": 35.0
+      }
+    ]
+  },
+  {
+    "order_id": "96110",
+    "customer_id": "CUST-10452",
+    "account_number": "ACC-10452",
+    "order_date": "2026-04-14",
+    "status": "In Transit",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 908.98,
+    "invoice_id": "INV-2026-9710",
+    "purchase_order_number": "PO-10452-1010",
+    "shipping_method": "Express",
+    "expected_delivery_date": "2026-04-19",
+    "actual_delivery_date": null,
+    "shipping_address": {
+      "street": "Industrieweg 12",
+      "postal_code": "3542 AD",
+      "city": "Utrecht",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "SAM-S23-128",
+        "product_name": "Samsung Galaxy S23",
+        "quantity": 1,
+        "unit_price": 799.0
+      },
+      {
+        "sku": "ACC-USBC-2M",
+        "product_name": "USB-C to USB-C Cable 2m",
+        "quantity": 1,
+        "unit_price": 24.99
+      },
+      {
+        "sku": "ACC-CASE-RUG",
+        "product_name": "Rugged Armor Case",
+        "quantity": 1,
+        "unit_price": 39.99
+      },
+      {
+        "sku": "ESIM-UNL-30",
+        "product_name": "eSIM Activation - Unlimited/30 days",
+        "quantity": 1,
+        "unit_price": 45.0
+      }
+    ]
+  },
+  {
+    "order_id": "96111",
+    "customer_id": "CUST-88210",
+    "account_number": "ACC-88210",
+    "order_date": "2026-09-18",
+    "status": "Delivered",
+    "priority": "High",
+    "currency": "EUR",
+    "total_amount": 808.98,
+    "invoice_id": "INV-2026-9711",
+    "purchase_order_number": "PO-88210-1011",
+    "shipping_method": "Standard",
+    "expected_delivery_date": "2026-09-22",
+    "actual_delivery_date": "2026-09-20",
+    "shipping_address": {
+      "street": "Havenstraat 44",
+      "postal_code": "3011 TB",
+      "city": "Rotterdam",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "GOO-P8-128",
+        "product_name": "Google Pixel 8",
+        "quantity": 1,
+        "unit_price": 699.0
+      },
+      {
+        "sku": "ACC-USBC-2M",
+        "product_name": "USB-C to USB-C Cable 2m",
+        "quantity": 1,
+        "unit_price": 24.99
+      },
+      {
+        "sku": "ACC-CASE-LEA",
+        "product_name": "Leather Wallet Case",
+        "quantity": 1,
+        "unit_price": 49.99
+      },
+      {
+        "sku": "ESIM-20GB-60",
+        "product_name": "eSIM Activation - 20GB/60 days",
+        "quantity": 1,
+        "unit_price": 35.0
+      }
+    ]
+  },
+  {
+    "order_id": "96112",
+    "customer_id": "CUST-20311",
+    "account_number": "ACC-20311",
+    "order_date": "2026-03-14",
+    "status": "Backordered",
+    "priority": "High",
+    "currency": "EUR",
+    "total_amount": 1323.98,
+    "invoice_id": "INV-2026-9712",
+    "purchase_order_number": "PO-20311-1012",
+    "shipping_method": "Standard",
+    "expected_delivery_date": "2026-03-23",
+    "actual_delivery_date": null,
+    "shipping_address": {
+      "street": "Zwartewaterallee 9",
+      "postal_code": "8013 DK",
+      "city": "Zwolle",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "SAM-S23U-256",
+        "product_name": "Samsung Galaxy S23 Ultra",
+        "quantity": 1,
+        "unit_price": 1199.0
+      },
+      {
+        "sku": "ACC-USBC-FC",
+        "product_name": "USB-C Fast Charge Cable 1.5m",
+        "quantity": 1,
+        "unit_price": 29.99
+      },
+      {
+        "sku": "ACC-CASE-LEA",
+        "product_name": "Leather Wallet Case",
+        "quantity": 1,
+        "unit_price": 49.99
+      },
+      {
+        "sku": "ESIM-UNL-30",
+        "product_name": "eSIM Activation - Unlimited/30 days",
+        "quantity": 1,
+        "unit_price": 45.0
+      }
+    ]
+  },
+  {
+    "order_id": "96113",
+    "customer_id": "CUST-30587",
+    "account_number": "ACC-30587",
+    "order_date": "2026-02-02",
+    "status": "Processing",
+    "priority": "High",
+    "currency": "EUR",
+    "total_amount": 1083.98,
+    "invoice_id": "INV-2026-9713",
+    "purchase_order_number": "PO-30587-1013",
+    "shipping_method": "Standard",
+    "expected_delivery_date": "2026-02-06",
+    "actual_delivery_date": null,
+    "shipping_address": {
+      "street": "Strijp-S 17",
+      "postal_code": "5617 AB",
+      "city": "Eindhoven",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "SAM-S23P-256",
+        "product_name": "Samsung Galaxy S23+",
+        "quantity": 1,
+        "unit_price": 999.0
+      },
+      {
+        "sku": "ACC-USBC-1M",
+        "product_name": "USB-C to USB-C Cable 1m",
+        "quantity": 1,
+        "unit_price": 19.99
+      },
+      {
+        "sku": "ACC-CASE-LEA",
+        "product_name": "Leather Wallet Case",
+        "quantity": 1,
+        "unit_price": 49.99
+      },
+      {
+        "sku": "ESIM-5GB-30",
+        "product_name": "eSIM Activation - 5GB/30 days",
+        "quantity": 1,
+        "unit_price": 15.0
+      }
+    ]
+  },
+  {
+    "order_id": "96114",
+    "customer_id": "CUST-41920",
+    "account_number": "ACC-41920",
+    "order_date": "2026-01-31",
+    "status": "Processing",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 796.98,
+    "invoice_id": "INV-2026-9714",
+    "purchase_order_number": "PO-41920-1014",
+    "shipping_method": "Standard",
+    "expected_delivery_date": "2026-02-08",
+    "actual_delivery_date": null,
+    "shipping_address": {
+      "street": "Rijnsburgerweg 88",
+      "postal_code": "2333 AA",
+      "city": "Leiden",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "GOO-P8-128",
+        "product_name": "Google Pixel 8",
+        "quantity": 1,
+        "unit_price": 699.0
+      },
+      {
+        "sku": "ACC-USBC-BR",
+        "product_name": "Braided USB-C Cable 1m",
+        "quantity": 1,
+        "unit_price": 22.99
+      },
+      {
+        "sku": "ACC-CASE-RUG",
+        "product_name": "Rugged Armor Case",
+        "quantity": 1,
+        "unit_price": 39.99
+      },
+      {
+        "sku": "ESIM-20GB-60",
+        "product_name": "eSIM Activation - 20GB/60 days",
+        "quantity": 1,
+        "unit_price": 35.0
+      }
+    ]
+  },
+  {
+    "order_id": "96115",
+    "customer_id": "CUST-52044",
+    "account_number": "ACC-52044",
+    "order_date": "2025-03-08",
+    "status": "Delivered",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 1383.98,
+    "invoice_id": "INV-2026-9715",
+    "purchase_order_number": "PO-52044-1015",
+    "shipping_method": "Express",
+    "expected_delivery_date": "2025-03-16",
+    "actual_delivery_date": "2025-03-16",
+    "shipping_address": {
+      "street": "Europaweg 130",
+      "postal_code": "9723 AT",
+      "city": "Groningen",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "APL-IP18PR-128",
+        "product_name": "iPhone 18 Pro",
+        "quantity": 1,
+        "unit_price": 1299.0
+      },
+      {
+        "sku": "ACC-USBC-2M",
+        "product_name": "USB-C to USB-C Cable 2m",
+        "quantity": 1,
+        "unit_price": 24.99
+      },
+      {
+        "sku": "ACC-CASE-CLR",
+        "product_name": "Clear Protective Case",
+        "quantity": 1,
+        "unit_price": 24.99
+      },
+      {
+        "sku": "ESIM-20GB-60",
+        "product_name": "eSIM Activation - 20GB/60 days",
+        "quantity": 1,
+        "unit_price": 35.0
+      }
+    ]
+  },
+  {
+    "order_id": "96116",
+    "customer_id": "CUST-63318",
+    "account_number": "ACC-63318",
+    "order_date": "2025-05-05",
+    "status": "Backordered",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 1388.98,
+    "invoice_id": "INV-2026-9716",
+    "purchase_order_number": "PO-63318-1016",
+    "shipping_method": "Express",
+    "expected_delivery_date": "2025-05-09",
+    "actual_delivery_date": null,
+    "shipping_address": {
+      "street": "Laan van Meerdervoort 52",
+      "postal_code": "2517 AM",
+      "city": "Den Haag",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "SAM-S24U-256",
+        "product_name": "Samsung Galaxy S24 Ultra",
+        "quantity": 1,
+        "unit_price": 1299.0
+      },
+      {
+        "sku": "ACC-USBC-2M",
+        "product_name": "USB-C to USB-C Cable 2m",
+        "quantity": 1,
+        "unit_price": 24.99
+      },
+      {
+        "sku": "ACC-CASE-LEA",
+        "product_name": "Leather Wallet Case",
+        "quantity": 1,
+        "unit_price": 49.99
+      },
+      {
+        "sku": "ESIM-5GB-30",
+        "product_name": "eSIM Activation - 5GB/30 days",
+        "quantity": 1,
+        "unit_price": 15.0
+      }
+    ]
+  },
+  {
+    "order_id": "96117",
+    "customer_id": "CUST-74105",
+    "account_number": "ACC-74105",
+    "order_date": "2026-11-19",
+    "status": "Delivered",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 1083.98,
+    "invoice_id": "INV-2026-9717",
+    "purchase_order_number": "PO-74105-1017",
+    "shipping_method": "Standard",
+    "expected_delivery_date": "2026-11-26",
+    "actual_delivery_date": "2026-11-24",
+    "shipping_address": {
+      "street": "Ginnekenweg 21",
+      "postal_code": "4818 JA",
+      "city": "Breda",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "GOO-P9P-128",
+        "product_name": "Google Pixel 9 Pro",
+        "quantity": 1,
+        "unit_price": 999.0
+      },
+      {
+        "sku": "ACC-USBC-FC",
+        "product_name": "USB-C Fast Charge Cable 1.5m",
+        "quantity": 1,
+        "unit_price": 29.99
+      },
+      {
+        "sku": "ACC-CASE-RUG",
+        "product_name": "Rugged Armor Case",
+        "quantity": 1,
+        "unit_price": 39.99
+      },
+      {
+        "sku": "ESIM-5GB-30",
+        "product_name": "eSIM Activation - 5GB/30 days",
+        "quantity": 1,
+        "unit_price": 15.0
+      }
+    ]
+  },
+  {
+    "order_id": "96118",
+    "customer_id": "CUST-85276",
+    "account_number": "ACC-85276",
+    "order_date": "2025-06-10",
+    "status": "Return Requested",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 1108.98,
+    "invoice_id": "INV-2026-9718",
+    "purchase_order_number": "PO-85276-1018",
+    "shipping_method": "Standard",
+    "expected_delivery_date": "2025-06-13",
+    "actual_delivery_date": null,
+    "shipping_address": {
+      "street": "Venrayseweg 5",
+      "postal_code": "5928 NZ",
+      "city": "Venlo",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "SAM-S23P-256",
+        "product_name": "Samsung Galaxy S23+",
+        "quantity": 1,
+        "unit_price": 999.0
+      },
+      {
+        "sku": "ACC-USBC-2M",
+        "product_name": "USB-C to USB-C Cable 2m",
+        "quantity": 1,
+        "unit_price": 24.99
+      },
+      {
+        "sku": "ACC-CASE-LEA",
+        "product_name": "Leather Wallet Case",
+        "quantity": 1,
+        "unit_price": 49.99
+      },
+      {
+        "sku": "ESIM-20GB-60",
+        "product_name": "eSIM Activation - 20GB/60 days",
+        "quantity": 1,
+        "unit_price": 35.0
+      }
+    ]
+  },
+  {
+    "order_id": "96119",
+    "customer_id": "CUST-96430",
+    "account_number": "ACC-96430",
+    "order_date": "2025-06-25",
+    "status": "Backordered",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 1463.98,
+    "invoice_id": "INV-2026-9719",
+    "purchase_order_number": "PO-96430-1019",
+    "shipping_method": "Express",
+    "expected_delivery_date": "2025-06-29",
+    "actual_delivery_date": null,
+    "shipping_address": {
+      "street": "Veluwelaan 3",
+      "postal_code": "7311 AB",
+      "city": "Apeldoorn",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "APL-IP15PM-256",
+        "product_name": "iPhone 15 Pro Max",
+        "quantity": 1,
+        "unit_price": 1399.0
+      },
+      {
+        "sku": "ACC-USBC-2M",
+        "product_name": "USB-C to USB-C Cable 2m",
+        "quantity": 1,
+        "unit_price": 24.99
+      },
+      {
+        "sku": "ACC-CASE-CLR",
+        "product_name": "Clear Protective Case",
+        "quantity": 1,
+        "unit_price": 24.99
+      },
+      {
+        "sku": "ESIM-5GB-30",
+        "product_name": "eSIM Activation - 5GB/30 days",
+        "quantity": 1,
+        "unit_price": 15.0
+      }
+    ]
+  },
+  {
+    "order_id": "96120",
+    "customer_id": "CUST-10452",
+    "account_number": "ACC-10452",
+    "order_date": "2025-10-20",
+    "status": "Cancelled",
+    "priority": "High",
+    "currency": "EUR",
+    "total_amount": 918.98,
+    "invoice_id": "INV-2026-9720",
+    "purchase_order_number": "PO-10452-1020",
+    "shipping_method": "Standard",
+    "expected_delivery_date": null,
+    "actual_delivery_date": null,
+    "shipping_address": {
+      "street": "Industrieweg 12",
+      "postal_code": "3542 AD",
+      "city": "Utrecht",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "SAM-S25-128",
+        "product_name": "Samsung Galaxy S25",
+        "quantity": 1,
+        "unit_price": 849.0
+      },
+      {
+        "sku": "ACC-USBC-FC",
+        "product_name": "USB-C Fast Charge Cable 1.5m",
+        "quantity": 1,
+        "unit_price": 29.99
+      },
+      {
+        "sku": "ACC-CASE-CLR",
+        "product_name": "Clear Protective Case",
+        "quantity": 1,
+        "unit_price": 24.99
+      },
+      {
+        "sku": "ESIM-5GB-30",
+        "product_name": "eSIM Activation - 5GB/30 days",
+        "quantity": 1,
+        "unit_price": 15.0
+      }
+    ]
+  },
+  {
+    "order_id": "96121",
+    "customer_id": "CUST-88210",
+    "account_number": "ACC-88210",
+    "order_date": "2025-05-08",
+    "status": "Delivered",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 5887.92,
+    "invoice_id": "INV-2026-9721",
+    "purchase_order_number": "PO-88210-1021",
+    "shipping_method": "Standard",
+    "expected_delivery_date": "2025-05-15",
+    "actual_delivery_date": "2025-05-15",
+    "shipping_address": {
+      "street": "Havenstraat 44",
+      "postal_code": "3011 TB",
+      "city": "Rotterdam",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "APL-IP16PM-256",
+        "product_name": "iPhone 16 Pro Max",
+        "quantity": 4,
+        "unit_price": 1399.0
+      },
+      {
+        "sku": "ACC-USBC-BR",
+        "product_name": "Braided USB-C Cable 1m",
+        "quantity": 4,
+        "unit_price": 22.99
+      },
+      {
+        "sku": "ACC-CASE-MAG",
+        "product_name": "MagSafe Compatible Case",
+        "quantity": 4,
+        "unit_price": 34.99
+      },
+      {
+        "sku": "ESIM-5GB-30",
+        "product_name": "eSIM Activation - 5GB/30 days",
+        "quantity": 4,
+        "unit_price": 15.0
+      }
+    ]
+  },
+  {
+    "order_id": "96122",
+    "customer_id": "CUST-20311",
+    "account_number": "ACC-20311",
+    "order_date": "2025-08-19",
+    "status": "Processing",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 803.98,
+    "invoice_id": "INV-2026-9722",
+    "purchase_order_number": "PO-20311-1022",
+    "shipping_method": "Express",
+    "expected_delivery_date": "2025-08-27",
+    "actual_delivery_date": null,
+    "shipping_address": {
+      "street": "Zwartewaterallee 9",
+      "postal_code": "8013 DK",
+      "city": "Zwolle",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "GOO-P8-128",
+        "product_name": "Google Pixel 8",
+        "quantity": 1,
+        "unit_price": 699.0
+      },
+      {
+        "sku": "ACC-USBC-1M",
+        "product_name": "USB-C to USB-C Cable 1m",
+        "quantity": 1,
+        "unit_price": 19.99
+      },
+      {
+        "sku": "ACC-CASE-LEA",
+        "product_name": "Leather Wallet Case",
+        "quantity": 1,
+        "unit_price": 49.99
+      },
+      {
+        "sku": "ESIM-20GB-60",
+        "product_name": "eSIM Activation - 20GB/60 days",
+        "quantity": 1,
+        "unit_price": 35.0
+      }
+    ]
+  },
+  {
+    "order_id": "96123",
+    "customer_id": "CUST-30587",
+    "account_number": "ACC-30587",
+    "order_date": "2026-02-08",
+    "status": "Delivered",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 1286.98,
+    "invoice_id": "INV-2026-9723",
+    "purchase_order_number": "PO-30587-1023",
+    "shipping_method": "Express",
+    "expected_delivery_date": "2026-02-12",
+    "actual_delivery_date": "2026-02-11",
+    "shipping_address": {
+      "street": "Strijp-S 17",
+      "postal_code": "5617 AB",
+      "city": "Eindhoven",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "APL-IP15PR-128",
+        "product_name": "iPhone 15 Pro",
+        "quantity": 1,
+        "unit_price": 1199.0
+      },
+      {
+        "sku": "ACC-USBC-BR",
+        "product_name": "Braided USB-C Cable 1m",
+        "quantity": 1,
+        "unit_price": 22.99
+      },
+      {
+        "sku": "ACC-CASE-SIL",
+        "product_name": "Silicone Phone Case",
+        "quantity": 1,
+        "unit_price": 29.99
+      },
+      {
+        "sku": "ESIM-20GB-60",
+        "product_name": "eSIM Activation - 20GB/60 days",
+        "quantity": 1,
+        "unit_price": 35.0
+      }
+    ]
+  },
+  {
+    "order_id": "96124",
+    "customer_id": "CUST-41920",
+    "account_number": "ACC-41920",
+    "order_date": "2025-12-01",
+    "status": "Return Requested",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 883.98,
+    "invoice_id": "INV-2026-9724",
+    "purchase_order_number": "PO-41920-1024",
+    "shipping_method": "Standard",
+    "expected_delivery_date": "2025-12-10",
+    "actual_delivery_date": null,
+    "shipping_address": {
+      "street": "Rijnsburgerweg 88",
+      "postal_code": "2333 AA",
+      "city": "Leiden",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "GOO-P9-128",
+        "product_name": "Google Pixel 9",
+        "quantity": 1,
+        "unit_price": 799.0
+      },
+      {
+        "sku": "ACC-USBC-1M",
+        "product_name": "USB-C to USB-C Cable 1m",
+        "quantity": 1,
+        "unit_price": 19.99
+      },
+      {
+        "sku": "ACC-CASE-LEA",
+        "product_name": "Leather Wallet Case",
+        "quantity": 1,
+        "unit_price": 49.99
+      },
+      {
+        "sku": "ESIM-5GB-30",
+        "product_name": "eSIM Activation - 5GB/30 days",
+        "quantity": 1,
+        "unit_price": 15.0
+      }
+    ]
+  },
+  {
+    "order_id": "96125",
+    "customer_id": "CUST-52044",
+    "account_number": "ACC-52044",
+    "order_date": "2025-07-09",
+    "status": "Cancelled",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 1308.98,
+    "invoice_id": "INV-2026-9725",
+    "purchase_order_number": "PO-52044-1025",
+    "shipping_method": "Standard",
+    "expected_delivery_date": null,
+    "actual_delivery_date": null,
+    "shipping_address": {
+      "street": "Europaweg 130",
+      "postal_code": "9723 AT",
+      "city": "Groningen",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "SAM-S23U-256",
+        "product_name": "Samsung Galaxy S23 Ultra",
+        "quantity": 1,
+        "unit_price": 1199.0
+      },
+      {
+        "sku": "ACC-USBC-2M",
+        "product_name": "USB-C to USB-C Cable 2m",
+        "quantity": 1,
+        "unit_price": 24.99
+      },
+      {
+        "sku": "ACC-CASE-LEA",
+        "product_name": "Leather Wallet Case",
+        "quantity": 1,
+        "unit_price": 49.99
+      },
+      {
+        "sku": "ESIM-20GB-60",
+        "product_name": "eSIM Activation - 20GB/60 days",
+        "quantity": 1,
+        "unit_price": 35.0
+      }
+    ]
+  },
+  {
+    "order_id": "96126",
+    "customer_id": "CUST-63318",
+    "account_number": "ACC-63318",
+    "order_date": "2026-02-24",
+    "status": "Delivered",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 878.98,
+    "invoice_id": "INV-2026-9726",
+    "purchase_order_number": "PO-63318-1026",
+    "shipping_method": "Standard",
+    "expected_delivery_date": "2026-03-04",
+    "actual_delivery_date": "2026-03-04",
+    "shipping_address": {
+      "street": "Laan van Meerdervoort 52",
+      "postal_code": "2517 AM",
+      "city": "Den Haag",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "SAM-S23-128",
+        "product_name": "Samsung Galaxy S23",
+        "quantity": 1,
+        "unit_price": 799.0
+      },
+      {
+        "sku": "ACC-USBC-1M",
+        "product_name": "USB-C to USB-C Cable 1m",
+        "quantity": 1,
+        "unit_price": 19.99
+      },
+      {
+        "sku": "ACC-CASE-MAG",
+        "product_name": "MagSafe Compatible Case",
+        "quantity": 1,
+        "unit_price": 34.99
+      },
+      {
+        "sku": "ESIM-10GB-30",
+        "product_name": "eSIM Activation - 10GB/30 days",
+        "quantity": 1,
+        "unit_price": 25.0
+      }
+    ]
+  },
+  {
+    "order_id": "96127",
+    "customer_id": "CUST-74105",
+    "account_number": "ACC-74105",
+    "order_date": "2026-01-07",
+    "status": "Backordered",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 1878.98,
+    "invoice_id": "INV-2026-9727",
+    "purchase_order_number": "PO-74105-1027",
+    "shipping_method": "Standard",
+    "expected_delivery_date": "2026-01-11",
+    "actual_delivery_date": null,
+    "shipping_address": {
+      "street": "Ginnekenweg 21",
+      "postal_code": "4818 JA",
+      "city": "Breda",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "SAM-ZF5-256",
+        "product_name": "Samsung Galaxy Z Fold5",
+        "quantity": 1,
+        "unit_price": 1799.0
+      },
+      {
+        "sku": "ACC-USBC-FC",
+        "product_name": "USB-C Fast Charge Cable 1.5m",
+        "quantity": 1,
+        "unit_price": 29.99
+      },
+      {
+        "sku": "ACC-CASE-CLR",
+        "product_name": "Clear Protective Case",
+        "quantity": 1,
+        "unit_price": 24.99
+      },
+      {
+        "sku": "ESIM-10GB-30",
+        "product_name": "eSIM Activation - 10GB/30 days",
+        "quantity": 1,
+        "unit_price": 25.0
+      }
+    ]
+  },
+  {
+    "order_id": "96128",
+    "customer_id": "CUST-85276",
+    "account_number": "ACC-85276",
+    "order_date": "2026-11-17",
+    "status": "In Transit",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 1443.98,
+    "invoice_id": "INV-2026-9728",
+    "purchase_order_number": "PO-85276-1028",
+    "shipping_method": "Standard",
+    "expected_delivery_date": "2026-11-27",
+    "actual_delivery_date": null,
+    "shipping_address": {
+      "street": "Venrayseweg 5",
+      "postal_code": "5928 NZ",
+      "city": "Venlo",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "SAM-S25U-256",
+        "product_name": "Samsung Galaxy S25 Ultra",
+        "quantity": 1,
+        "unit_price": 1349.0
+      },
+      {
+        "sku": "ACC-USBC-FC",
+        "product_name": "USB-C Fast Charge Cable 1.5m",
+        "quantity": 1,
+        "unit_price": 29.99
+      },
+      {
+        "sku": "ACC-CASE-RUG",
+        "product_name": "Rugged Armor Case",
+        "quantity": 1,
+        "unit_price": 39.99
+      },
+      {
+        "sku": "ESIM-10GB-30",
+        "product_name": "eSIM Activation - 10GB/30 days",
+        "quantity": 1,
+        "unit_price": 25.0
+      }
+    ]
+  },
+  {
+    "order_id": "96129",
+    "customer_id": "CUST-96430",
+    "account_number": "ACC-96430",
+    "order_date": "2026-05-10",
+    "status": "Cancelled",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 1193.98,
+    "invoice_id": "INV-2026-9729",
+    "purchase_order_number": "PO-96430-1029",
+    "shipping_method": "Express",
+    "expected_delivery_date": null,
+    "actual_delivery_date": null,
+    "shipping_address": {
+      "street": "Veluwelaan 3",
+      "postal_code": "7311 AB",
+      "city": "Apeldoorn",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "SAM-ZFL6-256",
+        "product_name": "Samsung Galaxy Z Flip6",
+        "quantity": 1,
+        "unit_price": 1099.0
+      },
+      {
+        "sku": "ACC-USBC-1M",
+        "product_name": "USB-C to USB-C Cable 1m",
+        "quantity": 1,
+        "unit_price": 19.99
+      },
+      {
+        "sku": "ACC-CASE-RUG",
+        "product_name": "Rugged Armor Case",
+        "quantity": 1,
+        "unit_price": 39.99
+      },
+      {
+        "sku": "ESIM-20GB-60",
+        "product_name": "eSIM Activation - 20GB/60 days",
+        "quantity": 1,
+        "unit_price": 35.0
+      }
+    ]
+  },
+  {
+    "order_id": "96130",
+    "customer_id": "CUST-10452",
+    "account_number": "ACC-10452",
+    "order_date": "2025-03-14",
+    "status": "Backordered",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 1386.98,
+    "invoice_id": "INV-2026-9730",
+    "purchase_order_number": "PO-10452-1030",
+    "shipping_method": "Standard",
+    "expected_delivery_date": "2025-03-18",
+    "actual_delivery_date": null,
+    "shipping_address": {
+      "street": "Industrieweg 12",
+      "postal_code": "3542 AD",
+      "city": "Utrecht",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "APL-IP18PR-128",
+        "product_name": "iPhone 18 Pro",
+        "quantity": 1,
+        "unit_price": 1299.0
+      },
+      {
+        "sku": "ACC-USBC-BR",
+        "product_name": "Braided USB-C Cable 1m",
+        "quantity": 1,
+        "unit_price": 22.99
+      },
+      {
+        "sku": "ACC-CASE-LEA",
+        "product_name": "Leather Wallet Case",
+        "quantity": 1,
+        "unit_price": 49.99
+      },
+      {
+        "sku": "ESIM-5GB-30",
+        "product_name": "eSIM Activation - 5GB/30 days",
+        "quantity": 1,
+        "unit_price": 15.0
+      }
+    ]
+  },
+  {
+    "order_id": "96131",
+    "customer_id": "CUST-88210",
+    "account_number": "ACC-88210",
+    "order_date": "2026-08-23",
+    "status": "Delivered",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 1423.98,
+    "invoice_id": "INV-2026-9731",
+    "purchase_order_number": "PO-88210-1031",
+    "shipping_method": "Standard",
+    "expected_delivery_date": "2026-08-28",
+    "actual_delivery_date": "2026-08-28",
+    "shipping_address": {
+      "street": "Havenstraat 44",
+      "postal_code": "3011 TB",
+      "city": "Rotterdam",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "SAM-S25U-256",
+        "product_name": "Samsung Galaxy S25 Ultra",
+        "quantity": 1,
+        "unit_price": 1349.0
+      },
+      {
+        "sku": "ACC-USBC-1M",
+        "product_name": "USB-C to USB-C Cable 1m",
+        "quantity": 1,
+        "unit_price": 19.99
+      },
+      {
+        "sku": "ACC-CASE-RUG",
+        "product_name": "Rugged Armor Case",
+        "quantity": 1,
+        "unit_price": 39.99
+      },
+      {
+        "sku": "ESIM-5GB-30",
+        "product_name": "eSIM Activation - 5GB/30 days",
+        "quantity": 1,
+        "unit_price": 15.0
+      }
+    ]
+  },
+  {
+    "order_id": "96132",
+    "customer_id": "CUST-20311",
+    "account_number": "ACC-20311",
+    "order_date": "2025-07-10",
+    "status": "Delivered",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 1008.98,
+    "invoice_id": "INV-2026-9732",
+    "purchase_order_number": "PO-20311-1032",
+    "shipping_method": "Standard",
+    "expected_delivery_date": "2025-07-20",
+    "actual_delivery_date": "2025-07-18",
+    "shipping_address": {
+      "street": "Zwartewaterallee 9",
+      "postal_code": "8013 DK",
+      "city": "Zwolle",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "SAM-S26-128",
+        "product_name": "Samsung Galaxy S26",
+        "quantity": 1,
+        "unit_price": 899.0
+      },
+      {
+        "sku": "ACC-USBC-2M",
+        "product_name": "USB-C to USB-C Cable 2m",
+        "quantity": 1,
+        "unit_price": 24.99
+      },
+      {
+        "sku": "ACC-CASE-RUG",
+        "product_name": "Rugged Armor Case",
+        "quantity": 1,
+        "unit_price": 39.99
+      },
+      {
+        "sku": "ESIM-UNL-30",
+        "product_name": "eSIM Activation - Unlimited/30 days",
+        "quantity": 1,
+        "unit_price": 45.0
+      }
+    ]
+  },
+  {
+    "order_id": "96133",
+    "customer_id": "CUST-30587",
+    "account_number": "ACC-30587",
+    "order_date": "2026-02-15",
+    "status": "Return Requested",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 893.98,
+    "invoice_id": "INV-2026-9733",
+    "purchase_order_number": "PO-30587-1033",
+    "shipping_method": "Standard",
+    "expected_delivery_date": "2026-02-23",
+    "actual_delivery_date": null,
+    "shipping_address": {
+      "street": "Strijp-S 17",
+      "postal_code": "5617 AB",
+      "city": "Eindhoven",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "SAM-S23-128",
+        "product_name": "Samsung Galaxy S23",
+        "quantity": 1,
+        "unit_price": 799.0
+      },
+      {
+        "sku": "ACC-USBC-FC",
+        "product_name": "USB-C Fast Charge Cable 1.5m",
+        "quantity": 1,
+        "unit_price": 29.99
+      },
+      {
+        "sku": "ACC-CASE-SIL",
+        "product_name": "Silicone Phone Case",
+        "quantity": 1,
+        "unit_price": 29.99
+      },
+      {
+        "sku": "ESIM-20GB-60",
+        "product_name": "eSIM Activation - 20GB/60 days",
+        "quantity": 1,
+        "unit_price": 35.0
+      }
+    ]
+  },
+  {
+    "order_id": "96134",
+    "customer_id": "CUST-41920",
+    "account_number": "ACC-41920",
+    "order_date": "2026-11-18",
+    "status": "Processing",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 1203.98,
+    "invoice_id": "INV-2026-9734",
+    "purchase_order_number": "PO-41920-1034",
+    "shipping_method": "Standard",
+    "expected_delivery_date": "2026-11-23",
+    "actual_delivery_date": null,
+    "shipping_address": {
+      "street": "Rijnsburgerweg 88",
+      "postal_code": "2333 AA",
+      "city": "Leiden",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "SAM-ZFL6-256",
+        "product_name": "Samsung Galaxy Z Flip6",
+        "quantity": 1,
+        "unit_price": 1099.0
+      },
+      {
+        "sku": "ACC-USBC-FC",
+        "product_name": "USB-C Fast Charge Cable 1.5m",
+        "quantity": 1,
+        "unit_price": 29.99
+      },
+      {
+        "sku": "ACC-CASE-LEA",
+        "product_name": "Leather Wallet Case",
+        "quantity": 1,
+        "unit_price": 49.99
+      },
+      {
+        "sku": "ESIM-10GB-30",
+        "product_name": "eSIM Activation - 10GB/30 days",
+        "quantity": 1,
+        "unit_price": 25.0
+      }
+    ]
+  },
+  {
+    "order_id": "96135",
+    "customer_id": "CUST-52044",
+    "account_number": "ACC-52044",
+    "order_date": "2025-04-11",
+    "status": "Delivered",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 4055.92,
+    "invoice_id": "INV-2026-9735",
+    "purchase_order_number": "PO-52044-1035",
+    "shipping_method": "Standard",
+    "expected_delivery_date": "2025-04-19",
+    "actual_delivery_date": "2025-04-19",
+    "shipping_address": {
+      "street": "Europaweg 130",
+      "postal_code": "9723 AT",
+      "city": "Groningen",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "SAM-S26-128",
+        "product_name": "Samsung Galaxy S26",
+        "quantity": 4,
+        "unit_price": 899.0
+      },
+      {
+        "sku": "ACC-USBC-1M",
+        "product_name": "USB-C to USB-C Cable 1m",
+        "quantity": 4,
+        "unit_price": 19.99
+      },
+      {
+        "sku": "ACC-CASE-LEA",
+        "product_name": "Leather Wallet Case",
+        "quantity": 4,
+        "unit_price": 49.99
+      },
+      {
+        "sku": "ESIM-UNL-30",
+        "product_name": "eSIM Activation - Unlimited/30 days",
+        "quantity": 4,
+        "unit_price": 45.0
+      }
+    ]
+  },
+  {
+    "order_id": "96136",
+    "customer_id": "CUST-63318",
+    "account_number": "ACC-63318",
+    "order_date": "2025-07-18",
+    "status": "Delivered",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 1098.98,
+    "invoice_id": "INV-2026-9736",
+    "purchase_order_number": "PO-63318-1036",
+    "shipping_method": "Standard",
+    "expected_delivery_date": "2025-07-24",
+    "actual_delivery_date": "2025-07-24",
+    "shipping_address": {
+      "street": "Laan van Meerdervoort 52",
+      "postal_code": "2517 AM",
+      "city": "Den Haag",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "GOO-P8P-128",
+        "product_name": "Google Pixel 8 Pro",
+        "quantity": 1,
+        "unit_price": 999.0
+      },
+      {
+        "sku": "ACC-USBC-2M",
+        "product_name": "USB-C to USB-C Cable 2m",
+        "quantity": 1,
+        "unit_price": 24.99
+      },
+      {
+        "sku": "ACC-CASE-SIL",
+        "product_name": "Silicone Phone Case",
+        "quantity": 1,
+        "unit_price": 29.99
+      },
+      {
+        "sku": "ESIM-UNL-30",
+        "product_name": "eSIM Activation - Unlimited/30 days",
+        "quantity": 1,
+        "unit_price": 45.0
+      }
+    ]
+  },
+  {
+    "order_id": "96137",
+    "customer_id": "CUST-74105",
+    "account_number": "ACC-74105",
+    "order_date": "2025-04-28",
+    "status": "Delivered",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 1083.98,
+    "invoice_id": "INV-2026-9737",
+    "purchase_order_number": "PO-74105-1037",
+    "shipping_method": "Standard",
+    "expected_delivery_date": "2025-05-07",
+    "actual_delivery_date": "2025-05-07",
+    "shipping_address": {
+      "street": "Ginnekenweg 21",
+      "postal_code": "4818 JA",
+      "city": "Breda",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "SAM-ZFL5-256",
+        "product_name": "Samsung Galaxy Z Flip5",
+        "quantity": 1,
+        "unit_price": 999.0
+      },
+      {
+        "sku": "ACC-USBC-2M",
+        "product_name": "USB-C to USB-C Cable 2m",
+        "quantity": 1,
+        "unit_price": 24.99
+      },
+      {
+        "sku": "ACC-CASE-MAG",
+        "product_name": "MagSafe Compatible Case",
+        "quantity": 1,
+        "unit_price": 34.99
+      },
+      {
+        "sku": "ESIM-10GB-30",
+        "product_name": "eSIM Activation - 10GB/30 days",
+        "quantity": 1,
+        "unit_price": 25.0
+      }
+    ]
+  },
+  {
+    "order_id": "96138",
+    "customer_id": "CUST-85276",
+    "account_number": "ACC-85276",
+    "order_date": "2025-02-28",
+    "status": "Return Requested",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 871.98,
+    "invoice_id": "INV-2026-9738",
+    "purchase_order_number": "PO-85276-1038",
+    "shipping_method": "Standard",
+    "expected_delivery_date": "2025-03-10",
+    "actual_delivery_date": null,
+    "shipping_address": {
+      "street": "Venrayseweg 5",
+      "postal_code": "5928 NZ",
+      "city": "Venlo",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "GOO-P9-128",
+        "product_name": "Google Pixel 9",
+        "quantity": 1,
+        "unit_price": 799.0
+      },
+      {
+        "sku": "ACC-USBC-BR",
+        "product_name": "Braided USB-C Cable 1m",
+        "quantity": 1,
+        "unit_price": 22.99
+      },
+      {
+        "sku": "ACC-CASE-CLR",
+        "product_name": "Clear Protective Case",
+        "quantity": 1,
+        "unit_price": 24.99
+      },
+      {
+        "sku": "ESIM-10GB-30",
+        "product_name": "eSIM Activation - 10GB/30 days",
+        "quantity": 1,
+        "unit_price": 25.0
+      }
+    ]
+  },
+  {
+    "order_id": "96139",
+    "customer_id": "CUST-96430",
+    "account_number": "ACC-96430",
+    "order_date": "2026-05-10",
+    "status": "Delivered",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 1321.98,
+    "invoice_id": "INV-2026-9739",
+    "purchase_order_number": "PO-96430-1039",
+    "shipping_method": "Standard",
+    "expected_delivery_date": "2026-05-20",
+    "actual_delivery_date": "2026-05-19",
+    "shipping_address": {
+      "street": "Veluwelaan 3",
+      "postal_code": "7311 AB",
+      "city": "Apeldoorn",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "APL-IP17PR-128",
+        "product_name": "iPhone 17 Pro",
+        "quantity": 1,
+        "unit_price": 1249.0
+      },
+      {
+        "sku": "ACC-USBC-BR",
+        "product_name": "Braided USB-C Cable 1m",
+        "quantity": 1,
+        "unit_price": 22.99
+      },
+      {
+        "sku": "ACC-CASE-CLR",
+        "product_name": "Clear Protective Case",
+        "quantity": 1,
+        "unit_price": 24.99
+      },
+      {
+        "sku": "ESIM-10GB-30",
+        "product_name": "eSIM Activation - 10GB/30 days",
+        "quantity": 1,
+        "unit_price": 25.0
+      }
+    ]
+  },
+  {
+    "order_id": "96140",
+    "customer_id": "CUST-10452",
+    "account_number": "ACC-10452",
+    "order_date": "2025-06-05",
+    "status": "Delivered",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 1273.98,
+    "invoice_id": "INV-2026-9740",
+    "purchase_order_number": "PO-10452-1040",
+    "shipping_method": "Standard",
+    "expected_delivery_date": "2025-06-13",
+    "actual_delivery_date": "2025-06-11",
+    "shipping_address": {
+      "street": "Industrieweg 12",
+      "postal_code": "3542 AD",
+      "city": "Utrecht",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "SAM-S23U-256",
+        "product_name": "Samsung Galaxy S23 Ultra",
+        "quantity": 1,
+        "unit_price": 1199.0
+      },
+      {
+        "sku": "ACC-USBC-1M",
+        "product_name": "USB-C to USB-C Cable 1m",
+        "quantity": 1,
+        "unit_price": 19.99
+      },
+      {
+        "sku": "ACC-CASE-RUG",
+        "product_name": "Rugged Armor Case",
+        "quantity": 1,
+        "unit_price": 39.99
+      },
+      {
+        "sku": "ESIM-5GB-30",
+        "product_name": "eSIM Activation - 5GB/30 days",
+        "quantity": 1,
+        "unit_price": 15.0
+      }
+    ]
+  },
+  {
+    "order_id": "96141",
+    "customer_id": "CUST-88210",
+    "account_number": "ACC-88210",
+    "order_date": "2025-10-21",
+    "status": "Cancelled",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 1118.98,
+    "invoice_id": "INV-2026-9741",
+    "purchase_order_number": "PO-88210-1041",
+    "shipping_method": "Standard",
+    "expected_delivery_date": null,
+    "actual_delivery_date": null,
+    "shipping_address": {
+      "street": "Havenstraat 44",
+      "postal_code": "3011 TB",
+      "city": "Rotterdam",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "SAM-S23P-256",
+        "product_name": "Samsung Galaxy S23+",
+        "quantity": 1,
+        "unit_price": 999.0
+      },
+      {
+        "sku": "ACC-USBC-2M",
+        "product_name": "USB-C to USB-C Cable 2m",
+        "quantity": 1,
+        "unit_price": 24.99
+      },
+      {
+        "sku": "ACC-CASE-LEA",
+        "product_name": "Leather Wallet Case",
+        "quantity": 1,
+        "unit_price": 49.99
+      },
+      {
+        "sku": "ESIM-UNL-30",
+        "product_name": "eSIM Activation - Unlimited/30 days",
+        "quantity": 1,
+        "unit_price": 45.0
+      }
+    ]
+  },
+  {
+    "order_id": "96142",
+    "customer_id": "CUST-20311",
+    "account_number": "ACC-20311",
+    "order_date": "2026-03-15",
+    "status": "Delivered",
+    "priority": "High",
+    "currency": "EUR",
+    "total_amount": 1068.98,
+    "invoice_id": "INV-2026-9742",
+    "purchase_order_number": "PO-20311-1042",
+    "shipping_method": "Express",
+    "expected_delivery_date": "2026-03-21",
+    "actual_delivery_date": "2026-03-20",
+    "shipping_address": {
+      "street": "Zwartewaterallee 9",
+      "postal_code": "8013 DK",
+      "city": "Zwolle",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "SAM-S23P-256",
+        "product_name": "Samsung Galaxy S23+",
+        "quantity": 1,
+        "unit_price": 999.0
+      },
+      {
+        "sku": "ACC-USBC-FC",
+        "product_name": "USB-C Fast Charge Cable 1.5m",
+        "quantity": 1,
+        "unit_price": 29.99
+      },
+      {
+        "sku": "ACC-CASE-CLR",
+        "product_name": "Clear Protective Case",
+        "quantity": 1,
+        "unit_price": 24.99
+      },
+      {
+        "sku": "ESIM-5GB-30",
+        "product_name": "eSIM Activation - 5GB/30 days",
+        "quantity": 1,
+        "unit_price": 15.0
+      }
+    ]
+  },
+  {
+    "order_id": "96143",
+    "customer_id": "CUST-30587",
+    "account_number": "ACC-30587",
+    "order_date": "2025-04-26",
+    "status": "Backordered",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 881.98,
+    "invoice_id": "INV-2026-9743",
+    "purchase_order_number": "PO-30587-1043",
+    "shipping_method": "Standard",
+    "expected_delivery_date": "2025-04-29",
+    "actual_delivery_date": null,
+    "shipping_address": {
+      "street": "Strijp-S 17",
+      "postal_code": "5617 AB",
+      "city": "Eindhoven",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "GOO-P9-128",
+        "product_name": "Google Pixel 9",
+        "quantity": 1,
+        "unit_price": 799.0
+      },
+      {
+        "sku": "ACC-USBC-BR",
+        "product_name": "Braided USB-C Cable 1m",
+        "quantity": 1,
+        "unit_price": 22.99
+      },
+      {
+        "sku": "ACC-CASE-CLR",
+        "product_name": "Clear Protective Case",
+        "quantity": 1,
+        "unit_price": 24.99
+      },
+      {
+        "sku": "ESIM-20GB-60",
+        "product_name": "eSIM Activation - 20GB/60 days",
+        "quantity": 1,
+        "unit_price": 35.0
+      }
+    ]
+  },
+  {
+    "order_id": "96144",
+    "customer_id": "CUST-41920",
+    "account_number": "ACC-41920",
+    "order_date": "2025-01-20",
+    "status": "In Transit",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 1896.98,
+    "invoice_id": "INV-2026-9744",
+    "purchase_order_number": "PO-41920-1044",
+    "shipping_method": "Express",
+    "expected_delivery_date": "2025-01-26",
+    "actual_delivery_date": null,
+    "shipping_address": {
+      "street": "Rijnsburgerweg 88",
+      "postal_code": "2333 AA",
+      "city": "Leiden",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "SAM-ZF5-256",
+        "product_name": "Samsung Galaxy Z Fold5",
+        "quantity": 1,
+        "unit_price": 1799.0
+      },
+      {
+        "sku": "ACC-USBC-BR",
+        "product_name": "Braided USB-C Cable 1m",
+        "quantity": 1,
+        "unit_price": 22.99
+      },
+      {
+        "sku": "ACC-CASE-SIL",
+        "product_name": "Silicone Phone Case",
+        "quantity": 1,
+        "unit_price": 29.99
+      },
+      {
+        "sku": "ESIM-UNL-30",
+        "product_name": "eSIM Activation - Unlimited/30 days",
+        "quantity": 1,
+        "unit_price": 45.0
+      }
+    ]
+  },
+  {
+    "order_id": "96145",
+    "customer_id": "CUST-52044",
+    "account_number": "ACC-52044",
+    "order_date": "2025-05-19",
+    "status": "Delivered",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 771.98,
+    "invoice_id": "INV-2026-9745",
+    "purchase_order_number": "PO-52044-1045",
+    "shipping_method": "Standard",
+    "expected_delivery_date": "2025-05-29",
+    "actual_delivery_date": "2025-05-29",
+    "shipping_address": {
+      "street": "Europaweg 130",
+      "postal_code": "9723 AT",
+      "city": "Groningen",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "GOO-P8-128",
+        "product_name": "Google Pixel 8",
+        "quantity": 1,
+        "unit_price": 699.0
+      },
+      {
+        "sku": "ACC-USBC-BR",
+        "product_name": "Braided USB-C Cable 1m",
+        "quantity": 1,
+        "unit_price": 22.99
+      },
+      {
+        "sku": "ACC-CASE-MAG",
+        "product_name": "MagSafe Compatible Case",
+        "quantity": 1,
+        "unit_price": 34.99
+      },
+      {
+        "sku": "ESIM-5GB-30",
+        "product_name": "eSIM Activation - 5GB/30 days",
+        "quantity": 1,
+        "unit_price": 15.0
+      }
+    ]
+  },
+  {
+    "order_id": "96146",
+    "customer_id": "CUST-63318",
+    "account_number": "ACC-63318",
+    "order_date": "2026-08-26",
+    "status": "Delivered",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 1193.98,
+    "invoice_id": "INV-2026-9746",
+    "purchase_order_number": "PO-63318-1046",
+    "shipping_method": "Express",
+    "expected_delivery_date": "2026-09-04",
+    "actual_delivery_date": "2026-09-04",
+    "shipping_address": {
+      "street": "Laan van Meerdervoort 52",
+      "postal_code": "2517 AM",
+      "city": "Den Haag",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "SAM-ZFL6-256",
+        "product_name": "Samsung Galaxy Z Flip6",
+        "quantity": 1,
+        "unit_price": 1099.0
+      },
+      {
+        "sku": "ACC-USBC-2M",
+        "product_name": "USB-C to USB-C Cable 2m",
+        "quantity": 1,
+        "unit_price": 24.99
+      },
+      {
+        "sku": "ACC-CASE-MAG",
+        "product_name": "MagSafe Compatible Case",
+        "quantity": 1,
+        "unit_price": 34.99
+      },
+      {
+        "sku": "ESIM-20GB-60",
+        "product_name": "eSIM Activation - 20GB/60 days",
+        "quantity": 1,
+        "unit_price": 35.0
+      }
+    ]
+  },
+  {
+    "order_id": "96147",
+    "customer_id": "CUST-74105",
+    "account_number": "ACC-74105",
+    "order_date": "2025-04-12",
+    "status": "Backordered",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 1163.98,
+    "invoice_id": "INV-2026-9747",
+    "purchase_order_number": "PO-74105-1047",
+    "shipping_method": "Standard",
+    "expected_delivery_date": "2025-04-21",
+    "actual_delivery_date": null,
+    "shipping_address": {
+      "street": "Ginnekenweg 21",
+      "postal_code": "4818 JA",
+      "city": "Breda",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "GOO-P10P-128",
+        "product_name": "Google Pixel 10 Pro",
+        "quantity": 1,
+        "unit_price": 1049.0
+      },
+      {
+        "sku": "ACC-USBC-1M",
+        "product_name": "USB-C to USB-C Cable 1m",
+        "quantity": 1,
+        "unit_price": 19.99
+      },
+      {
+        "sku": "ACC-CASE-LEA",
+        "product_name": "Leather Wallet Case",
+        "quantity": 1,
+        "unit_price": 49.99
+      },
+      {
+        "sku": "ESIM-UNL-30",
+        "product_name": "eSIM Activation - Unlimited/30 days",
+        "quantity": 1,
+        "unit_price": 45.0
+      }
+    ]
+  },
+  {
+    "order_id": "96148",
+    "customer_id": "CUST-85276",
+    "account_number": "ACC-85276",
+    "order_date": "2025-01-31",
+    "status": "Backordered",
+    "priority": "Normal",
+    "currency": "EUR",
+    "total_amount": 1268.98,
+    "invoice_id": "INV-2026-9748",
+    "purchase_order_number": "PO-85276-1048",
+    "shipping_method": "Express",
+    "expected_delivery_date": "2025-02-06",
+    "actual_delivery_date": null,
+    "shipping_address": {
+      "street": "Venrayseweg 5",
+      "postal_code": "5928 NZ",
+      "city": "Venlo",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "SAM-S23U-256",
+        "product_name": "Samsung Galaxy S23 Ultra",
+        "quantity": 1,
+        "unit_price": 1199.0
+      },
+      {
+        "sku": "ACC-USBC-FC",
+        "product_name": "USB-C Fast Charge Cable 1.5m",
+        "quantity": 1,
+        "unit_price": 29.99
+      },
+      {
+        "sku": "ACC-CASE-CLR",
+        "product_name": "Clear Protective Case",
+        "quantity": 1,
+        "unit_price": 24.99
+      },
+      {
+        "sku": "ESIM-5GB-30",
+        "product_name": "eSIM Activation - 5GB/30 days",
+        "quantity": 1,
+        "unit_price": 15.0
+      }
+    ]
+  },
+  {
+    "order_id": "96149",
+    "customer_id": "CUST-96430",
+    "account_number": "ACC-96430",
+    "order_date": "2025-12-27",
+    "status": "Processing",
+    "priority": "High",
+    "currency": "EUR",
+    "total_amount": 1083.98,
+    "invoice_id": "INV-2026-9749",
+    "purchase_order_number": "PO-96430-1049",
+    "shipping_method": "Standard",
+    "expected_delivery_date": "2026-01-01",
+    "actual_delivery_date": null,
+    "shipping_address": {
+      "street": "Veluwelaan 3",
+      "postal_code": "7311 AB",
+      "city": "Apeldoorn",
+      "country": "Netherlands"
+    },
+    "items": [
+      {
+        "sku": "GOO-P8P-128",
+        "product_name": "Google Pixel 8 Pro",
+        "quantity": 1,
+        "unit_price": 999.0
+      },
+      {
+        "sku": "ACC-USBC-1M",
+        "product_name": "USB-C to USB-C Cable 1m",
+        "quantity": 1,
+        "unit_price": 19.99
+      },
+      {
+        "sku": "ACC-CASE-LEA",
+        "product_name": "Leather Wallet Case",
+        "quantity": 1,
+        "unit_price": 49.99
+      },
+      {
+        "sku": "ESIM-5GB-30",
+        "product_name": "eSIM Activation - 5GB/30 days",
+        "quantity": 1,
+        "unit_price": 15.0
+      }
+    ]
+  }
+]

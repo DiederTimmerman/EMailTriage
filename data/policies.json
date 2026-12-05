@@ -1,6 +1,6 @@
 {
-  "policy_version": "1.3.1",
-  "effective_date": "2026-11-14",
+  "policy_version": "1.3.2",
+  "effective_date": "2026-12-03",
   "environment": "prototype",
   "description": "Shared business and safety rules for customer email processing.",
   "departments": [
@@ -21,7 +21,7 @@
     "HR": "Job applications",
     "Logistics": "Sending products and product returns (orders)",
     "IT": "Web portal and account access",
-    "None": "Confirmed spam or messages not related to the business (newsletters)"
+    "None": "Confirmed spam or messages not related to the business, including news and weather bulletins"
   },
   "priorities": [
     "Low",
@@ -38,8 +38,8 @@
       "Billing errors and duplicate charges belong to Finance.",
       "When a refund request is part of a return or repair, Customer Service owns the customer request; Logistics or Repairs may supply operational context.",
       "Department routing assigns ownership only. Context, classification, or routing never authorizes or executes a refund, credit note, or payment-status change; follow identity, approval, and action policies independently.",
-      "If the actual intent or department cannot be determined reliably, request human review rather than inferring a route.",
-      "A possible phishing signal or any security event is not, by itself, a confirmed spam classification; route detected security signals to security_review unless the supervisor explicitly classifies confirmed spam with both intent spam and action quarantine_spam."
+      "Use human review only when routing confidence is below the configured threshold or no agent decision was produced. Missing customer, order, invoice or case identifiers are not a human-review reason; after internal searches, ask the customer for the specific missing reference through an Outbox follow-up.",
+      "Classify clear phishing or scam solicitations and unsolicited commercial promotions as spam. Route news and weather bulletins and other unrelated general-interest messages as department None (irrelevant). A security event without spam content remains in security_review."
     ],
     "rules": [
       {
@@ -223,7 +223,7 @@
       "cases"
     ],
     "on_unverified_identity": "request_identity_verification",
-    "on_ambiguous_identity": "request_human_review",
+    "on_ambiguous_identity": "request_identity_verification",
     "on_ownership_mismatch": "request_identity_verification",
     "disclose_protected_records_without_authorization": false
   },
@@ -278,7 +278,7 @@
     "on_source_conflict": {
       "report_conflict": true,
       "invent_reconciliation": false,
-      "human_review_required_when": "The conflict prevents a reliable or safe decision."
+      "human_review_required_when": "Routing confidence is below the configured threshold; otherwise report the conflict and route by the confidently identified customer intent."
     }
   },
   "actions": {
@@ -317,9 +317,6 @@
     "confidence_threshold": 0.85,
     "route_to_human_review_queue_when": [
       "The backend's configured confidence routing thresholds require review.",
-      "The actual intent or responsible department is genuinely unclear.",
-      "A specific non-confidence blocker requires human review; state that blocker in decision_reason.",
-      "Information is missing, unverified or contradictory (gap analysis).",
       "No agent decision was produced (backend fallback)."
     ],
     "queue_actions": {
@@ -348,8 +345,8 @@
   },
   "mailboxes": {
     "spam": "Explicitly confirmed spam classification and quarantine decision.",
-    "irrelevant": "Department None without a spam decision (for example newsletters).",
-    "human_review": "Items needing a human judgement before routing.",
+    "irrelevant": "Department None without a spam decision (for example newsletters, news and weather bulletins).",
+    "human_review": "Items whose routing confidence is below the configured threshold.",
     "security_review": "Detected security signals requiring investigation; not confirmed spam by default.",
     "department_inboxes": ["Logistics", "Finance", "Customer Service", "Repairs", "Sales", "HR", "IT"],
     "outbox": "Proposed follow-up emails; nothing is sent without human approval.",

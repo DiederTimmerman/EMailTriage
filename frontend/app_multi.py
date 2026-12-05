@@ -2,13 +2,16 @@
 import html
 import os
 import re
+import time
 from datetime import date, datetime
+from pathlib import Path
 
 import pandas as pd
 import requests
 import streamlit as st
 
 API = os.getenv("BACKEND_URL", "http://127.0.0.1:8000")
+LOGO_PATH = Path(__file__).resolve().with_name("vieflogo.png")
 QUEUE_HEIGHT = 560
 HIGH_CONFIDENCE = 0.90
 DEPARTMENTS = ["Logistics", "Finance", "Customer Service", "Repairs", "Sales", "HR", "IT"]
@@ -60,22 +63,39 @@ st.markdown(
     """
 <style>
 :root {
-  --app-panel-bg: color-mix(in srgb, var(--background-color, #ffffff) 92%, var(--text-color, #202124));
-  --app-panel-border: color-mix(in srgb, var(--text-color, #202124) 18%, transparent);
+  --app-panel-border: light-dark(rgba(32,33,36,.18), rgba(255,255,255,.4));
 }
-section[data-testid="stSidebar"] {background:#0b1f4d;}
-section[data-testid="stSidebar"] * {color:#e6ecff !important;}
-div[data-testid="stVerticalBlockBorderWrapper"],
-div[data-testid="stPopoverBody"] {background:var(--app-panel-bg);border-color:var(--app-panel-border)}
-.badge{display:inline-block;padding:2px 10px;border-radius:6px;border:1px solid;font-size:.8rem;margin-left:8px}
-.b-green{color:#0f766e;border-color:#0f766e}.b-blue{color:#1d4ed8;border-color:#1d4ed8}
-.kpi{border:1px solid var(--app-panel-border);border-radius:10px;padding:12px 16px;background:var(--app-panel-bg);border-top:4px solid var(--c)}
+section[data-testid="stSidebar"] {background:light-dark(#111155, #001010);}
+section[data-testid="stSidebar"] * {color:#f1f5f9 !important;}
+section[data-testid="stSidebar"] [data-testid="stSidebarHeader"] {height:0;min-height:0;padding:0;margin:0}
+section[data-testid="stSidebar"] [data-testid="stSidebarUserContent"] {padding-top:0}
+.stApp,
+[data-testid="stAppViewContainer"],
+[data-testid="stMain"] {background-color:light-dark(#faf9f8, #000)}
+[class*="st-key-panel-"],
+div[data-testid="stPopoverBody"] {
+  background-color:light-dark(#fff, #262626);
+  border-color:var(--app-panel-border);
+  box-shadow:light-dark(0 1.6px 3.6px rgba(0,0,0,.13), none), light-dark(0 .3px .9px rgba(0,0,0,.11), none);
+}
+div[data-baseweb="popover"],
+div[data-baseweb="popover"] > div,
+div[data-testid="stPopoverBody"] {
+  background-color:var(--secondary-background-color, light-dark(#fff, #262626)) !important;
+  color:var(--text-color) !important;
+}
+div[data-testid="stPopoverBody"] * {color:var(--text-color)}
+button[data-testid="stBaseButton-primary"] {background-color:#0078d4;border-color:#0078d4;color:#fff}
+button[data-testid="stBaseButton-primary"]:hover {background-color:#106ebe;border-color:#106ebe;color:#fff}
+.badge{display:inline-block;padding:2px 10px;border-radius:6px;font-size:.8rem;margin-left:8px}
+.b-green{background:#dff6dd;color:#0e700e}.b-blue{background:#deecf9;color:#004578}
+.kpi{border:1px solid var(--app-panel-border);border-radius:10px;padding:12px 16px;background:light-dark(#fff, #000);border-top:4px solid var(--c);box-shadow:light-dark(0 1.6px 3.6px rgba(0,0,0,.13), none)}
 .kpi .lbl{color:var(--text-color);opacity:.75;font-size:.8rem;text-transform:uppercase;letter-spacing:.03em}
 .kpi .num{font-size:1.9rem;font-weight:700;line-height:1.1;color:var(--text-color)}.kpi .sub{color:var(--text-color);opacity:.8;font-size:.8rem}
-.tile{border:1px solid var(--app-panel-border);border-radius:8px;padding:8px 12px;background:var(--app-panel-bg)}
+.tile{border:1px solid var(--app-panel-border);border-radius:8px;padding:8px 12px;background:light-dark(#fff, #262626)}
 .tile .lbl{color:var(--text-color);opacity:.75;font-size:.72rem;text-transform:uppercase}.tile .val{color:var(--text-color);font-weight:700;font-size:1.05rem}
-.conf{display:inline-block;padding:2px 10px;border-radius:999px;font-weight:700;font-size:.9rem;color:#fff}
-.c-green{background:#16a34a}.c-yellow{background:#d97706}.c-red{background:#dc2626}
+.conf{display:inline-block;padding:2px 10px;border-radius:999px;font-weight:700;font-size:.9rem}
+.c-green{background:#dff6dd;color:#0e700e}.c-yellow{background:#fff4ce;color:#835b00}.c-red{background:#fde7e9;color:#a4262c}
 .tl{border-left:3px solid var(--app-panel-border);margin-left:10px;padding-left:14px}
 .tl .st{position:relative;padding:3px 0 9px 0;font-size:.9rem}
 .tl .st:before{content:"";position:absolute;left:-23px;top:7px;width:11px;height:11px;border-radius:50%;background:var(--c)}
@@ -98,6 +118,27 @@ div[data-testid="stPopoverBody"] {background:var(--app-panel-bg);border-color:va
 )
 
 ss = st.session_state
+# The popover renders in a portal outside the app, where light-dark() does not follow the theme.
+_dark = getattr(getattr(st.context, "theme", None), "type", None) == "dark"
+if _dark:
+    st.markdown(
+        """<style>
+div[data-testid="stPopoverBody"], div[data-baseweb="popover"], div[data-baseweb="popover"] > div {
+  background-color:#262626 !important;color:#f1f5f9 !important;color-scheme:dark;
+}
+div[data-testid="stPopoverBody"] *:not(.stDataFrame *) {color:#f1f5f9}
+</style>""",
+        unsafe_allow_html=True,
+    )
+FOLDER_COLOR = {"inbox": "#0078D4", "human_review": "#FFB900", "security_review": "#D13438", "outbox": "#5C2D91",
+                "finance": "#0B6A0B", "customer_service": "#038387", "sales": "#4F6BED"}
+st.markdown(
+    "<style>" + "".join(
+        f'section[data-testid="stSidebar"] [role="radiogroup"] > label:nth-of-type({i}) '
+        f'{{border-left:4px solid {FOLDER_COLOR[key]};padding-left:8px;border-radius:2px}}'
+        for i, key in enumerate(MENU, 1) if key in FOLDER_COLOR) + "</style>",
+    unsafe_allow_html=True,
+)
 ss.setdefault("results", {})  # test_id -> run processed in this session
 ss.setdefault("selected", None)
 ss.setdefault("folder", "inbox")
@@ -114,6 +155,58 @@ def api(method: str, path: str, **kwargs):
 
 def label_of(text):
     return str(text).replace("_", " ").capitalize()
+
+
+def _addr(a):
+    if not a:
+        return "—"
+    return f"{a.get('street', '')}, {a.get('postal_code', '')} {a.get('city', '')}, {a.get('country', '')}"
+
+
+def _money(amount, currency="EUR"):
+    return f"{currency} {amount:,.2f}" if isinstance(amount, (int, float)) else "—"
+
+
+def render_customer(c):
+    st.markdown(
+        f"**{c.get('company_name', '—')}**  \n"
+        f"👤 {c.get('contact_name', '—')} · ✉️ {c.get('contact_email', '—')} · 📞 {c.get('phone', '—')}  \n"
+        f"🆔 Customer {c.get('customer_id', '—')} · Account {c.get('account_number', '—')}  \n"
+        f"🧾 Billing: {_addr(c.get('billing_address'))}  \n"
+        f"📦 Shipping: {_addr(c.get('shipping_address'))}"
+    )
+
+
+def render_order(o):
+    st.markdown(
+        f"**Order {o.get('order_id', '—')}** · {o.get('status', '—')} · {o.get('priority', '—')} priority  \n"
+        f"📅 Ordered {o.get('order_date') or '—'} · 🚚 {o.get('shipping_method') or '—'} · "
+        f"expected {o.get('expected_delivery_date') or '—'} · delivered {o.get('actual_delivery_date') or 'not yet'}  \n"
+        f"🧾 Invoice {o.get('invoice_id') or '—'} · PO {o.get('purchase_order_number') or '—'}  \n"
+        f"📦 Ship to: {_addr(o.get('shipping_address'))}"
+    )
+    items = o.get("items") or []
+    if items:
+        cur = o.get("currency", "EUR")
+        st.dataframe(
+            pd.DataFrame([{
+                "Product": i.get("product_name"), "SKU": i.get("sku"), "Qty": i.get("quantity"),
+                "Unit price": _money(i.get("unit_price"), cur),
+                "Line total": _money((i.get("quantity") or 0) * (i.get("unit_price") or 0), cur),
+            } for i in items]),
+            hide_index=True, use_container_width=True,
+        )
+    st.markdown(f"**Total: {_money(o.get('total_amount'), o.get('currency', 'EUR'))}**")
+
+
+def render_case(case):
+    st.markdown(
+        f"**🎫 Ticket {case.get('case_id', '—')}** · {case.get('status', '—')} · "
+        f"{label_of(case.get('issue_type', '—'))} · {case.get('owner_team', '—')}  \n"
+        f"Order {case.get('order_id') or '—'}"
+    )
+    for h in case.get("contact_history") or []:
+        st.markdown(f"- {h.get('date', '')} · {label_of(h.get('channel', ''))}: {h.get('summary', '')}")
 
 
 def summary_for_display(value):
@@ -170,9 +263,8 @@ def is_security_review_item(email_row) -> bool:
     return (
         entry.get("mailbox") == "security_review"
         or routing.get("routing_path") == "security_review"
-        or bool(reasons & SECURITY_REASONS)
+        or "security_risk_detected" in reasons
         or signal["active"]
-        or signal["unavailable"]
     )
 
 
@@ -185,10 +277,8 @@ def security_signal(entry) -> dict:
     status = routing.get("security_status") or (entry or {}).get("security_status")
     events = routing.get("security_events") or (entry or {}).get("security_events") or []
     active = "security_risk_detected" in reasons or status == "risk_detected" or bool(events)
-    unavailable = (
-        "security_check_unavailable" in reasons
-        or status in {"unavailable", "failed"}
-    )
+    # The agent's own "unavailable" status is not a review reason (see README); only the backend reason is.
+    unavailable = "security_check_unavailable" in reasons
     return {
         "active": active,
         "unavailable": unavailable and not active,
@@ -308,6 +398,7 @@ def timeline(run, decision, entry):
 counts = {key: len(members(key)) for key in MENU}
 
 with st.sidebar:
+    st.image(str(LOGO_PATH), width="stretch")
     st.markdown("### ✉️ Email Ops")
     keys = list(MENU)
     ss.folder = st.radio("Mailbox", keys, index=keys.index(ss.folder),
@@ -327,11 +418,11 @@ rc = summary["risk_counts"]
 avg = kpis["avg_processing_seconds"]
 automation = kpis["automation_rate"]
 cards = [
-    ("Inbox", kpis["inbox"], f"{kpis['inbox'] - kpis['processed']} not processed yet", "#0d9488"),
-    ("Human review ⚠", kpis["human_review"], f"🔴 {rc['high']} · 🟡 {rc['medium']} · 🟢 {rc['low']}", "#dc2626"),
-    ("Drafts awaiting approval", kpis["drafts_awaiting_approval"], "follow-up emails", "#6d28d9"),
-    ("Avg processing time", f"{avg:.0f}s" if avg is not None else "—", "per email, all agents", "#2563eb"),
-    ("Automation rate", f"{automation:.0%}" if automation is not None else "—", "routed without a human", "#16a34a"),
+    ("Inbox", kpis["inbox"], f"{kpis['inbox'] - kpis['processed']} not processed yet", "#0078D4"),
+    ("Human review ⚠", kpis["human_review"], f"🔴 {rc['high']} · 🟡 {rc['medium']} · 🟢 {rc['low']}", "#FFB900"),
+    ("Drafts awaiting approval", kpis["drafts_awaiting_approval"], "follow-up emails", "#5C2D91"),
+    ("Avg processing time", f"{avg:.0f}s" if avg is not None else "—", "per email, all agents", "#0078D4"),
+    ("Automation rate", f"{automation:.0%}" if automation is not None else "—", "routed without a human", "#107C10"),
 ]
 for col, (label, num, sub, color) in zip(st.columns(5), cards):
     col.markdown(f'<div class="kpi" style="--c:{color}"><div class="lbl">{label}</div>'
@@ -341,17 +432,120 @@ if ss.notice:
     st.success(ss.notice)
     ss.notice = None
 
-tab_work, tab_overview = st.tabs(["📬 Queue & decision workspace", "📊 Operations overview"])
+def render_evaluation():
+    st.markdown("### Model evaluation")
+    st.caption("Scores the routing against labelled emails (F1 per field). Runs in an isolated process: "
+               "it does not touch the queue, outbox or database shown in the other tabs.")
+    labels = {"heldout": "Held-out test", "tuning": "Tuning set"}
+    split = st.radio("Dataset", list(labels), format_func=labels.get, horizontal=True, key="eval_split")
+    if split == "heldout":
+        st.warning("Run the held-out set only on a frozen version. If you tune after seeing its errors, "
+                   "the number stops being trustworthy.")
+    job_id = ss.get("eval_job")
+    job = api("GET", f"/evaluation/job/{job_id}").json() if job_id else None
+    running = bool(job and job["status"] == "running")
+    c_run, c_workers = st.columns([1, 1])
+    workers = c_workers.number_input("Parallel workers", 1, 6, 4, disabled=running)
+    if c_run.button(f"▶ Run {labels[split].lower()}", disabled=running, type="primary"):
+        resp = api("POST", "/evaluation/run", params={"split": split, "workers": workers})
+        if resp.ok:
+            ss.eval_job = resp.json()["id"]
+            st.rerun()
+        st.error(resp.json().get("detail", "Could not start the run"))
+    if job and job["status"] == "running":
+        st.progress(job["done"] / job["total"] if job["total"] else 0.0,
+                    text=f"Evaluating {job['split']}: {job['done']}/{job['total']} emails · {job['elapsed_s']:.0f}s")
+        time.sleep(3)
+        st.rerun()
+    if job and job["status"] == "failed":
+        st.error("Evaluation run failed.")
+        st.code(job.get("error") or "")
+
+    runs = api("GET", "/evaluation/runs", params={"split": split}).json()
+    if not runs:
+        st.info("No runs yet for this dataset.")
+        return
+    names = [r["name"] for r in runs]
+    chosen = st.selectbox("Run", names, format_func=lambda n: next(
+        f"{r['created_at'][:19].replace('T', ' ')} · {r['n']} emails" for r in runs if r["name"] == n))
+    run = api("GET", f"/evaluation/runs/{chosen}").json()
+    ev, manifest = run["eval"], run["manifest"]
+    index = names.index(chosen)
+    prev = runs[index + 1] if index + 1 < len(runs) else None
+    cur = runs[index]
+
+    def delta(key):
+        return None if not prev else round(cur[key] - prev[key], 3)
+
+    st.markdown(f"#### {labels[split]} · {ev['n']} emails · Run {manifest['created_at'][:16].replace('T', ' ')}")
+    st.caption(f"prompt {manifest.get('prompt_version')} · commit {str(manifest.get('git_commit'))[:8]}"
+               f"{' (uncommitted changes)' if manifest.get('git_dirty') else ''}")
+    hc, ident = ev["high_critical"], ev["identity"]
+    kpis = [("Department macro-F1", cur["department_macro_f1"], delta("department_macro_f1")),
+            ("Action soft-F1", cur["action_soft_f1"], delta("action_soft_f1")),
+            ("Priority macro-F1", cur["priority_macro_f1"], delta("priority_macro_f1")),
+            ("Spam F1", cur["spam_f1"], delta("spam_f1"))]
+    for col, (name, value, d) in zip(st.columns(4), kpis):
+        col.metric(name, f"{value:.2f}", None if d is None else f"{d:+.2f} vs previous run")
+    k1, k2, k3, k4 = st.columns(4)
+    k1.metric("High/Critical recall", f"{hc['recall']:.2f}", f"{hc['caught']}/{hc['n']} caught", delta_color="off")
+    k2.metric("Identity verification", f"{ident['rate']:.0%}", f"{ident['correct']}/{ident['n']}", delta_color="off")
+    k3.metric("Exact match (all labels)", f"{ev['overall']['exact_match']:.0%}")
+    k4.metric("Priority rationale present", f"{ev['priority_rationale']['rate']:.0%}")
+    if cur["priority_macro_f1"] < 0.75:
+        st.caption("Priority is the weak spot." if cur["priority_macro_f1"] == min(
+            cur["department_macro_f1"], cur["action_soft_f1"], cur["priority_macro_f1"]) else "")
+    st.caption("Action soft-F1: a predicted action counts as correct when it is in acceptable_actions. "
+               "Risk is a proxy derived from mailbox, security status and priority (the agents emit no risk level).")
+
+    st.markdown("**Score card**")
+    st.dataframe(pd.DataFrame(ev["scorecard"]).rename(columns=str.capitalize), hide_index=True, width="stretch")
+
+    st.markdown("**Per class**")
+    for key, title in (("department", "Department"), ("action", "Action (soft)"), ("priority", "Priority"),
+                       ("risk", "Risk (proxy)")):
+        with st.expander(f"{title} · macro-F1 {ev[key]['macro_f1']:.2f} · weighted {ev[key]['weighted_f1']:.2f}",
+                         expanded=key == "department"):
+            frame = pd.DataFrame(ev[key]["classes"]).rename(columns={
+                "label": title, "n": "n", "precision": "P", "recall": "R", "f1": "F1"})
+            st.dataframe(frame[[title, "n", "P", "R", "F1"]], hide_index=True, width="stretch")
+            conf = ev[key]["confusion"]
+            st.caption("Confusion matrix: rows = expected, columns = predicted")
+            st.dataframe(pd.DataFrame(conf["matrix"], index=conf["labels"], columns=conf["labels"])
+                         .style.background_gradient(cmap="Blues"), width="stretch")
+
+    st.markdown("**Error slices**")
+    slices = pd.DataFrame([{"Slice": s["label"], "Count": s["count"], "Of": s["applicable"], "Note": s["note"],
+                            "Example IDs": ", ".join(s["ids"][:6])} for s in ev["slices"]])
+    st.dataframe(slices, hide_index=True, width="stretch")
+
+    with st.expander("Per-email results"):
+        frame = pd.DataFrame(ev["rows"])
+        only_wrong = st.checkbox("Only emails with a wrong department, action or priority", True)
+        if only_wrong:
+            frame = frame[~(frame.department_ok & frame.action_ok & frame.priority_ok)]
+        st.dataframe(frame, hide_index=True, width="stretch")
+    usage = ev.get("usage")
+    if usage:
+        st.caption("Run cost: " + " · ".join(f"{k.replace('_', ' ')} {v}" for k, v in usage.items()
+                                             if not isinstance(v, (dict, list))))
+
+
+tab_work, tab_overview, tab_eval = st.tabs(
+    ["📬 Queue & decision workspace", "📊 Operations overview", "🧪 Model evaluation (admin)"])
+
+with tab_eval:
+    render_evaluation()
 
 with tab_overview:
     f_col, w_col, e_col = st.columns([1.2, 1.1, 1.3])
     with f_col:
-        with st.container(border=True):
+        with st.container(border=True, key="panel-1"):
             st.markdown("**Automation funnel**")
             st.markdown(bars([(f["step"], f["count"]) for f in summary["funnel"]], "#2563eb", 200),
                         unsafe_allow_html=True)
     with w_col:
-        with st.container(border=True):
+        with st.container(border=True, key="panel-2"):
             st.markdown("**Department workload**")
             frame = pd.DataFrame(
                 {"Routed": [v["routed"] for v in summary["workload"].values()],
@@ -359,7 +553,7 @@ with tab_overview:
                 index=list(summary["workload"]))
             st.bar_chart(frame, height=230, color=["#16a34a", "#d97706"])
     with e_col:
-        with st.container(border=True):
+        with st.container(border=True, key="panel-3"):
             st.markdown("**Why emails are in human review**")
             st.markdown(bars([(x["label"], x["count"]) for x in summary["exceptions"]], "#d97706", 150)
                         or "_Nothing in review._", unsafe_allow_html=True)
@@ -367,7 +561,7 @@ with tab_overview:
                 st.markdown("**Most often missing**")
                 st.markdown(bars([(x["item"], x["count"]) for x in summary["top_missing_information"]],
                                  "#6d28d9", 120), unsafe_allow_html=True)
-    with st.container(border=True):
+    with st.container(border=True, key="panel-4"):
         st.markdown("**Human review by risk** — High: security, identity or urgent priority · "
                     "Medium: low confidence or missing information · Low: routine check")
         for col, tier in zip(st.columns(3), ("high", "medium", "low")):
@@ -377,7 +571,7 @@ with tab_work:
     queue_col, work_col = st.columns([1, 2.4])
 
     with queue_col:
-        with st.container(border=True):
+        with st.container(border=True, key="panel-5"):
             shown = members(ss.folder)
             risk_filter = "All"
             if ss.folder == "human_review":
@@ -389,14 +583,33 @@ with tab_work:
                     shown = [e for e in shown if risk_of.get(e["message_id"], {}).get("tier") == risk_filter]
             else:
                 st.markdown(f"**{MENU[ss.folder][0]} ({len(shown)})**")
-            pending = [e for e in members("inbox") if e["message_id"] not in queue]
+            if ss.folder == "inbox":
+                with st.expander("⚡ Run full set (batch)"):
+                    n_workers = st.number_input("Workers", 1, 6, 4, key="batch-workers")
+                    if st.button("Start batch run (resets database)", key="batch-start", width="stretch"):
+                        ss.batch_id = api("POST", "/batch/run", params={"workers": n_workers, "reset": True}).json()["id"]
+                    if ss.get("batch_id"):
+                        job = api("GET", f"/batch/{ss.batch_id}").json()
+                        st.progress(job["done"] / max(1, job["total"]),
+                                    text=f"{job['done']}/{job['total']} done · {job['failed']} failed · {job['elapsed_s']}s")
+                        st.dataframe(job["rows"], hide_index=True, width="stretch")
+                        if job["status"] == "running":
+                            time.sleep(3)
+                            st.rerun()
+                        elif job.get("report"):
+                            st.success("Finished. Report: " + job["report"]["xlsx"])
+            inbox_emails = emails
+            pending = inbox_emails if reset else [e for e in inbox_emails if e["message_id"] not in queue]
             if ss.folder == "inbox" and st.button(f"▶ Process all ({len(pending)})", disabled=not pending,
                                                   key="process-all", width="stretch"):
                 bar = st.progress(0.0, text="Starting …")
                 failures = []
+                ss.process_all_failures = []
+                if reset:
+                    ss.results.clear()
                 for n, e in enumerate(pending, 1):
                     bar.progress((n - 1) / len(pending), text=f"Processing {n}/{len(pending)}: {e['subject'][:40]}")
-                    resp = run_email(e["id"], False)
+                    resp = run_email(e["id"], reset and n == 1)
                     if resp.status_code == 200:
                         ss.results[e["id"]] = resp.json()
                     else:
@@ -452,19 +665,9 @@ with tab_work:
     review_context = (detail_info or {}).get("review_context")
 
     with work_col:
-        with st.container(border=True):
-            t1, t2 = st.columns([3, 1])
-            t1.markdown(f"### {email['subject']}")
-            go = t2.button("▶ Process email", type="primary", width="stretch")
+        with st.container(border=True, key="panel-6"):
+            st.markdown(f"### {email['subject']}")
             st.caption(f"👤 {email['from']} · 🕒 {fmt_dt(email.get('received_at'))} · 🆔 {email['id']}")
-            if go:
-                with st.spinner("Identifying the request and checking customer records …"):
-                    response = run_email(ss.selected, reset)
-                if response.status_code != 200:
-                    st.error(f"{response.status_code}: {response.json().get('detail')}")
-                else:
-                    ss.results[ss.selected] = response.json()
-                    st.rerun()
 
         signal = security_signal(entry)
         if signal["active"]:
@@ -499,7 +702,7 @@ with tab_work:
         with left:
             with st.popover("👤 Customer, order & case details", use_container_width=True):
                 if not entry:
-                    st.caption("Process the email to request backend-verified customer context.")
+                    st.caption("Use Process all in the Inbox to request backend-verified customer context.")
                 elif detail_info is None:
                     st.warning(f"Customer and related records are unavailable (queue details returned {detail_status}).")
                 elif not review_context:
@@ -515,14 +718,14 @@ with tab_work:
                         customer = review_context.get("customer")
                         st.markdown("**Customer information**")
                         if customer:
-                            st.json(customer)
+                            render_customer(customer)
                         else:
                             st.info("Identity verified, but customer information is unavailable.")
 
                         st.markdown("**Order information**")
                         order = review_context.get("order")
                         if order:
-                            st.json(order)
+                            render_order(order)
                         else:
                             st.caption("No customer-scoped order details are available for this email.")
 
@@ -531,16 +734,15 @@ with tab_work:
                         if cases is None:
                             st.caption("Case history is unavailable.")
                         elif cases:
-                            for index, case in enumerate(cases, 1):
-                                st.markdown(f"**Case {index}**")
-                                st.json(case)
+                            for case in cases:
+                                render_case(case)
                         else:
                             st.caption("No customer-scoped cases were returned.")
-            with st.container(border=True):
+            with st.container(border=True, key="panel-7"):
                 st.markdown("**Original email**")
                 with st.container(height=230, border=False):
                     st.write(email["body"])
-            with st.container(border=True):
+            with st.container(border=True, key="panel-8"):
                 st.markdown("**What happened**")
                 if decision:
                     st.markdown('<div class="tl">' + "".join(
@@ -557,13 +759,13 @@ with tab_work:
             else:
                 if run.get("decision_source") == "backend_fallback":
                     st.warning(f"No usable AI decision ({run.get('fallback_reason')}): the backend routed this to a human.")
-                with st.container(border=True):
+                with st.container(border=True, key="panel-9"):
                     st.markdown("**AI summary**")
                     st.write(summary_for_display(decision.get("decision_reason")))
                     for fact in decision.get("verified_facts", [])[:4]:
                         st.markdown(f"- {fact}")
                     st.markdown(f"**Recommended action:** {ACTION_LABEL.get(decision['action'], label_of(decision['action']))}")
-                with st.container(border=True):
+                with st.container(border=True, key="panel-10"):
                     st.markdown("**Decision**")
                     prio = decision["priority"]
                     safety_alert = (entry.get("routing") or {}).get("safety_alert") if entry else None
@@ -607,7 +809,7 @@ with tab_work:
                         if risk:
                             st.markdown(f"**Risk:** {RISK[risk['tier']][0]} {RISK[risk['tier']][1]} — "
                                         f"{html.escape(str(risk['why']))}")
-                with st.container(border=True):
+                with st.container(border=True, key="panel-11"):
                     st.markdown("**Evidence used**")
                     st.markdown("".join(
                         f'<div class="ev">{"✅" if s == "ok" else "⚠️" if s == "warn" else "❌"} <b>{html.escape(label)}</b> '
@@ -615,7 +817,7 @@ with tab_work:
                     ), unsafe_allow_html=True)
 
         if entry and entry["mailbox"] == "human_review":
-            with st.container(border=True):
+            with st.container(border=True, key="panel-12"):
                 st.markdown("### 🧑‍💼 Human review actions")
                 info = detail_info or {}
                 dec = info.get("decision") or {}
@@ -657,7 +859,7 @@ with tab_work:
 
         draft = outbox_by_message.get(email["message_id"])
         if draft:
-            with st.container(border=True):
+            with st.container(border=True, key="panel-13"):
                 st.markdown(f"### 📤 Draft response · {label_of(draft['status'])}")
                 st.caption(f"To {draft['to']} · reason: {draft.get('reason', '')}")
                 editable = draft["status"] == "draft_awaiting_approval"

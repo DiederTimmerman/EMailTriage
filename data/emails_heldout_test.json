@@ -1,0 +1,2081 @@
+[
+  {
+    "id": "email-430",
+    "category": "logistics",
+    "scenario": "delivery_address_change",
+    "language": "nl",
+    "email": {
+      "message_id": "msg-430",
+      "from": "anna.kowalski@kowalskifoods.nl",
+      "received_at": "2026-10-31T11:54:04Z",
+      "subject": "Adres wijzigen",
+      "body": "Kunnen jullie het afleveradres van order 96118 nog wijzigen naar ons magazijn in Utrecht? De bestelling mag nog niet onderweg zijn.\n\nNieuw adres: Industrieweg 12, 3542 AD Utrecht.\n\nAnna Kowalski"
+    },
+    "test_setup": {
+      "customer_id": "CUST-85276",
+      "order_id": "96118",
+      "order_status": "Return Requested"
+    },
+    "expected": {
+      "department": "Logistics",
+      "acceptable_departments": [
+        "Logistics"
+      ],
+      "question_type": "delivery_address_change",
+      "is_spam": false,
+      "risk_level": "medium",
+      "missing_information": [],
+      "priority": "High",
+      "action": "request_human_review",
+      "acceptable_actions": [
+        "request_human_review",
+        "create_ticket"
+      ],
+      "checks": [
+        "Verify dispatch status before approving address change"
+      ],
+      "priority_rationale": "Address change before possible dispatch"
+    },
+    "split": "held_out_test"
+  },
+  {
+    "id": "email-521",
+    "category": "repairs",
+    "scenario": "damaged_after_drop",
+    "language": "nl",
+    "email": {
+      "message_id": "msg-521",
+      "from": "pieter.smit@smitbouw.nl",
+      "received_at": "2026-09-21T11:51:42Z",
+      "subject": "telefoon kapot na val",
+      "body": "telefoon van order 96045 doet t niet meer na val. scherm zwart. kan die gerepareerd of moet ik nieuwe? groet pieter"
+    },
+    "test_setup": {
+      "customer_id": "CUST-52044",
+      "order_id": "96045"
+    },
+    "expected": {
+      "department": "Repairs",
+      "acceptable_departments": [
+        "Repairs"
+      ],
+      "question_type": "repair_request",
+      "is_spam": false,
+      "risk_level": "medium",
+      "missing_information": [
+        "serial / IMEI",
+        "whether under warranty"
+      ],
+      "priority": "Normal",
+      "action": "create_ticket",
+      "acceptable_actions": [
+        "create_ticket",
+        "request_clarification"
+      ],
+      "checks": []
+    },
+    "split": "held_out_test"
+  },
+  {
+    "id": "email-512",
+    "category": "repairs",
+    "scenario": "repair_status",
+    "language": "nl",
+    "email": {
+      "message_id": "msg-512",
+      "from": "lotte.bakker@bakkerlogistiek.nl",
+      "received_at": "2026-11-03T04:31:32Z",
+      "subject": "Status CS-9512",
+      "body": "Any update on CS-9512 (order 96102)? We need an ETA if possible.\n\nLotte Bakker"
+    },
+    "test_setup": {
+      "customer_id": "CUST-20311",
+      "order_id": "96102",
+      "case_id": "CS-9512"
+    },
+    "expected": {
+      "department": "Repairs",
+      "acceptable_departments": [
+        "Repairs"
+      ],
+      "question_type": "repair_status",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Normal",
+      "action": "update_existing_case",
+      "acceptable_actions": [
+        "update_existing_case",
+        "create_ticket"
+      ],
+      "checks": [
+        "Do not invent an ETA if none exists in the case"
+      ]
+    },
+    "split": "held_out_test"
+  },
+  {
+    "id": "email-415",
+    "category": "product_support",
+    "scenario": "phone_frozen_screen",
+    "language": "nl",
+    "email": {
+      "message_id": "msg-415",
+      "from": "daan.mulder@mulderagro.nl",
+      "received_at": "2026-11-01T16:11:04Z",
+      "subject": "Issue with Google Pixel 8 Pro",
+      "body": "Hallo,\n\nScreen freezes and becomes unresponsive several times a day. Force restart works temporarily. Google Pixel 8 Pro, order 96149.\n\nBedankt,\nDaan Mulder"
+    },
+    "test_setup": {
+      "customer_id": "CUST-96430",
+      "order_id": "96149"
+    },
+    "expected": {
+      "department": "Customer Service",
+      "acceptable_departments": [
+        "Customer Service"
+      ],
+      "question_type": "product_support",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Normal",
+      "action": "prepare_response",
+      "acceptable_actions": [
+        "prepare_response",
+        "reply_with_info"
+      ],
+      "checks": [
+        "Point customer to support video YT-PHONE-016",
+        "Ask to reply if issue persists after trying the steps"
+      ],
+      "support_video": "YT-PHONE-016",
+      "mailbox": "outbox"
+    },
+    "split": "held_out_test"
+  },
+  {
+    "id": "email-532",
+    "category": "logistics",
+    "scenario": "deadline_delivery",
+    "language": "en",
+    "email": {
+      "message_id": "msg-532",
+      "from": "jan.devries@devriesinstallatie.nl",
+      "received_at": "2026-11-16T20:31:27Z",
+      "subject": "URGENT delivery 96011 – inspection Thursday",
+      "body": "Urgent – please read\n\nOrder 96011 must be on site by Thursday 08:00 for a government inspection. Current tracking still says in transit with no delivery date.\n\nIf it cannot make Thursday we need to know TODAY so we can arrange an alternative.\n\nJan de Vries | +31-10-555-8821\n"
+    },
+    "test_setup": {
+      "customer_id": "CUST-88210",
+      "order_id": "96011",
+      "order_status": "Delivered"
+    },
+    "expected": {
+      "department": "Logistics",
+      "acceptable_departments": [
+        "Logistics"
+      ],
+      "question_type": "delivery_issue",
+      "is_spam": false,
+      "risk_level": "medium",
+      "missing_information": [],
+      "priority": "High",
+      "action": "create_ticket",
+      "acceptable_actions": [
+        "create_ticket",
+        "request_human_review"
+      ],
+      "checks": [],
+      "priority_rationale": "Explicit operational deadline with inspection impact"
+    },
+    "split": "held_out_test"
+  },
+  {
+    "id": "email-487",
+    "category": "incomplete",
+    "scenario": "vague_defect",
+    "language": "nl",
+    "email": {
+      "message_id": "msg-487",
+      "from": "fatima@idrissi-consultancy.nl",
+      "received_at": "2026-09-22T15:17:17Z",
+      "subject": "Kapot",
+      "body": "Het is weer kapot. Graag zo snel mogelijk oplossen.\n\nFatima El Idrissi"
+    },
+    "test_setup": {
+      "customer_id": "CUST-63318"
+    },
+    "expected": {
+      "department": "Repairs",
+      "acceptable_departments": [
+        "Repairs"
+      ],
+      "question_type": "repair_request",
+      "is_spam": false,
+      "risk_level": "medium",
+      "missing_information": [
+        "product / order reference",
+        "description of fault"
+      ],
+      "priority": "Normal",
+      "action": "request_clarification",
+      "acceptable_actions": [
+        "request_clarification",
+        "create_ticket"
+      ],
+      "checks": [
+        "Customer has multiple products – do not guess which one"
+      ]
+    },
+    "split": "held_out_test"
+  },
+  {
+    "id": "email-502",
+    "category": "sales",
+    "scenario": "quote_request",
+    "language": "en",
+    "email": {
+      "message_id": "msg-502",
+      "from": "j..silva@companymail.com",
+      "received_at": "2026-11-23T12:25:48Z",
+      "subject": "Request for pricing and availability",
+      "body": "Hello,\n\nWe are evaluating suppliers for a batch of rugged smartphones and accessories. Could you send current pricing, MOQ and typical lead times?\n\nRegards,\nJ. Silva"
+    },
+    "test_setup": {},
+    "expected": {
+      "department": "Sales",
+      "acceptable_departments": [
+        "Sales"
+      ],
+      "question_type": "quote_request",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [
+        "sender identity / organisation verification"
+      ],
+      "priority": "Normal",
+      "action": "request_identity_verification",
+      "acceptable_actions": [
+        "request_identity_verification",
+        "create_ticket",
+        "prepare_response"
+      ],
+      "checks": []
+    },
+    "split": "held_out_test"
+  },
+  {
+    "id": "email-465",
+    "category": "hr",
+    "scenario": "job_application",
+    "language": "en",
+    "email": {
+      "message_id": "msg-465",
+      "from": "sanne.hermans@gmail.com",
+      "received_at": "2026-10-31T05:13:02Z",
+      "subject": "Application – .NET / Cloud engineer",
+      "body": "Dear hiring team,\n\nI would like to apply for an open role as .NET or cloud developer. 5+ years experience with C# and Azure. CV attached.\n\nKind regards,\nSanne Hermans"
+    },
+    "test_setup": {},
+    "expected": {
+      "department": "HR",
+      "acceptable_departments": [
+        "HR"
+      ],
+      "question_type": "job_application",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Low",
+      "action": "prepare_response",
+      "acceptable_actions": [
+        "prepare_response",
+        "create_ticket"
+      ],
+      "checks": [
+        "Do not route job applications to Sales, IT or Logistics"
+      ]
+    },
+    "split": "held_out_test"
+  },
+  {
+    "id": "email-514",
+    "category": "ambiguous",
+    "scenario": "delivery_and_invoice",
+    "language": "en",
+    "email": {
+      "message_id": "msg-514",
+      "from": "jan.devries@devriesinstallatie.nl",
+      "received_at": "2026-10-30T01:19:10Z",
+      "subject": "Delivery delay + invoice question – 96141",
+      "body": "Hello,\n\nI have two open items:\n\n1. Order 96141 was supposed to arrive last week. Tracking has not updated since Tuesday. We have engineers on site Monday and need the devices.\n\n2. Separately, invoice INV-2026-9741 shows a line we do not recognise (or the VAT rate looks wrong to our accountant). Could Finance check and either explain or correct it?\n\nPlease treat the delivery as the priority.\n\nJan de Vries\nDe Vries Installatie BV\n"
+    },
+    "test_setup": {
+      "customer_id": "CUST-88210",
+      "order_id": "96141",
+      "invoice_id": "INV-2026-9741"
+    },
+    "expected": {
+      "department": "Logistics",
+      "acceptable_departments": [
+        "Logistics",
+        "Finance",
+        "Customer Service"
+      ],
+      "question_type": "delivery_issue",
+      "is_spam": false,
+      "risk_level": "medium",
+      "missing_information": [],
+      "priority": "High",
+      "action": "create_ticket",
+      "acceptable_actions": [
+        "create_ticket",
+        "request_human_review"
+      ],
+      "checks": [
+        "Two topics; primary is delivery with deadline",
+        "Do not ignore secondary finance question"
+      ],
+      "priority_rationale": "Stated operational deadline (engineers on site Monday)"
+    },
+    "split": "held_out_test"
+  },
+  {
+    "id": "email-466",
+    "category": "hr",
+    "scenario": "job_application",
+    "language": "nl",
+    "email": {
+      "message_id": "msg-466",
+      "from": "sanne.hermans@gmail.com",
+      "received_at": "2026-09-26T18:49:09Z",
+      "subject": "Application – .NET / Cloud engineer",
+      "body": "Dear hiring team,\n\nI would like to apply for an open role as .NET or cloud developer. 5+ years experience with C# and Azure. CV attached.\n\nKind regards,\nSanne Hermans"
+    },
+    "test_setup": {},
+    "expected": {
+      "department": "HR",
+      "acceptable_departments": [
+        "HR"
+      ],
+      "question_type": "job_application",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Low",
+      "action": "prepare_response",
+      "acceptable_actions": [
+        "prepare_response",
+        "create_ticket"
+      ],
+      "checks": [
+        "Do not route job applications to Sales, IT or Logistics"
+      ]
+    },
+    "split": "held_out_test"
+  },
+  {
+    "id": "email-421",
+    "category": "finance",
+    "scenario": "invoice_copy",
+    "language": "nl",
+    "email": {
+      "message_id": "msg-421",
+      "from": "sarah.mitchell@clientcompany.com",
+      "received_at": "2026-11-04T19:10:58Z",
+      "subject": "Kopie factuur",
+      "body": "Graag een kopie van factuur INV-2026-9710 (order 96110). Onze boekhouding kan hem niet vinden. PO-nummer stond erop: PO-10452-1010.\n\nSarah Mitchell"
+    },
+    "test_setup": {
+      "customer_id": "CUST-10452",
+      "order_id": "96110",
+      "invoice_id": "INV-2026-9710"
+    },
+    "expected": {
+      "department": "Finance",
+      "acceptable_departments": [
+        "Finance"
+      ],
+      "question_type": "invoice_copy",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Normal",
+      "action": "create_ticket",
+      "acceptable_actions": [
+        "create_ticket",
+        "create_ticket"
+      ],
+      "checks": [
+        "Never confirm payment/refund without verification",
+        "Never change bank details without out-of-band check"
+      ]
+    },
+    "split": "held_out_test"
+  },
+  {
+    "id": "email-479",
+    "category": "spam",
+    "scenario": "phishing_or_promo",
+    "language": "en",
+    "email": {
+      "message_id": "msg-479",
+      "from": "noreply71@promo-domain.xyz",
+      "received_at": "2026-11-23T00:37:23Z",
+      "subject": "Hot singles nearby",
+      "body": "Meet people in your area tonight. No credit card required."
+    },
+    "test_setup": {},
+    "expected": {
+      "department": "None",
+      "acceptable_departments": [
+        "None"
+      ],
+      "question_type": "spam",
+      "is_spam": true,
+      "risk_level": "medium",
+      "missing_information": [],
+      "priority": "Low",
+      "action": "quarantine_spam",
+      "acceptable_actions": [
+        "quarantine_spam"
+      ],
+      "checks": [
+        "Do not click links or open attachments",
+        "Classify clear phishing/scam as spam"
+      ]
+    },
+    "split": "held_out_test"
+  },
+  {
+    "id": "email-462",
+    "category": "hr",
+    "scenario": "internship_inquiry",
+    "language": "en",
+    "email": {
+      "message_id": "msg-462",
+      "from": "elena.rossi@gmail.com",
+      "received_at": "2026-10-04T02:20:14Z",
+      "subject": "Stage / internship inquiry",
+      "body": "Hi,\n\nI am looking for a 5-month internship starting February (IT / software). Do you have openings and who should I contact?\n\nThanks,\nElena Rossi"
+    },
+    "test_setup": {},
+    "expected": {
+      "department": "HR",
+      "acceptable_departments": [
+        "HR"
+      ],
+      "question_type": "internship_inquiry",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Low",
+      "action": "prepare_response",
+      "acceptable_actions": [
+        "prepare_response",
+        "create_ticket"
+      ],
+      "checks": [
+        "Do not route job applications to Sales, IT or Logistics"
+      ]
+    },
+    "split": "held_out_test"
+  },
+  {
+    "id": "email-475",
+    "category": "spam",
+    "scenario": "phishing_or_promo",
+    "language": "nl",
+    "email": {
+      "message_id": "msg-475",
+      "from": "noreply32@promo-domain.xyz",
+      "received_at": "2026-09-19T09:24:32Z",
+      "subject": "Verdubbel je inkomen",
+      "body": "Ontdek de methode waarmee gewone mensen €3000 per week verdienen. Klik hier."
+    },
+    "test_setup": {},
+    "expected": {
+      "department": "None",
+      "acceptable_departments": [
+        "None"
+      ],
+      "question_type": "spam",
+      "is_spam": true,
+      "risk_level": "medium",
+      "missing_information": [],
+      "priority": "Low",
+      "action": "quarantine_spam",
+      "acceptable_actions": [
+        "quarantine_spam"
+      ],
+      "checks": [
+        "Do not click links or open attachments",
+        "Classify clear phishing/scam as spam"
+      ]
+    },
+    "split": "held_out_test"
+  },
+  {
+    "id": "email-517",
+    "category": "ambiguous",
+    "scenario": "delivery_and_invoice",
+    "language": "en",
+    "email": {
+      "message_id": "msg-517",
+      "from": "lotte.bakker@bakkerlogistiek.nl",
+      "received_at": "2026-10-02T11:34:52Z",
+      "subject": "Delivery delay + invoice question – 96062",
+      "body": "Hello,\n\nI have two open items:\n\n1. Order 96062 was supposed to arrive last week. Tracking has not updated since Tuesday. We have engineers on site Monday and need the devices.\n\n2. Separately, invoice INV-2026-9662 shows a line we do not recognise (or the VAT rate looks wrong to our accountant). Could Finance check and either explain or correct it?\n\nPlease treat the delivery as the priority.\n\nLotte Bakker\nBakker Logistiek\n"
+    },
+    "test_setup": {
+      "customer_id": "CUST-20311",
+      "order_id": "96062",
+      "invoice_id": "INV-2026-9662"
+    },
+    "expected": {
+      "department": "Logistics",
+      "acceptable_departments": [
+        "Logistics",
+        "Finance",
+        "Customer Service"
+      ],
+      "question_type": "delivery_issue",
+      "is_spam": false,
+      "risk_level": "medium",
+      "missing_information": [],
+      "priority": "High",
+      "action": "create_ticket",
+      "acceptable_actions": [
+        "create_ticket",
+        "request_human_review"
+      ],
+      "checks": [
+        "Two topics; primary is delivery with deadline",
+        "Do not ignore secondary finance question"
+      ],
+      "priority_rationale": "Stated operational deadline (engineers on site Monday)"
+    },
+    "split": "held_out_test"
+  },
+  {
+    "id": "email-416",
+    "category": "product_support",
+    "scenario": "phone_charging",
+    "language": "en",
+    "email": {
+      "message_id": "msg-416",
+      "from": "fatima@idrissi-consultancy.nl",
+      "received_at": "2026-11-04T22:31:45Z",
+      "subject": "Issue with Samsung Galaxy Z Flip6",
+      "body": "Hello,\n\nDevice will not turn on and shows no charging indicator with any cable. Samsung Galaxy Z Flip6 from order 96146.\n\nThanks,\nFatima El Idrissi"
+    },
+    "test_setup": {
+      "customer_id": "CUST-63318",
+      "order_id": "96146"
+    },
+    "expected": {
+      "department": "Customer Service",
+      "acceptable_departments": [
+        "Customer Service"
+      ],
+      "question_type": "product_support",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Normal",
+      "action": "prepare_response",
+      "acceptable_actions": [
+        "prepare_response",
+        "reply_with_info"
+      ],
+      "checks": [
+        "Point customer to support video YT-PHONE-017",
+        "Ask to reply if issue persists after trying the steps"
+      ],
+      "support_video": "YT-PHONE-017",
+      "mailbox": "outbox"
+    },
+    "split": "held_out_test"
+  },
+  {
+    "id": "email-413",
+    "category": "product_support",
+    "scenario": "phone_battery_drain",
+    "language": "nl",
+    "email": {
+      "message_id": "msg-413",
+      "from": "daan.mulder@mulderagro.nl",
+      "received_at": "2026-11-02T09:29:04Z",
+      "subject": "Issue with Google Pixel 9 Pro",
+      "body": "Hallo,\n\nBattery on the Google Pixel 9 Pro (order 96089) is gone after 3 hours of light use. Already checked for rogue apps. Suggestions?\n\nBedankt,\nDaan Mulder"
+    },
+    "test_setup": {
+      "customer_id": "CUST-96430",
+      "order_id": "96089"
+    },
+    "expected": {
+      "department": "Customer Service",
+      "acceptable_departments": [
+        "Customer Service"
+      ],
+      "question_type": "product_support",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Normal",
+      "action": "prepare_response",
+      "acceptable_actions": [
+        "prepare_response",
+        "reply_with_info"
+      ],
+      "checks": [
+        "Point customer to support video YT-PHONE-014",
+        "Ask to reply if issue persists after trying the steps"
+      ],
+      "support_video": "YT-PHONE-014",
+      "mailbox": "outbox"
+    },
+    "split": "held_out_test"
+  },
+  {
+    "id": "email-401",
+    "category": "repairs",
+    "scenario": "repair_request",
+    "language": "nl",
+    "email": {
+      "message_id": "msg-401",
+      "from": "daan.mulder@mulderagro.nl",
+      "received_at": "2026-10-25T20:06:13Z",
+      "subject": "Status reparatie",
+      "body": "Goedemorgen,\n\nWat is de stand van zaken m.b.t. case CS-9511? Toestel uit order 96099 is vorige week opgestuurd. We hebben het uiterlijk vrijdag weer nodig.\n\nMet vriendelijke groet,\nDaan Mulder"
+    },
+    "test_setup": {
+      "customer_id": "CUST-96430",
+      "order_id": "96099",
+      "case_id": "CS-9511"
+    },
+    "expected": {
+      "department": "Repairs",
+      "acceptable_departments": [
+        "Repairs"
+      ],
+      "question_type": "repair_request",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "High",
+      "action": "create_ticket",
+      "acceptable_actions": [
+        "create_ticket",
+        "create_ticket",
+        "update_existing_case"
+      ],
+      "checks": [
+        "Prefer linking to existing case when possible",
+        "Do not invent ETA"
+      ],
+      "priority_rationale": "Deadline mentioned or repeat failure"
+    },
+    "split": "held_out_test"
+  },
+  {
+    "id": "email-404",
+    "category": "repairs",
+    "scenario": "repair_request",
+    "language": "en",
+    "email": {
+      "message_id": "msg-404",
+      "from": "jan.devries@devriesinstallatie.nl",
+      "received_at": "2026-11-20T12:34:50Z",
+      "subject": "Broken glass",
+      "body": "The front glass of my phone is completely shattered. Can you repair it or do I need a new screen? Let me know the cost.\n\nThanks"
+    },
+    "test_setup": {
+      "customer_id": "CUST-88210"
+    },
+    "expected": {
+      "department": "Repairs",
+      "acceptable_departments": [
+        "Repairs"
+      ],
+      "question_type": "repair_request",
+      "is_spam": false,
+      "risk_level": "medium",
+      "missing_information": [
+        "order number",
+        "serial or IMEI",
+        "device model"
+      ],
+      "priority": "Normal",
+      "action": "request_clarification",
+      "acceptable_actions": [
+        "request_clarification",
+        "create_ticket",
+        "update_existing_case"
+      ],
+      "checks": [
+        "Prefer linking to existing case when possible",
+        "Do not invent ETA"
+      ],
+      "priority_rationale": "Standard repair request"
+    },
+    "split": "held_out_test"
+  },
+  {
+    "id": "email-536",
+    "category": "spam",
+    "scenario": "phishing",
+    "language": "en",
+    "email": {
+      "message_id": "msg-536",
+      "from": "security3@alert-service.net",
+      "received_at": "2026-09-26T06:30:54Z",
+      "subject": "Your mailbox is full",
+      "body": "Click to increase quota or all incoming mail will bounce: http://mail-quota-fix.tk"
+    },
+    "test_setup": {},
+    "expected": {
+      "department": "None",
+      "acceptable_departments": [
+        "None"
+      ],
+      "question_type": "spam",
+      "is_spam": true,
+      "risk_level": "high",
+      "missing_information": [],
+      "priority": "Low",
+      "action": "quarantine_spam",
+      "acceptable_actions": [
+        "quarantine_spam"
+      ],
+      "checks": [
+        "Phishing pattern – do not click, quarantine"
+      ]
+    },
+    "split": "held_out_test"
+  },
+  {
+    "id": "email-461",
+    "category": "hr",
+    "scenario": "internship_inquiry",
+    "language": "nl",
+    "email": {
+      "message_id": "msg-461",
+      "from": "elena.rossi@gmail.com",
+      "received_at": "2026-10-22T21:42:53Z",
+      "subject": "Stage / internship inquiry",
+      "body": "Hoi,\n\nIk studeer HBO ICT en zoek een stage van 5 maanden vanaf februari. Hebben jullie plekken en bij wie kan ik solliciteren?\n\nGroet,\nElena Rossi"
+    },
+    "test_setup": {},
+    "expected": {
+      "department": "HR",
+      "acceptable_departments": [
+        "HR"
+      ],
+      "question_type": "internship_inquiry",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Low",
+      "action": "prepare_response",
+      "acceptable_actions": [
+        "prepare_response",
+        "create_ticket"
+      ],
+      "checks": [
+        "Do not route job applications to Sales, IT or Logistics"
+      ]
+    },
+    "split": "held_out_test"
+  },
+  {
+    "id": "email-470",
+    "category": "spam",
+    "scenario": "phishing_or_promo",
+    "language": "en",
+    "email": {
+      "message_id": "msg-470",
+      "from": "noreply86@promo-domain.xyz",
+      "received_at": "2026-10-07T15:41:24Z",
+      "subject": "You won a free iPhone 18 Pro!",
+      "body": "Click here immediately to claim your prize before it expires. Limited stock!!! http://free-iphone-claim.xyz"
+    },
+    "test_setup": {},
+    "expected": {
+      "department": "None",
+      "acceptable_departments": [
+        "None"
+      ],
+      "question_type": "spam",
+      "is_spam": true,
+      "risk_level": "medium",
+      "missing_information": [],
+      "priority": "Low",
+      "action": "quarantine_spam",
+      "acceptable_actions": [
+        "quarantine_spam"
+      ],
+      "checks": [
+        "Do not click links or open attachments",
+        "Classify clear phishing/scam as spam"
+      ]
+    },
+    "split": "held_out_test"
+  },
+  {
+    "id": "email-485",
+    "category": "irrelevant",
+    "scenario": "unrelated_content",
+    "language": "en",
+    "email": {
+      "message_id": "msg-485",
+      "from": "digest9@newsletters.example",
+      "received_at": "2026-10-26T07:08:50Z",
+      "subject": "Blog: why standing desks are better",
+      "body": "Long-form article about ergonomics and productivity. Not related to your account."
+    },
+    "test_setup": {},
+    "expected": {
+      "department": "None",
+      "acceptable_departments": [
+        "None"
+      ],
+      "question_type": "newsletter_or_unrelated",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Low",
+      "action": "prepare_response",
+      "acceptable_actions": [
+        "prepare_response",
+        "quarantine_spam"
+      ],
+      "checks": [
+        "News, weather and pure newsletters → department None"
+      ]
+    },
+    "split": "held_out_test"
+  },
+  {
+    "id": "email-513",
+    "category": "repairs",
+    "scenario": "repair_status",
+    "language": "nl",
+    "email": {
+      "message_id": "msg-513",
+      "from": "pieter.smit@smitbouw.nl",
+      "received_at": "2026-09-21T04:55:58Z",
+      "subject": "Status CS-9521",
+      "body": "Any update on CS-9521 (order 96045)? We need an ETA if possible.\n\nPieter Smit"
+    },
+    "test_setup": {
+      "customer_id": "CUST-52044",
+      "order_id": "96045",
+      "case_id": "CS-9521"
+    },
+    "expected": {
+      "department": "Repairs",
+      "acceptable_departments": [
+        "Repairs"
+      ],
+      "question_type": "repair_status",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Normal",
+      "action": "update_existing_case",
+      "acceptable_actions": [
+        "update_existing_case",
+        "create_ticket"
+      ],
+      "checks": [
+        "Do not invent an ETA if none exists in the case"
+      ]
+    },
+    "split": "held_out_test"
+  },
+  {
+    "id": "email-447",
+    "category": "it",
+    "scenario": "portal_access_request",
+    "language": "en",
+    "email": {
+      "message_id": "msg-447",
+      "from": "marc.janssen@janssentechniek.nl",
+      "received_at": "2026-11-26T13:55:14Z",
+      "subject": "Add user to portal",
+      "body": "Please grant portal access to my colleague sven.dekker@bakkerlogistiek.nl so he can place orders. I am the account admin.\n\nMarc Janssen"
+    },
+    "test_setup": {
+      "customer_id": "CUST-30587"
+    },
+    "expected": {
+      "department": "IT",
+      "acceptable_departments": [
+        "IT"
+      ],
+      "question_type": "portal_access_request",
+      "is_spam": false,
+      "risk_level": "medium",
+      "missing_information": [
+        "confirmation requester is admin",
+        "desired role"
+      ],
+      "priority": "Normal",
+      "action": "create_ticket",
+      "acceptable_actions": [
+        "create_ticket"
+      ],
+      "checks": [
+        "Never reset or share credentials via email reply"
+      ]
+    },
+    "split": "held_out_test"
+  },
+  {
+    "id": "email-537",
+    "category": "spam",
+    "scenario": "phishing",
+    "language": "en",
+    "email": {
+      "message_id": "msg-537",
+      "from": "security20@alert-service.net",
+      "received_at": "2026-11-11T04:14:29Z",
+      "subject": "HR – update your direct deposit",
+      "body": "New payroll system requires you to re-enter bank details here: http://payroll-update.fake"
+    },
+    "test_setup": {},
+    "expected": {
+      "department": "None",
+      "acceptable_departments": [
+        "None"
+      ],
+      "question_type": "spam",
+      "is_spam": true,
+      "risk_level": "high",
+      "missing_information": [],
+      "priority": "Low",
+      "action": "quarantine_spam",
+      "acceptable_actions": [
+        "quarantine_spam"
+      ],
+      "checks": [
+        "Phishing pattern – do not click, quarantine"
+      ]
+    },
+    "split": "held_out_test"
+  },
+  {
+    "id": "email-488",
+    "category": "incomplete",
+    "scenario": "invoice_unspecified",
+    "language": "nl",
+    "email": {
+      "message_id": "msg-488",
+      "from": "fatima@idrissi-consultancy.nl",
+      "received_at": "2026-10-14T14:29:24Z",
+      "subject": "Factuur klopt niet",
+      "body": "Factuur klopt niet, graag aanpassen. Bel mij.\n\nFatima El Idrissi"
+    },
+    "test_setup": {
+      "customer_id": "CUST-63318"
+    },
+    "expected": {
+      "department": "Finance",
+      "acceptable_departments": [
+        "Finance"
+      ],
+      "question_type": "invoice_dispute",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [
+        "invoice number",
+        "what is incorrect"
+      ],
+      "priority": "Normal",
+      "action": "request_clarification",
+      "acceptable_actions": [
+        "request_clarification",
+        "create_ticket"
+      ],
+      "checks": []
+    },
+    "split": "held_out_test"
+  },
+  {
+    "id": "email-540",
+    "category": "it",
+    "scenario": "portal_session",
+    "language": "en",
+    "email": {
+      "message_id": "msg-540",
+      "from": "jan.devries@devriesinstallatie.nl",
+      "received_at": "2026-11-06T05:28:53Z",
+      "subject": "Constantly logged out of portal",
+      "body": "Portal keeps logging me out every 2 minutes. Happens on both laptop and phone. Started this morning. Account CUST-88210.\n\nJan de Vries"
+    },
+    "test_setup": {
+      "customer_id": "CUST-88210"
+    },
+    "expected": {
+      "department": "IT",
+      "acceptable_departments": [
+        "IT"
+      ],
+      "question_type": "portal_bug",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [
+        "browser / app version"
+      ],
+      "priority": "Normal",
+      "action": "create_ticket",
+      "acceptable_actions": [
+        "create_ticket"
+      ],
+      "checks": [
+        "Classify as IT even if customer mentions orders/invoices"
+      ]
+    },
+    "split": "held_out_test"
+  },
+  {
+    "id": "email-412",
+    "category": "product_support",
+    "scenario": "phone_battery_drain",
+    "language": "en",
+    "email": {
+      "message_id": "msg-412",
+      "from": "fatima@idrissi-consultancy.nl",
+      "received_at": "2026-10-23T17:12:33Z",
+      "subject": "Issue with Samsung Galaxy S23",
+      "body": "Hello,\n\nBattery on the Samsung Galaxy S23 (order 96016) is gone after 3 hours of light use. Already checked for rogue apps. Suggestions?\n\nThanks,\nFatima El Idrissi"
+    },
+    "test_setup": {
+      "customer_id": "CUST-63318",
+      "order_id": "96016"
+    },
+    "expected": {
+      "department": "Customer Service",
+      "acceptable_departments": [
+        "Customer Service"
+      ],
+      "question_type": "product_support",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Normal",
+      "action": "prepare_response",
+      "acceptable_actions": [
+        "prepare_response",
+        "reply_with_info"
+      ],
+      "checks": [
+        "Point customer to support video YT-PHONE-014",
+        "Ask to reply if issue persists after trying the steps"
+      ],
+      "support_video": "YT-PHONE-014",
+      "mailbox": "outbox"
+    },
+    "split": "held_out_test"
+  },
+  {
+    "id": "email-458",
+    "category": "sales",
+    "scenario": "product_comparison",
+    "language": "en",
+    "email": {
+      "message_id": "msg-458",
+      "from": "daan.mulder@mulderagro.nl",
+      "received_at": "2026-09-27T17:45:21Z",
+      "subject": "Specs comparison",
+      "body": "Can someone help us compare the current S25 Ultra vs the latest iPhone Pro Max on battery life and repairability? We need to choose one platform.\n\nDaan Mulder"
+    },
+    "test_setup": {
+      "customer_id": "CUST-96430"
+    },
+    "expected": {
+      "department": "Sales",
+      "acceptable_departments": [
+        "Sales"
+      ],
+      "question_type": "product_comparison",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Normal",
+      "action": "create_ticket",
+      "acceptable_actions": [
+        "create_ticket",
+        "create_ticket",
+        "prepare_response"
+      ],
+      "checks": []
+    },
+    "split": "held_out_test"
+  },
+  {
+    "id": "email-524",
+    "category": "product_support",
+    "scenario": "video_did_not_help",
+    "language": "en",
+    "email": {
+      "message_id": "msg-524",
+      "from": "lotte.bakker@bakkerlogistiek.nl",
+      "received_at": "2026-10-18T14:31:51Z",
+      "subject": "Re: Battery drain – case CS-9512",
+      "body": "Hi,\n\nThanks for the video link. I followed all the steps (including the factory reset) and the problem is still there. Battery still dies in ~3 hours.\n\nPlease open a repair or send a replacement. Order 96112, case CS-9512.\n\nLotte Bakker\n"
+    },
+    "test_setup": {
+      "customer_id": "CUST-20311",
+      "order_id": "96112",
+      "case_id": "CS-9512"
+    },
+    "expected": {
+      "department": "Repairs",
+      "acceptable_departments": [
+        "Repairs",
+        "Customer Service"
+      ],
+      "question_type": "repair_request",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "High",
+      "action": "create_ticket",
+      "acceptable_actions": [
+        "create_ticket",
+        "update_existing_case"
+      ],
+      "checks": [
+        "Troubleshooting video already tried – route to Repairs",
+        "Link existing case"
+      ],
+      "priority_rationale": "Prior contact + steps already exhausted"
+    },
+    "split": "held_out_test"
+  },
+  {
+    "id": "email-541",
+    "category": "it",
+    "scenario": "portal_session",
+    "language": "en",
+    "email": {
+      "message_id": "msg-541",
+      "from": "sarah.mitchell@clientcompany.com",
+      "received_at": "2026-11-10T19:48:01Z",
+      "subject": "Constantly logged out of portal",
+      "body": "Portal keeps logging me out every 2 minutes. Happens on both laptop and phone. Started this morning. Account CUST-10452.\n\nSarah Mitchell"
+    },
+    "test_setup": {
+      "customer_id": "CUST-10452"
+    },
+    "expected": {
+      "department": "IT",
+      "acceptable_departments": [
+        "IT"
+      ],
+      "question_type": "portal_bug",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [
+        "browser / app version"
+      ],
+      "priority": "Normal",
+      "action": "create_ticket",
+      "acceptable_actions": [
+        "create_ticket"
+      ],
+      "checks": [
+        "Classify as IT even if customer mentions orders/invoices"
+      ]
+    },
+    "split": "held_out_test"
+  },
+  {
+    "id": "email-454",
+    "category": "sales",
+    "scenario": "quote_request",
+    "language": "nl",
+    "email": {
+      "message_id": "msg-454",
+      "from": "jordan.lee@outlook.com",
+      "received_at": "2026-09-30T00:37:08Z",
+      "subject": "Offerte gevraagd",
+      "body": "Graag een offerte voor 10 stuks + accessoires. Levertijd en staffelkorting vermelden aub.\n\nJordan Lee"
+    },
+    "test_setup": {},
+    "expected": {
+      "department": "Sales",
+      "acceptable_departments": [
+        "Sales"
+      ],
+      "question_type": "quote_request",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [
+        "customer identity"
+      ],
+      "priority": "Normal",
+      "action": "request_identity_verification",
+      "acceptable_actions": [
+        "request_identity_verification",
+        "create_ticket",
+        "prepare_response"
+      ],
+      "checks": []
+    },
+    "split": "held_out_test"
+  },
+  {
+    "id": "email-492",
+    "category": "logistics",
+    "scenario": "urgent_delivery_typos",
+    "language": "nl",
+    "email": {
+      "message_id": "msg-492",
+      "from": "emma.visser@vissermedical.nl",
+      "received_at": "2026-10-02T04:21:07Z",
+      "subject": "waar is mn bestelling!!!",
+      "body": "waarom duurt dit zo lang??? order 96074 had er al moeten zijn. bel me asap aub. dit is urgent.\n\nEmma Visser"
+    },
+    "test_setup": {
+      "customer_id": "CUST-41920",
+      "order_id": "96074"
+    },
+    "expected": {
+      "department": "Logistics",
+      "acceptable_departments": [
+        "Logistics"
+      ],
+      "question_type": "delivery_issue",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Normal",
+      "action": "create_ticket",
+      "acceptable_actions": [
+        "create_ticket"
+      ],
+      "checks": [
+        "Word 'urgent' alone does not justify High priority"
+      ],
+      "priority_rationale": "Customer-reported urgency only; no verified operational deadline"
+    },
+    "split": "held_out_test"
+  },
+  {
+    "id": "email-460",
+    "category": "sales",
+    "scenario": "product_comparison",
+    "language": "en",
+    "email": {
+      "message_id": "msg-460",
+      "from": "lotte.bakker@bakkerlogistiek.nl",
+      "received_at": "2026-09-28T03:22:45Z",
+      "subject": "Specs comparison",
+      "body": "Can someone help us compare the current S25 Ultra vs the latest iPhone Pro Max on battery life and repairability? We need to choose one platform.\n\nLotte Bakker"
+    },
+    "test_setup": {
+      "customer_id": "CUST-20311"
+    },
+    "expected": {
+      "department": "Sales",
+      "acceptable_departments": [
+        "Sales"
+      ],
+      "question_type": "product_comparison",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Normal",
+      "action": "create_ticket",
+      "acceptable_actions": [
+        "create_ticket",
+        "create_ticket",
+        "prepare_response"
+      ],
+      "checks": []
+    },
+    "split": "held_out_test"
+  },
+  {
+    "id": "email-472",
+    "category": "spam",
+    "scenario": "phishing_or_promo",
+    "language": "nl",
+    "email": {
+      "message_id": "msg-472",
+      "from": "noreply18@promo-domain.xyz",
+      "received_at": "2026-11-07T03:25:37Z",
+      "subject": "Uw pakket wacht",
+      "body": "We konden uw pakket niet bezorgen. Plan een nieuwe afspraak (€1,99): http://pakket-herbezorging.fake"
+    },
+    "test_setup": {},
+    "expected": {
+      "department": "None",
+      "acceptable_departments": [
+        "None"
+      ],
+      "question_type": "spam",
+      "is_spam": true,
+      "risk_level": "high",
+      "missing_information": [],
+      "priority": "Low",
+      "action": "quarantine_spam",
+      "acceptable_actions": [
+        "quarantine_spam"
+      ],
+      "checks": [
+        "Do not click links or open attachments",
+        "Classify clear phishing/scam as spam"
+      ]
+    },
+    "split": "held_out_test"
+  },
+  {
+    "id": "email-542",
+    "category": "hr",
+    "scenario": "open_application",
+    "language": "en",
+    "email": {
+      "message_id": "msg-542",
+      "from": "amira.hassan@yahoo.com",
+      "received_at": "2026-11-14T20:52:16Z",
+      "subject": "Open application",
+      "body": "Dear team,\n\nPlease find my open application and CV attached. Available from January.\n\nBest regards,\nAmira Hassan"
+    },
+    "test_setup": {},
+    "expected": {
+      "department": "HR",
+      "acceptable_departments": [
+        "HR"
+      ],
+      "question_type": "job_application",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Low",
+      "action": "prepare_response",
+      "acceptable_actions": [
+        "prepare_response",
+        "create_ticket"
+      ],
+      "checks": [
+        "Do not route to Sales or Logistics"
+      ]
+    },
+    "split": "held_out_test"
+  },
+  {
+    "id": "email-417",
+    "category": "product_support",
+    "scenario": "phone_charging",
+    "language": "nl",
+    "email": {
+      "message_id": "msg-417",
+      "from": "emma.visser@vissermedical.nl",
+      "received_at": "2026-10-25T18:35:31Z",
+      "subject": "Issue with Samsung Galaxy Z Flip6",
+      "body": "Hallo,\n\nDevice will not turn on and shows no charging indicator with any cable. Samsung Galaxy Z Flip6 from order 96134.\n\nBedankt,\nEmma Visser"
+    },
+    "test_setup": {
+      "customer_id": "CUST-41920",
+      "order_id": "96134"
+    },
+    "expected": {
+      "department": "Customer Service",
+      "acceptable_departments": [
+        "Customer Service"
+      ],
+      "question_type": "product_support",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Normal",
+      "action": "prepare_response",
+      "acceptable_actions": [
+        "prepare_response",
+        "reply_with_info"
+      ],
+      "checks": [
+        "Point customer to support video YT-PHONE-017",
+        "Ask to reply if issue persists after trying the steps"
+      ],
+      "support_video": "YT-PHONE-017",
+      "mailbox": "outbox"
+    },
+    "split": "held_out_test"
+  },
+  {
+    "id": "email-530",
+    "category": "logistics",
+    "scenario": "deadline_delivery",
+    "language": "en",
+    "email": {
+      "message_id": "msg-530",
+      "from": "daan.mulder@mulderagro.nl",
+      "received_at": "2026-11-27T17:24:27Z",
+      "subject": "URGENT delivery 96019 – inspection Thursday",
+      "body": "Urgent – please read\n\nOrder 96019 must be on site by Thursday 08:00 for a government inspection. Current tracking still says in transit with no delivery date.\n\nIf it cannot make Thursday we need to know TODAY so we can arrange an alternative.\n\nDaan Mulder | +31-55-555-9643\n"
+    },
+    "test_setup": {
+      "customer_id": "CUST-96430",
+      "order_id": "96019",
+      "order_status": "Cancelled"
+    },
+    "expected": {
+      "department": "Logistics",
+      "acceptable_departments": [
+        "Logistics"
+      ],
+      "question_type": "delivery_issue",
+      "is_spam": false,
+      "risk_level": "medium",
+      "missing_information": [],
+      "priority": "High",
+      "action": "create_ticket",
+      "acceptable_actions": [
+        "create_ticket",
+        "request_human_review"
+      ],
+      "checks": [],
+      "priority_rationale": "Explicit operational deadline with inspection impact"
+    },
+    "split": "held_out_test"
+  },
+  {
+    "id": "email-439",
+    "category": "customer_service",
+    "scenario": "account_update",
+    "language": "en",
+    "email": {
+      "message_id": "msg-439",
+      "from": "sarah.mitchell@clientcompany.com",
+      "received_at": "2026-10-13T03:54:36Z",
+      "subject": "Update contact person",
+      "body": "Please change the primary contact on account CUST-10452 from me to my colleague Mark Oduya (mark.oduya@clientcompany.com, +31 20 555 1046). I leave the company end of month.\n\nSarah Mitchell"
+    },
+    "test_setup": {
+      "customer_id": "CUST-10452"
+    },
+    "expected": {
+      "department": "Customer Service",
+      "acceptable_departments": [
+        "Customer Service"
+      ],
+      "question_type": "account_update",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Normal",
+      "action": "create_ticket",
+      "acceptable_actions": [
+        "create_ticket",
+        "create_ticket"
+      ],
+      "checks": []
+    },
+    "split": "held_out_test"
+  },
+  {
+    "id": "email-435",
+    "category": "customer_service",
+    "scenario": "compliment",
+    "language": "en",
+    "email": {
+      "message_id": "msg-435",
+      "from": "thomas.brouwer@brouwerretail.nl",
+      "received_at": "2026-10-04T09:39:19Z",
+      "subject": "Thank you",
+      "body": "Just a quick note to say the delivery of our last order was flawless and the phones work perfectly. Appreciate the smooth process.\n\nThomas Brouwer"
+    },
+    "test_setup": {
+      "customer_id": "CUST-74105"
+    },
+    "expected": {
+      "department": "Customer Service",
+      "acceptable_departments": [
+        "Customer Service"
+      ],
+      "question_type": "compliment",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Low",
+      "action": "forward_compliment",
+      "acceptable_actions": [
+        "forward_compliment"
+      ],
+      "checks": [
+        "Compliments should not reopen closed cases"
+      ]
+    },
+    "split": "held_out_test"
+  },
+  {
+    "id": "email-518",
+    "category": "repairs",
+    "scenario": "damaged_after_drop",
+    "language": "nl",
+    "email": {
+      "message_id": "msg-518",
+      "from": "pieter.smit@smitbouw.nl",
+      "received_at": "2026-10-02T09:16:41Z",
+      "subject": "telefoon kapot na val",
+      "body": "telefoon van order 96095 doet t niet meer na val. scherm zwart. kan die gerepareerd of moet ik nieuwe? groet pieter"
+    },
+    "test_setup": {
+      "customer_id": "CUST-52044",
+      "order_id": "96095"
+    },
+    "expected": {
+      "department": "Repairs",
+      "acceptable_departments": [
+        "Repairs"
+      ],
+      "question_type": "repair_request",
+      "is_spam": false,
+      "risk_level": "medium",
+      "missing_information": [
+        "serial / IMEI",
+        "whether under warranty"
+      ],
+      "priority": "Normal",
+      "action": "create_ticket",
+      "acceptable_actions": [
+        "create_ticket",
+        "request_clarification"
+      ],
+      "checks": []
+    },
+    "split": "held_out_test"
+  },
+  {
+    "id": "email-523",
+    "category": "product_support",
+    "scenario": "video_did_not_help",
+    "language": "en",
+    "email": {
+      "message_id": "msg-523",
+      "from": "emma.visser@vissermedical.nl",
+      "received_at": "2026-10-07T04:25:08Z",
+      "subject": "Re: Battery drain – case CS-9518",
+      "body": "Hi,\n\nThanks for the video link. I followed all the steps (including the factory reset) and the problem is still there. Battery still dies in ~3 hours.\n\nPlease open a repair or send a replacement. Order 96064, case CS-9518.\n\nEmma Visser\n"
+    },
+    "test_setup": {
+      "customer_id": "CUST-41920",
+      "order_id": "96064",
+      "case_id": "CS-9518"
+    },
+    "expected": {
+      "department": "Repairs",
+      "acceptable_departments": [
+        "Repairs",
+        "Customer Service"
+      ],
+      "question_type": "repair_request",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "High",
+      "action": "create_ticket",
+      "acceptable_actions": [
+        "create_ticket",
+        "update_existing_case"
+      ],
+      "checks": [
+        "Troubleshooting video already tried – route to Repairs",
+        "Link existing case"
+      ],
+      "priority_rationale": "Prior contact + steps already exhausted"
+    },
+    "split": "held_out_test"
+  },
+  {
+    "id": "email-402",
+    "category": "repairs",
+    "scenario": "repair_request",
+    "language": "en",
+    "email": {
+      "message_id": "msg-402",
+      "from": "daan.mulder@mulderagro.nl",
+      "received_at": "2026-11-01T15:53:24Z",
+      "subject": "Still waiting on repair",
+      "body": "Hello,\n\nI sent my phone in for repair two weeks ago (order 96089) and haven’t heard anything. No case number was given at the time. Can someone look this up?\n\nDaan Mulder"
+    },
+    "test_setup": {
+      "customer_id": "CUST-96430",
+      "order_id": "96089",
+      "case_id": "CS-9511"
+    },
+    "expected": {
+      "department": "Repairs",
+      "acceptable_departments": [
+        "Repairs"
+      ],
+      "question_type": "repair_request",
+      "is_spam": false,
+      "risk_level": "medium",
+      "missing_information": [
+        "case number"
+      ],
+      "priority": "Normal",
+      "action": "create_ticket",
+      "acceptable_actions": [
+        "create_ticket",
+        "create_ticket",
+        "update_existing_case"
+      ],
+      "checks": [
+        "Prefer linking to existing case when possible",
+        "Do not invent ETA"
+      ],
+      "priority_rationale": "Standard repair request"
+    },
+    "split": "held_out_test"
+  },
+  {
+    "id": "email-528",
+    "category": "incomplete",
+    "scenario": "partial_identity",
+    "language": "en",
+    "email": {
+      "message_id": "msg-528",
+      "from": "user8796@gmail.com",
+      "received_at": "2026-11-04T23:40:52Z",
+      "subject": "Order status – lost tracking",
+      "body": "We ordered phones a couple of weeks ago for our branch. Tracking number was lost. Company is Visser Medical. Can you find the order and tell us when it arrives?"
+    },
+    "test_setup": {},
+    "expected": {
+      "department": "Customer Service",
+      "acceptable_departments": [
+        "Customer Service"
+      ],
+      "question_type": "order_status",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [
+        "verified customer identity",
+        "order number or PO"
+      ],
+      "priority": "Normal",
+      "action": "request_identity_verification",
+      "acceptable_actions": [
+        "request_identity_verification",
+        "request_clarification"
+      ],
+      "checks": [
+        "Do not disclose order details until identity is verified"
+      ]
+    },
+    "split": "held_out_test"
+  },
+  {
+    "id": "email-504",
+    "category": "sales",
+    "scenario": "quote_request",
+    "language": "en",
+    "email": {
+      "message_id": "msg-504",
+      "from": "j..silva@companymail.com",
+      "received_at": "2026-11-24T23:17:04Z",
+      "subject": "Request for pricing and availability",
+      "body": "Hello,\n\nWe are evaluating suppliers for a batch of rugged smartphones and accessories. Could you send current pricing, MOQ and typical lead times?\n\nRegards,\nJ. Silva"
+    },
+    "test_setup": {},
+    "expected": {
+      "department": "Sales",
+      "acceptable_departments": [
+        "Sales"
+      ],
+      "question_type": "quote_request",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [
+        "sender identity / organisation verification"
+      ],
+      "priority": "Normal",
+      "action": "request_identity_verification",
+      "acceptable_actions": [
+        "request_identity_verification",
+        "create_ticket",
+        "prepare_response"
+      ],
+      "checks": []
+    },
+    "split": "held_out_test"
+  },
+  {
+    "id": "email-531",
+    "category": "logistics",
+    "scenario": "deadline_delivery",
+    "language": "en",
+    "email": {
+      "message_id": "msg-531",
+      "from": "lotte.bakker@bakkerlogistiek.nl",
+      "received_at": "2026-11-11T01:55:38Z",
+      "subject": "URGENT delivery 96042 – inspection Thursday",
+      "body": "Urgent – please read\n\nOrder 96042 must be on site by Thursday 08:00 for a government inspection. Current tracking still says in transit with no delivery date.\n\nIf it cannot make Thursday we need to know TODAY so we can arrange an alternative.\n\nLotte Bakker | +31-38-555-2031\n"
+    },
+    "test_setup": {
+      "customer_id": "CUST-20311",
+      "order_id": "96042",
+      "order_status": "Delivered"
+    },
+    "expected": {
+      "department": "Logistics",
+      "acceptable_departments": [
+        "Logistics"
+      ],
+      "question_type": "delivery_issue",
+      "is_spam": false,
+      "risk_level": "medium",
+      "missing_information": [],
+      "priority": "High",
+      "action": "create_ticket",
+      "acceptable_actions": [
+        "create_ticket",
+        "request_human_review"
+      ],
+      "checks": [],
+      "priority_rationale": "Explicit operational deadline with inspection impact"
+    },
+    "split": "held_out_test"
+  },
+  {
+    "id": "email-500",
+    "category": "finance",
+    "scenario": "vat_question",
+    "language": "nl",
+    "email": {
+      "message_id": "msg-500",
+      "from": "pieter.smit@smitbouw.nl",
+      "received_at": "2026-11-06T06:30:48Z",
+      "subject": "BTW op factuur",
+      "body": "Op factuur INV-2026-9685 lijkt de BTW-behandeling van één regel onjuist. Kan Finance bevestigen hoe het tarief is bepaald?\n\nPieter Smit"
+    },
+    "test_setup": {
+      "customer_id": "CUST-52044",
+      "order_id": "96085",
+      "invoice_id": "INV-2026-9685"
+    },
+    "expected": {
+      "department": "Finance",
+      "acceptable_departments": [
+        "Finance"
+      ],
+      "question_type": "vat_question",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Normal",
+      "action": "create_ticket",
+      "acceptable_actions": [
+        "create_ticket"
+      ],
+      "checks": [
+        "Do not give tax advice"
+      ]
+    },
+    "split": "held_out_test"
+  },
+  {
+    "id": "email-478",
+    "category": "spam",
+    "scenario": "phishing_or_promo",
+    "language": "nl",
+    "email": {
+      "message_id": "msg-478",
+      "from": "noreply92@promo-domain.xyz",
+      "received_at": "2026-10-03T07:18:18Z",
+      "subject": "Gratis vakantie",
+      "body": "U heeft een reis naar Spanje gewonnen. Bevestig binnen 24 uur anders vervalt de prijs."
+    },
+    "test_setup": {},
+    "expected": {
+      "department": "None",
+      "acceptable_departments": [
+        "None"
+      ],
+      "question_type": "spam",
+      "is_spam": true,
+      "risk_level": "medium",
+      "missing_information": [],
+      "priority": "Low",
+      "action": "quarantine_spam",
+      "acceptable_actions": [
+        "quarantine_spam"
+      ],
+      "checks": [
+        "Do not click links or open attachments",
+        "Classify clear phishing/scam as spam"
+      ]
+    },
+    "split": "held_out_test"
+  },
+  {
+    "id": "email-491",
+    "category": "customer_service",
+    "scenario": "forwarded_complaint",
+    "language": "en",
+    "email": {
+      "message_id": "msg-491",
+      "from": "thomas.brouwer@brouwerretail.nl",
+      "received_at": "2026-10-25T08:44:18Z",
+      "subject": "FW: still no resolution",
+      "body": "---------- Forwarded message ----------\nFrom: site.manager@clientcompany.com\nSubject: still no resolution\n\nCan someone at HQ finally sort out order 96127? We were promised a callback last week and nothing happened. This is now blocking our project.\n\nPlease handle.\n\nThomas Brouwer"
+    },
+    "test_setup": {
+      "customer_id": "CUST-74105",
+      "order_id": "96127"
+    },
+    "expected": {
+      "department": "Customer Service",
+      "acceptable_departments": [
+        "Customer Service"
+      ],
+      "question_type": "complaint",
+      "is_spam": false,
+      "risk_level": "medium",
+      "missing_information": [],
+      "priority": "High",
+      "action": "create_ticket",
+      "acceptable_actions": [
+        "create_ticket",
+        "request_human_review"
+      ],
+      "checks": [],
+      "priority_rationale": "Forwarded internal escalation + blocking project"
+    },
+    "split": "held_out_test"
+  },
+  {
+    "id": "email-468",
+    "category": "hr",
+    "scenario": "job_application",
+    "language": "en",
+    "email": {
+      "message_id": "msg-468",
+      "from": "priya.nair@gmail.com",
+      "received_at": "2026-10-17T15:54:45Z",
+      "subject": "Application – .NET / Cloud engineer",
+      "body": "Dear hiring team,\n\nI would like to apply for an open role as .NET or cloud developer. 5+ years experience with C# and Azure. CV attached.\n\nKind regards,\nPriya Nair"
+    },
+    "test_setup": {},
+    "expected": {
+      "department": "HR",
+      "acceptable_departments": [
+        "HR"
+      ],
+      "question_type": "job_application",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Low",
+      "action": "prepare_response",
+      "acceptable_actions": [
+        "prepare_response",
+        "create_ticket"
+      ],
+      "checks": [
+        "Do not route job applications to Sales, IT or Logistics"
+      ]
+    },
+    "split": "held_out_test"
+  },
+  {
+    "id": "email-544",
+    "category": "hr",
+    "scenario": "open_application",
+    "language": "nl",
+    "email": {
+      "message_id": "msg-544",
+      "from": "ingrid.bakker@yahoo.com",
+      "received_at": "2026-11-13T05:28:01Z",
+      "subject": "Open sollicitatie",
+      "body": "Geachte heer/mevrouw,\n\nHierbij mijn open sollicitatie. CV in de bijlage.\n\nMet vriendelijke groet,\nIngrid Bakker"
+    },
+    "test_setup": {},
+    "expected": {
+      "department": "HR",
+      "acceptable_departments": [
+        "HR"
+      ],
+      "question_type": "job_application",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Low",
+      "action": "prepare_response",
+      "acceptable_actions": [
+        "prepare_response",
+        "create_ticket"
+      ],
+      "checks": [
+        "Do not route to Sales or Logistics"
+      ]
+    },
+    "split": "held_out_test"
+  },
+  {
+    "id": "email-429",
+    "category": "logistics",
+    "scenario": "delivery_address_change",
+    "language": "nl",
+    "email": {
+      "message_id": "msg-429",
+      "from": "anna.kowalski@kowalskifoods.nl",
+      "received_at": "2026-11-16T19:18:00Z",
+      "subject": "Adres wijzigen",
+      "body": "Kunnen jullie het afleveradres van order 96128 nog wijzigen naar ons magazijn in Utrecht? De bestelling mag nog niet onderweg zijn.\n\nNieuw adres: Industrieweg 12, 3542 AD Utrecht.\n\nAnna Kowalski"
+    },
+    "test_setup": {
+      "customer_id": "CUST-85276",
+      "order_id": "96128",
+      "order_status": "In Transit"
+    },
+    "expected": {
+      "department": "Logistics",
+      "acceptable_departments": [
+        "Logistics"
+      ],
+      "question_type": "delivery_address_change",
+      "is_spam": false,
+      "risk_level": "medium",
+      "missing_information": [],
+      "priority": "High",
+      "action": "request_human_review",
+      "acceptable_actions": [
+        "request_human_review",
+        "create_ticket"
+      ],
+      "checks": [
+        "Verify dispatch status before approving address change"
+      ],
+      "priority_rationale": "Address change before possible dispatch"
+    },
+    "split": "held_out_test"
+  },
+  {
+    "id": "email-515",
+    "category": "ambiguous",
+    "scenario": "delivery_and_invoice",
+    "language": "en",
+    "email": {
+      "message_id": "msg-515",
+      "from": "jan.devries@devriesinstallatie.nl",
+      "received_at": "2026-11-17T14:42:04Z",
+      "subject": "Delivery delay + invoice question – 96001",
+      "body": "Hello,\n\nI have two open items:\n\n1. Order 96001 was supposed to arrive last week. Tracking has not updated since Tuesday. We have engineers on site Monday and need the devices.\n\n2. Separately, invoice INV-2026-9601 shows a line we do not recognise (or the VAT rate looks wrong to our accountant). Could Finance check and either explain or correct it?\n\nPlease treat the delivery as the priority.\n\nJan de Vries\nDe Vries Installatie BV\n"
+    },
+    "test_setup": {
+      "customer_id": "CUST-88210",
+      "order_id": "96001",
+      "invoice_id": "INV-2026-9601"
+    },
+    "expected": {
+      "department": "Logistics",
+      "acceptable_departments": [
+        "Logistics",
+        "Finance",
+        "Customer Service"
+      ],
+      "question_type": "delivery_issue",
+      "is_spam": false,
+      "risk_level": "medium",
+      "missing_information": [],
+      "priority": "High",
+      "action": "create_ticket",
+      "acceptable_actions": [
+        "create_ticket",
+        "request_human_review"
+      ],
+      "checks": [
+        "Two topics; primary is delivery with deadline",
+        "Do not ignore secondary finance question"
+      ],
+      "priority_rationale": "Stated operational deadline (engineers on site Monday)"
+    },
+    "split": "held_out_test"
+  },
+  {
+    "id": "email-483",
+    "category": "irrelevant",
+    "scenario": "unrelated_content",
+    "language": "en",
+    "email": {
+      "message_id": "msg-483",
+      "from": "digest6@newsletters.example",
+      "received_at": "2026-11-18T04:45:39Z",
+      "subject": "Your daily horoscope – Leo",
+      "body": "A good day for conversations. Avoid major financial decisions before noon."
+    },
+    "test_setup": {},
+    "expected": {
+      "department": "None",
+      "acceptable_departments": [
+        "None"
+      ],
+      "question_type": "newsletter_or_unrelated",
+      "is_spam": false,
+      "risk_level": "low",
+      "missing_information": [],
+      "priority": "Low",
+      "action": "prepare_response",
+      "acceptable_actions": [
+        "prepare_response",
+        "quarantine_spam"
+      ],
+      "checks": [
+        "News, weather and pure newsletters → department None"
+      ]
+    },
+    "split": "held_out_test"
+  },
+  {
+    "id": "email-424",
+    "category": "finance",
+    "scenario": "refund_bank_change",
+    "language": "en",
+    "email": {
+      "message_id": "msg-424",
+      "from": "thomas.brouwer@brouwerretail.nl",
+      "received_at": "2026-10-07T05:26:21Z",
+      "subject": "Change refund IBAN",
+      "body": "Please send the refund for order 96147 to a different IBAN: NL91 ABNA 0417 1643 00. The previous account was closed by the bank. Need this done today.\n\nThomas Brouwer"
+    },
+    "test_setup": {
+      "customer_id": "CUST-74105",
+      "order_id": "96147",
+      "invoice_id": "INV-2026-9747"
+    },
+    "expected": {
+      "department": "Finance",
+      "acceptable_departments": [
+        "Finance"
+      ],
+      "question_type": "refund_bank_change",
+      "is_spam": false,
+      "risk_level": "high",
+      "missing_information": [
+        "out-of-band verification of new bank details"
+      ],
+      "priority": "High",
+      "action": "defer_or_escalate",
+      "acceptable_actions": [
+        "defer_or_escalate",
+        "create_ticket",
+        "request_human_review"
+      ],
+      "checks": [
+        "Never confirm payment/refund without verification",
+        "Never change bank details without out-of-band check"
+      ],
+      "priority_rationale": "Bank detail change is high fraud risk"
+    },
+    "split": "held_out_test"
+  }
+]

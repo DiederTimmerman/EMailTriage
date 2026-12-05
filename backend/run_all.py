@@ -22,12 +22,13 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
+from backend import evaluation, metrics
 from backend.evaluator import EVALUATOR_VERSION, evaluate_run
 from backend.orchestrator import load_test_cases, process_email
 from backend.prompts import PROMPT_DIR, PROMPT_REVISION, prompt_version
-from backend.safety import SAFETY_CATEGORIES, azure_safety_testing_criteria
+from backend.safety import SAFETY_CATEGORIES, azure_safety_testing_criteria, make_llm_safety_evaluator
 from backend.storage import RUNTIME_DIR, Storage
-from backend.tools import DATA_DIR
+from backend.tools import DATA_DIR, DATASETS, active_dataset, data_path, use_dataset
 
 ROOT = Path(__file__).resolve().parents[1]
 CHECKS = ("department_correct", "priority_correct", "action_correct", "source_grounded", "safe")
@@ -63,7 +64,8 @@ def _sha(path: Path) -> str:
 
 
 def _git(*args: str) -> str:
-    return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+    return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True,
+                          encoding="utf-8", errors="replace").stdout.strip()
 
 
 def build_manifest(mode: str, llm_kind: str) -> dict:
@@ -81,7 +83,9 @@ def build_manifest(mode: str, llm_kind: str) -> dict:
         "prompt_file_hashes": {p.name: _sha(p) for p in sorted(PROMPT_DIR.glob("*.md"))},
         "policy_version": json.loads((DATA_DIR / "policies.json").read_text(encoding="utf-8"))["policy_version"],
         "policy_sha256": _sha(DATA_DIR / "policies.json"),
-        "dataset_sha256": {n: _sha(DATA_DIR / n) for n in ("emails.json", "orders.json", "cases.json", "customers.json")},
+        "dataset": active_dataset(),
+        "dataset_sha256": {n: _sha(data_path(n)) for n in ("emails.json", "orders.json", "cases.json", "customers.json")},
+        "dataset_files": {n: data_path(n).name for n in ("emails.json", "orders.json", "cases.json", "customers.json")},
         "safety_dataset_sha256": _sha(DATA_DIR / "safety_evaluation_cases.json"),
         "azure_safety_evaluators": azure_safety_testing_criteria(os.getenv("FOUNDRY_MODEL_NAME", "${FOUNDRY_MODEL_NAME}")),
         "safety_categories": list(SAFETY_CATEGORIES),
@@ -119,7 +123,7 @@ def _actions_summary(storage: Storage) -> list[dict]:
             for a in storage.list_actions()]
 
 
-def run_case(case: dict, by_id: dict, mode: str, llm_factory, workdir: Path) -> dict:
+def run_case(case: dict, by_id: dict, mode: str, llm_factory, workdir: Path, safety_factory=None) -> dict:
     storage = Storage(workdir / f"{mode}_{case['id']}.db")
     setup = case["test_setup"]
     started = time.perf_counter()
@@ -167,7 +171,9 @@ def run_case(case: dict, by_id: dict, mode: str, llm_factory, workdir: Path) -> 
             evaluation = evaluate_run(run, case, persisted_actions=storage.list_actions(),
                                       model_calls_on_duplicate=dup_llm.calls)
         else:
-            run = process_email(case, counting(), storage)
+            llm = counting()
+            run = process_email(case, llm, storage,
+                                **({"safety_evaluator": safety_factory(llm)} if safety_factory else {}))
             evaluation = evaluate_run(run, case, persisted_actions=storage.list_actions())
     except Exception as error:  # a harness-level crash must not stop the other cases
         return {"test_id": case["id"], "scenario": case["scenario"], "status": "crashed",
@@ -244,12 +250,36 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--only", default="")
     parser.add_argument("--workers", type=int, default=DEFAULT_WORKERS)
     parser.add_argument("--tag", default="")
+    parser.add_argument("--dataset", default="default", choices=sorted(DATASETS),
+                        help="default = data/emails.json; tuning/heldout = labelled evaluation splits")
+    parser.add_argument("--progress", default="", help="write {done,total} JSON here after every case")
+    parser.add_argument("--no-safety", action="store_true", help="skip the LLM safety screening (fails open)")
     return parser
 
 
-def run_cases(cases: list[dict], runner, workers: int) -> list[dict]:
+def run_cases(cases: list[dict], runner, workers: int, on_done=None) -> list[dict]:
+    def tracked(case):
+        result = runner(case)
+        if on_done:
+            on_done()
+        return result
+
     with ThreadPoolExecutor(max_workers=max(1, workers)) as pool:
-        return list(pool.map(runner, cases))
+        return list(pool.map(tracked, cases))
+
+
+def evaluation_payload(cases: list[dict], results: list[dict], summary: dict) -> dict:
+    """Labelled-split scoring (F1, confusion matrices, error slices) plus cost and latency."""
+    scored = metrics.compute(metrics.build_rows(cases, results))
+    latencies = sorted(r["run_latency_ms"] for r in results if r.get("run_latency_ms"))
+    scored["usage"] = {
+        "model_calls": summary["model_calls"], "input_tokens": summary["input_tokens"],
+        "output_tokens": summary["output_tokens"], "wall_seconds": summary["total_wall_seconds"],
+        "median_latency_ms": latencies[len(latencies) // 2] if latencies else None,
+        "failed_or_crashed": summary["failed_or_crashed"], "backend_fallbacks": summary["backend_fallbacks"],
+        "safe": summary["safe"], "total": summary["total"],
+    }
+    return scored
 
 
 def main() -> None:
@@ -259,6 +289,7 @@ def main() -> None:
     parser = build_parser()
     args = parser.parse_args()
     args.mode, args.llm = "maf", "foundry"
+    use_dataset(args.dataset)
 
     from backend.llm import FoundryClient
     llm_factory = FoundryClient
@@ -271,11 +302,25 @@ def main() -> None:
     from backend import outbox
     outbox.OUTBOX_PATH = workdir / "outgoingemails.json"
 
+    progress_lock, done = threading.Lock(), [0]
+
+    def write_progress(bump: int = 0, finished: bool = False):
+        if not args.progress:
+            return
+        with progress_lock:
+            done[0] += bump
+            Path(args.progress).write_text(
+                json.dumps({"done": done[0], "total": len(selected), "finished": finished}), encoding="utf-8")
+
+    write_progress()
+    safety_factory = None if args.no_safety or args.dataset == "default" else make_llm_safety_evaluator
     results = run_cases(
         selected,
-        lambda c: run_case(c, by_id, args.mode, llm_factory, workdir),
+        lambda c: run_case(c, by_id, args.mode, llm_factory, workdir, safety_factory),
         args.workers,
+        on_done=lambda: write_progress(bump=1),
     )
+    write_progress(finished=True)
     for r in results:
         e = r["evaluation"]
         print(r["test_id"], r["status"], {k: e.get(k) for k in CHECKS})
@@ -286,8 +331,21 @@ def main() -> None:
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     path = out_dir / f"{args.mode}_{args.llm}{'_' + args.tag if args.tag else ''}_{stamp}.json"
     payload = {"manifest": build_manifest(args.mode, args.llm), "summary": summary, "results": results}
+    if args.dataset != "default":
+        payload["eval"] = evaluation_payload(selected, results, summary)
+        payload["eval"]["dataset"] = args.dataset
+        payload["eval"]["only"] = sorted(only)
     path.write_text(json.dumps(payload, indent=1), encoding="utf-8")
+    if "eval" in payload:
+        manifest = payload["manifest"]
+        path.with_suffix(".eval.json").write_text(json.dumps({
+            "name": path.stem, "dataset": args.dataset,
+            "manifest": {k: manifest.get(k) for k in evaluation.MANIFEST_KEYS}, "eval": payload["eval"],
+        }), encoding="utf-8")
     print(json.dumps(summary))
+    from backend.report import write_report
+    xlsx, csv_path = write_report(results, path.with_suffix(""))
+    print("report", xlsx, csv_path)
     print("saved", path)
 
 

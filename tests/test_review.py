@@ -72,8 +72,9 @@ def test_missing_information_creates_outbox_draft_for_approval(storage):
     item = storage.get_queue_item("msg-091")
     draft = outbox.get_item(item["outbox_id"])
 
-    assert (item["mailbox"], item["state"]) == ("human_review", "follow_up_draft_ready")
+    assert (item["mailbox"], item["state"]) == ("outbox", "follow_up_draft_ready")
     assert "missing_information" in item["reasons"]
+    assert "human_review_required" not in item["reasons"]
     assert draft["status"] == "draft_awaiting_approval" and draft["to"] == "j.peters88@example.com"
     assert "order number" in draft["body"].lower()
     assert "CUST-" not in draft["body"]  # never invents identifiers the customer did not write
@@ -153,7 +154,7 @@ def test_api_queue_review_and_outbox(storage, monkeypatch):
     client = TestClient(main.app)
     incomplete_run(storage)
 
-    queue = client.get("/queue", params={"mailbox": "human_review"}).json()
+    queue = client.get("/queue", params={"mailbox": "outbox"}).json()
     assert [q["message_id"] for q in queue] == ["msg-091"]
     detail = client.get("/queue/msg-091").json()
     assert detail["email"]["from"] == "j.peters88@example.com"
