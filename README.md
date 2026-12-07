@@ -30,7 +30,10 @@ planner (deterministic tool selection) → context agent (final decision) → op
 | Trusted identity, tool gateway (name/argument/authorization validation, 2 retries on transient errors) | Implemented |
 | Deterministic executor, SQLite storage, idempotency keys, duplicate/concurrency/timeout recovery | Implemented |
 | FastAPI, Streamlit dashboard, evaluator against `expected` (never passed to agents) | Implemented |
-| Foundry client | Implemented (`AI_CHAT_MODEL`, `AI_REASONING_EFFORT`, retry on 429/5xx) |
+| Foundry client | Implemented (`AI_FOUNDRY_ENDPOINT`, `AI_FOUNDRY_KEY`, `AI_CHAT_MODEL`, `AI_REASONING_EFFORT`, retry on 429/5xx) |
+| F1 evaluation on labelled splits (tuning 89 / held-out 56): macro/weighted F1, per-class P/R/F1, confusion matrices, error slices, score card, run manifest (`backend/evaluation.py`, 🧪 Model evaluation tab) | Implemented. Latest valid runs (`gpt-6-luna`, `maf_agents_v1+r7`): department macro-F1 0.92 tuning / 0.89 held-out, spam recall 1.00; action (0.53 / 0.61) and priority (0.47 / 0.60) are weaker and stay advisory |
+| Observability workbook (`docs/email-triage-observability.workbook.json`): KPIs, latency, LLM/tool/token use, safety evaluators | Implemented; stage names still reflect the removed decision gate |
+| Continuous evaluation (CI regression gate, scheduled runs, feedback from human review) | Planned |
 | Automated tests with a scripted LLM (labelled `simulated`) | Implemented |
 | OpenTelemetry tracing (`backend/telemetry.py`): spans per email, LLM call and MAF executor; Application Insights when `APPLICATIONINSIGHTS_CONNECTION_STRING` is set in `.env`, else console; no email content in spans | Implemented |
 | Decision gate (Microsoft-Decision-1 fast path) | Removed |
@@ -206,12 +209,23 @@ or `request_human_review`); it is indicative, not an official score.
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
-Copy-Item .env.example .env   # then fill in Foundry settings; .env is git-ignored
+Copy-Item .env.example .env   # then fill in the values below; .env is git-ignored, never commit it
 ```
 
-`AI_FOUNDRY_ENDPOINT` must be the OpenAI-compatible base URL from the Foundry project's connection example
-(the part before `/chat/completions`). Cost is shown only when `AI_PRICE_INPUT_PER_1K`, `AI_PRICE_OUTPUT_PER_1K` and
-`AI_PRICE_DATE` are set; otherwise it reads "Cost unavailable".
+Environment variables (`.env`):
+
+| Variable | Required | Meaning |
+|----------|----------|---------|
+| `AI_FOUNDRY_ENDPOINT` | yes | OpenAI-compatible base URL of your Foundry resource, as in the project's connection example (the part before `/chat/completions`). It must belong to the same resource and region as the key. |
+| `AI_FOUNDRY_KEY` | yes | API key of that Foundry resource (Foundry portal → project → Keys and Endpoint). |
+| `AI_CHAT_MODEL` | yes | Name of the chat deployment that supports function calling, e.g. `gpt-6-luna`. |
+| `AI_REASONING_EFFORT` | no | Reasoning effort sent to the model; default `none`. |
+| `AI_PRICE_INPUT_PER_1K`, `AI_PRICE_OUTPUT_PER_1K`, `AI_PRICE_DATE` | no | Cost is shown only when all three are set; otherwise "Cost unavailable". |
+| `APPLICATIONINSIGHTS_CONNECTION_STRING` | no | Send traces and the observability workbook data (`docs/email-triage-observability.workbook.json`) to Application Insights; without it spans go to the console. |
+
+A `Foundry HTTP 401 ... invalid subscription key or wrong API endpoint` error means the key and endpoint do not
+match or the key is invalid. Every case then fails and an evaluation run scores all 0, so fix `.env` and re-run.
+Check the setup with `python -c "import backend.main"` and one call: `curl -X POST "http://127.0.0.1:8000/process/email-040?reset=true"`.
 
 ## Run
 
