@@ -1,4 +1,4 @@
-# AI Email Operations Center
+# AI Emails Operation Center
 
 ## Goal
 
