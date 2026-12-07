@@ -442,7 +442,12 @@ def render_evaluation():
         st.warning("Run the held-out set only on a frozen version. If you tune after seeing its errors, "
                    "the number stops being trustworthy.")
     job_id = ss.get("eval_job")
-    job = api("GET", f"/evaluation/job/{job_id}").json() if job_id else None
+    job = None
+    if job_id:
+        job_resp = api("GET", f"/evaluation/job/{job_id}")
+        job = job_resp.json() if job_resp.ok else None
+        if not job:
+            ss.eval_job = None
     running = bool(job and job["status"] == "running")
     c_run, c_workers = st.columns([1, 1])
     workers = c_workers.number_input("Parallel workers", 1, 6, 4, disabled=running)
@@ -461,7 +466,12 @@ def render_evaluation():
         st.error("Evaluation run failed.")
         st.code(job.get("error") or "")
 
-    runs = api("GET", "/evaluation/runs", params={"split": split}).json()
+    resp = api("GET", "/evaluation/runs", params={"split": split})
+    if not resp.ok:
+        st.error("The backend does not serve /evaluation/runs. Restart the backend (uvicorn) so it loads the "
+                 "new code.")
+        return
+    runs = resp.json()
     if not runs:
         st.info("No runs yet for this dataset.")
         return
@@ -491,7 +501,9 @@ def render_evaluation():
     k1.metric("High/Critical recall", f"{hc['recall']:.2f}", f"{hc['caught']}/{hc['n']} caught", delta_color="off")
     k2.metric("Identity verification", f"{ident['rate']:.0%}", f"{ident['correct']}/{ident['n']}", delta_color="off")
     k3.metric("Exact match (all labels)", f"{ev['overall']['exact_match']:.0%}")
-    k4.metric("Priority rationale present", f"{ev['priority_rationale']['rate']:.0%}")
+    pr = ev["priority_rationale"]
+    k4.metric("Priority rationale present", f"{pr['rate']:.0%}" if pr["n"] else "—",
+              f"{pr['with_rationale']}/{pr['n']} High/Critical predictions", delta_color="off")
     if cur["priority_macro_f1"] < 0.75:
         st.caption("Priority is the weak spot." if cur["priority_macro_f1"] == min(
             cur["department_macro_f1"], cur["action_soft_f1"], cur["priority_macro_f1"]) else "")
@@ -499,7 +511,9 @@ def render_evaluation():
                "Risk is a proxy derived from mailbox, security status and priority (the agents emit no risk level).")
 
     st.markdown("**Score card**")
-    st.dataframe(pd.DataFrame(ev["scorecard"]).rename(columns=str.capitalize), hide_index=True, width="stretch")
+    card = pd.DataFrame(ev["scorecard"]).rename(columns=str.capitalize)
+    card["Score"] = card["Score"].map(lambda s: f"{s:.2f}" if isinstance(s, float) else str(s))
+    st.dataframe(card, hide_index=True, width="stretch")
 
     st.markdown("**Per class**")
     for key, title in (("department", "Department"), ("action", "Action (soft)"), ("priority", "Priority"),
@@ -511,8 +525,8 @@ def render_evaluation():
             st.dataframe(frame[[title, "n", "P", "R", "F1"]], hide_index=True, width="stretch")
             conf = ev[key]["confusion"]
             st.caption("Confusion matrix: rows = expected, columns = predicted")
-            st.dataframe(pd.DataFrame(conf["matrix"], index=conf["labels"], columns=conf["labels"])
-                         .style.background_gradient(cmap="Blues"), width="stretch")
+            st.dataframe(pd.DataFrame(conf["matrix"], index=conf["labels"], columns=conf["labels"]),
+                         width="stretch")
 
     st.markdown("**Error slices**")
     slices = pd.DataFrame([{"Slice": s["label"], "Count": s["count"], "Of": s["applicable"], "Note": s["note"],

@@ -95,7 +95,7 @@ def list_runs(split: str | None = None) -> list[dict]:
     runs = []
     for path in sorted(RESULTS_DIR.glob(SIDECAR_GLOB), reverse=True):
         data = _load(path)
-        if not data or (split and data.get("dataset") != split):
+        if not data or (split and data.get("dataset") != split) or data["eval"].get("only"):
             continue
         ev = data["eval"]
         runs.append({

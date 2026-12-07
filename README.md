@@ -124,6 +124,17 @@ with expected vs actual department, priority and action, deviations and failure 
 --workers 4` does the same from the command line. Use 4 workers or fewer on a single Foundry deployment (more causes
 429/timeouts).
 
+## F1 evaluation (tuning vs held-out)
+
+The **🧪 Model evaluation** tab scores the routing on the labelled splits `data/emails_tuning.json` (89) and
+`data/emails_heldout_test.json` (56), with `orders_phones_150.json` and `cases_25.json`. It starts
+`python -m backend.run_all --dataset tuning|heldout` as a separate process (own database and outbox) and reads the saved
+`runtime/results/maf_foundry_eval-<split>_<stamp>.eval.json`. It reports macro/weighted F1 and per-class P/R/F1 for
+department, action (soft: any `acceptable_actions` counts), priority and risk, spam F1, High/Critical recall,
+identity-verification rate, confusion matrices, error slices with example IDs, and a score card; deltas compare with the
+previous run of the same split. Risk is a proxy (mailbox, security status, priority) because the agents emit no risk
+level. Protocol: tune on the tuning split, freeze, run held-out once. The held-out split has no Critical priority.
+
 ## What we accomplished
 
 - One MAF graph: classification → deterministic retrieval planner → context agent → optional supervisor.
@@ -249,3 +260,27 @@ available, routes the item to Security review with a concise alert, and suppress
 drafts. When no evaluator is configured or it fails, all four categories are recorded as unavailable and the email
 fails open: it routes by confidence with a visible "safety check unavailable" badge (no forced review). Safety
 telemetry records only evaluator category/result/severity and routing/alert state, never message or sender content.
+
+## Start frontend
+
+python -m streamlit run frontend/app_multi.py --server.port 8501
+
+## Start dsashboard
+
+@echo off
+rem Starts the backend (port 8000) and the Streamlit dashboard (port 8501), then opens the browser.
+cd /d "%~dp0"
+
+set "PY=python"
+if exist ".venv\Scripts\python.exe" set "PY=.venv\Scripts\python.exe"
+
+start "Backend" cmd /k "%PY% -m uvicorn backend.main:app --host 127.0.0.1 --port 8000"
+timeout /t 4 /nobreak >nul
+start "Dashboard" cmd /k "%PY% -m streamlit run frontend\app_multi.py --server.port 8501"
+timeout /t 5 /nobreak >nul
+start "" http://localhost:8501
+
+## Start backend
+
+python -m uvicorn backend.main:app --host 0.0.0.0 --port 8000 --reload
+
