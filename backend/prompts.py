@@ -1,4 +1,4 @@
-/ask"""Agent instructions. Agents only ever see: the email, tool results,
+"""Agent instructions. Agents only ever see: the email, tool results,
 trusted identity and approved policy. Never expected labels, scenario names,
 test IDs or raw test_setup."""
 import json
